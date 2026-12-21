@@ -5,22 +5,26 @@ sidebar:
   order: 1
 ---
 
-An entity is a stable project record with identity, metadata, a prose document, typed fields, relationships, and assets. Each entity has one stable ID that never changes: renaming the record or changing its type does not replace that ID or break its links.
+An **entity** is a record in your project. In [Your first world](../../getting-started/your-first-world/), Mira Vale is one person. The encounter and manuscript both refer to her. Renaming her or changing her type keeps her ID and links intact.
 
-Modules add templates and views, but they do not create separate identity systems. A person shown in Lore, pinned on a map, referenced by an event, and linked from a manuscript is still one entity.
+## Read a Lore entry
+
+Open **Lore library** and select **Rowan Vale** from the [two-character exercise](../relationships/#connect-two-characters). The collection is on the left, the document is in the middle and the inspector is on the right.
+
+<a class="guide-shot" href="../../../images/onboarding/entry-actions.webp" aria-label="Enlarge screenshot. Rowan Vale’s name, document, Occupation field, Relationships and Assets in Lore library.">
+  <img src="../../../images/onboarding/entry-actions.webp" alt="Rowan Vale’s name, document, Occupation field, Relationships and Assets in Lore library." width="1580" height="989" loading="lazy" />
+</a>
 
 ## What an entity holds
 
-- **Identity and name.** The ID is stable; the name is metadata you can change freely.
-- **Document.** A Markdown prose record for unstructured thought — the right place for description, history, and notes.
-- **Fields.** Typed, searchable details contributed by enabled modules and plugins.
-- **Relationships.** Explicit links to other entities, visible from both sides.
-- **Assets.** Images and files owned by the entity rather than scattered path references.
+1. **Identity and name.** Choose **… → Edit identity** beside Rowan in the collection to change his name. His ID stays the same.
+2. **Document.** The paragraph about the bell is Rowan’s opening note. Use **Edit** to continue writing in Markdown.
+3. **Fields.** **Occupation** holds “Ferryman”. Enabled modules and plugins supply typed, searchable fields.
+4. **Relationships.** Open **Relationships → Houses → Children** to find Mira. Both records show the same family link.
+5. **Assets.** Open **Assets** to attach a portrait or another file to Rowan. This example has no attachments yet.
 
 ## Why this matters
 
-Because identity is shared, every module interprets the same record instead of copying it. Rename Captain Elian Rook once and the family tree, the map pin, the timeline label, and the manuscript link all follow — without merging duplicates.
+A map pin, a Timeline link, a family tree and a manuscript reference can all point to Rowan. Each module shows the same record in a different context. You only need to maintain one biography.
 
 Archiving hides a record from workspace views but keeps it in the project. Permanent deletion lives in Project Center → Archive only, and requires explicit confirmation.
-
-<!-- TODO(screenshot): entity anatomy — Lore editor showing document, fields, relationships, and assets for one record. Annotate the five parts listed above. -->

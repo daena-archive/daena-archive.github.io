@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Choose a contributed template — Person, Place, Artifact, Faction, Culture, or Concept — then give the record a name. These six templates come from the Lore module; additional types may appear when other modules or custom schema are enabled.
+Open **Lore library → All templates**. Lore includes **Person**, **Place**, **Artifact**, **Faction**, **Culture** and **Concept**. Enabled modules and custom types may add more choices.
 
 Write freely in the record's document and add structured fields only where they provide lasting value. Attach images and files to the owning entity rather than scattering path references through prose.
 
@@ -18,8 +18,12 @@ Write freely in the record's document and add structured fields only where they 
 
 ## Lifecycle and status
 
-Every collection row offers Open, Edit identity, and Archive. Renaming or changing type through Edit identity refreshes Library, Wiki, Graph, Timeline labels, and Tree labels without changing the entity ID.
+Choose **…** beside a name in the collection. Use **Open** to return to the entry or **Open in new tab** to keep your current record handy. **Edit identity** lets you rename the entry or change its type. Daena keeps the same ID and refreshes labels in Library, Wiki, Graph, Timeline and Tree.
+
+<a class="guide-shot" href="../../../images/onboarding/entry-actions.webp" aria-label="Enlarge screenshot. Rowan Vale’s collection menu shows Open, Open to the side, Open in new tab, Edit identity and Archive.">
+  <img src="../../../images/onboarding/entry-actions.webp" alt="Rowan Vale’s collection menu shows Open, Open to the side, Open in new tab, Edit identity and Archive." width="1580" height="989" loading="lazy" />
+</a>
+
+In this example, Rowan’s opening note appears in the editor and his occupation appears in the inspector. Open **Relationships** to [see his connection to Mira](../../core-concepts/relationships/#check-the-other-side).
 
 While saving, the editor reports Saving…, Saved, a revision conflict with reload and retry options, or a failure with retry — never a silent overwrite. If another view changed the same record, keep your draft and choose Reload current values, Review draft, or Reapply draft onto current when safe.
-
-<!-- TODO(screenshot): Lore library + editor — collection row overflow menu and one open entry with document and relationships. Use demo names, not a personal world. -->

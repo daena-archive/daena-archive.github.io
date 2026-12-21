@@ -9,6 +9,8 @@ Houses and Tree are two views of the same records, not two products. **Houses** 
 
 A person is always a `Person` from Lore. Parentage, partnership, and house membership are normal Daena relationships — Houses stores no person copies, graph caches, or layout coordinates. Disabling the module hides Houses and Tree while shared entities and relationships stay in the project.
 
+Try [linking two characters](../../core-concepts/relationships/#connect-two-characters) in the Lore inspector. You can record a parent and child before you create their house.
+
 ## Moving between the views
 
 - **Open tree** is available from each house row and house detail. Opening a house from either view lands on the same Tree session, and Back returns to the prior Houses location when you entered from a house.
