@@ -18,15 +18,16 @@ const categories = [
 
 <BaseLayout
   title="Frequently asked questions"
-  description="Clear answers about Daena's beta status, ownership model, AI, plugins, Git, and supported workflows."
+  description="Find out which systems Daena supports, where files live and when the app needs an internet connection."
 >
   <header class="page-hero">
     <div class="content-shell">
-      <span class="overline">Questions · Answers</span>
-      <h1 class="page-heading">What should you know before opening the archive?</h1>
+      <h1 class="page-heading">Frequently asked questions</h1>
       <p class="lede">
-        Short answers are useful. The documentation carries the details and the current release
-        notes remain the authority for changing platform and format support.
+        Looking for a build for your computer? The <a class="link" href={withBase('/download/')}
+          >download page</a
+        >
+        lists the available installers and first-launch instructions.
       </p>
     </div>
   </header>
@@ -65,8 +66,8 @@ const categories = [
       }
 
       <section class="panel faq-cta" aria-labelledby="faq-cta-heading">
-        <h2 id="faq-cta-heading">Still looking for a detail?</h2>
-        <p>Read the guides for current behavior or open a project discussion on GitHub.</p>
+        <h2 id="faq-cta-heading">Have another question?</h2>
+        <p>Browse the guides or ask other Daena users on GitHub.</p>
         <div class="cta-row">
           <a class="btn btn--primary" href={withBase('/docs/')}>Read documentation</a>
           <a class="btn btn--quiet" href={siteConfig.discussions}

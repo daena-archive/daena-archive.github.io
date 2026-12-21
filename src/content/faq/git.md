@@ -4,4 +4,4 @@ order: 60
 category: workflow
 ---
 
-Yes. Daena's Git workflow creates explicit snapshots around validated portable project files. Git history represents the history of the project; in-world history belongs in Timeline.
+Yes. Use [Snapshots](../docs/snapshots-git/snapshots/) to review changes and commit the project files you choose. Saving a scene doesn’t create a commit.

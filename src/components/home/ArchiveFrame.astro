@@ -26,6 +26,13 @@ import MapCanvas from './MapCanvas.astro';
 import TimelineView from './TimelineView.astro';
 import WritingView from './WritingView.astro';
 
+const tour = [
+  { view: 'lore', label: 'Meet Mira', panels: 'lore-view:library lore-entry:mira' },
+  { view: 'houses', label: 'Trace her family', panels: 'houses-view:tree house-person:mira' },
+  { view: 'timeline', label: 'View her timeline', panels: 'timeline-view:timeline tl-item:mira' },
+  { view: 'writing', label: 'Read the scene', panels: 'writing-entry:bell' },
+];
+
 // The window is a reduced rendition of the real workspace: each view keeps the
 // panes and the controls that say what the section is, and leaves out chrome
 // that only matters while working. Order, labels and icons are the real rail's
@@ -92,39 +99,45 @@ const items = [
   projectName="Eldermere"
   items={items}
 >
+  <div slot="tour" class="tour" role="group" aria-label="Follow Mira’s story" hidden>
+    {
+      tour.map((step, index) => (
+        <button type="button" data-tour={step.view} data-panels={step.panels}>
+          <span aria-hidden="true">{index + 1}</span> {step.label}
+        </button>
+      ))
+    }
+  </div>
   <LoreView slot="view-lore" />
   <p slot="caption-lore">
-    Record people, places, cultures, artifacts, and factions, then connect them through structured
-    relationships. Structured profiles are optional. Example archive.{' '}
+    Mira charts the tides for House Vale. Select Tidewatch in her biography to see where she works.{
+      ' '
+    }
     <a class="link" href={withBase('/docs/lore/creating-entries/')}>Explore Lore</a>
   </p>
 
   <HousesView slot="view-houses" />
   <p slot="caption-houses">
-    Houses and family trees use the same Person records as Lore. Parentage, partnership, and
-    membership stay in the archive. Example archive.{' '}
+    Mira and Elian are partners. Their daughter Neris is heir to House Vale. Select a family member
+    to see their role.{' '}
     <a class="link" href={withBase('/docs/houses/houses-and-tree/')}>Explore Houses</a>
   </p>
 
   <TimelineView slot="view-timeline" />
   <p slot="caption-timeline">
-    Build timelines for events, eras, characters, and places. Use calendars when your world needs
-    them, or keep dates simple when it does not. Example archive.{' '}
-    <a class="link" href={withBase('/docs/timeline/events/')}>Explore Timelines</a>
+    The War of Tides began in 843, the year Mira turned 24. Select an event to check its dates.{' '}
+    <a class="link" href={withBase('/docs/timeline/events/')}>Explore Timeline</a>
   </p>
 
   <WritingView slot="view-writing" />
   <p slot="caption-writing">
-    Keep prose close to the people, places, history, and terminology that shape it. The archive is
-    never far away when it is time to write. Example archive.{' '}
+    Select Mira’s name in the draft to read her biography without leaving the scene.{' '}
     <a class="link" href={withBase('/docs/writing/documents/')}>Explore Writing</a>
   </p>
 
   <LanguageView slot="view-language" />
   <p slot="caption-language">
-    Develop sounds, words, grammar, and writing systems alongside the people and places that use
-    them. Start with a name and a few notes, or go deeper when the language demands it. Example
-    archive.{' '}
+    In Coastfolk, sael means to measure depth. Open Samples to see how Mira would use it.{' '}
     <a class="link" href={withBase('/docs/languages/creating-a-language/')}>Explore Languages</a>
   </p>
 
@@ -200,8 +213,7 @@ const items = [
     </div>
   </div>
   <p slot="caption-maps">
-    Maps can use your own map image, a GeoJSON vector map, or a generated physical world. Link
-    places and entities to geography, and build visual layers on top. Example archive.{' '}
+    Find the Tidewatch on the coast. Toggle the eye beside Political to hide the border.{' '}
     <a class="link" href={withBase('/docs/maps/overview/')}>Explore Maps</a>
   </p>
 
@@ -236,7 +248,7 @@ const items = [
       },
       'Neris Vale': {
         type: 'Person',
-        summary: 'Heir of House Vale and its named successor.',
+        summary: 'Daughter of Mira Vale and Elian Rook, heir to House Vale.',
       },
       Eldermere: {
         type: 'Place',
@@ -296,7 +308,10 @@ const items = [
       'Lantern Marsh': { view: 'lore', group: 'lore-entry', value: 'lantern' },
     };
 
-    const radioName = figure.querySelector('input.rail-radio')?.name || 'archive-view';
+    const tour = figure.querySelector('.tour');
+    const stops = tour.querySelectorAll('[data-tour]');
+    const rail = figure.querySelector('.rail');
+    const radios = [...rail.querySelectorAll('.rail-radio')];
     const openLink = pane?.querySelector('[data-preview-open]');
     let currentPreview = '';
     let hideTimer = 0;
@@ -343,19 +358,54 @@ const items = [
       positionPreview(anchor);
     };
 
+    const syncTour = () => {
+      const view = radios.find((radio) => radio.checked)?.value;
+      for (const stop of stops) {
+        const active =
+          stop.dataset.tour === view &&
+          stop.dataset.panels
+            .split(' ')
+            .every((panel) => figure.querySelector('[data-panel="' + panel + '"].is-open'));
+        stop.setAttribute('aria-pressed', String(active));
+      }
+    };
+
+    const showEntry = (view, panels) => {
+      const radio = radios.find((input) => input.value === view);
+      if (!radio) return;
+      radio.checked = true;
+      for (const panel of panels) {
+        figure.querySelector('[data-set="' + panel + '"]')?.click();
+      }
+      // Keep the active workspace visible in the horizontal rail on phones.
+      const item = radio.closest('label');
+      if (rail.scrollWidth > rail.clientWidth) {
+        rail.scrollLeft +=
+          item.getBoundingClientRect().left - rail.getBoundingClientRect().left - 8;
+      }
+      figure.querySelector('.app').scrollTop = 0;
+      syncTour();
+      hidePreview();
+    };
+
+    for (const stop of stops) {
+      stop.addEventListener('click', () => {
+        showEntry(stop.dataset.tour, stop.dataset.panels.split(' '));
+        tour.scrollIntoView({ block: 'start' });
+      });
+    }
+    rail.addEventListener('change', () => {
+      hidePreview();
+      syncTour();
+    });
+    syncTour();
+    tour.hidden = false;
+
     const openCurrent = () => {
       const target = openTargets[currentPreview];
-      if (target) {
-        const radio = figure.querySelector(
-          'input[type="radio"][name="' + radioName + '"][value="' + target.view + '"]',
-        );
-        if (radio) radio.checked = true;
-        const control = figure.querySelector(
-          '[data-set="' + target.group + ':' + target.value + '"]',
-        );
-        if (control) control.click();
-      }
-      hidePreview();
+      if (!target) return;
+      const panel = target.view === 'lore' ? 'lore-view:library' : 'houses-view:houses';
+      showEntry(target.view, [panel, target.group + ':' + target.value]);
     };
 
     figure.querySelectorAll('.ref').forEach((ref) => {
@@ -430,6 +480,7 @@ const items = [
         panel.classList.toggle('is-open', panel.dataset.panel === group + ':' + value);
       });
 
+      syncTour();
       const title = target.dataset.tabTitle;
       const view = target.closest('.view[data-view]');
       if (title && view) {
@@ -451,6 +502,52 @@ const items = [
 </script>
 
 <style>
+  .tour:not([hidden]) {
+    scroll-margin-top: calc(var(--header-height) + var(--space-3));
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+  .tour button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font: 600 0.875rem/1.35 var(--font-ui);
+    cursor: pointer;
+  }
+  .tour button span {
+    color: var(--accent-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .tour button:hover {
+    border-color: var(--accent);
+  }
+  .tour button[aria-pressed='true'] {
+    background: var(--rail-bg);
+    color: var(--rail-text);
+    border-color: var(--rail-border);
+  }
+  .tour button[aria-pressed='true'] span {
+    color: var(--rail-accent);
+  }
+  @media (max-width: 42rem) {
+    .tour:not([hidden]) {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .tour button {
+      min-height: 44px;
+      padding-inline: var(--space-2);
+      font-size: 0.8125rem;
+    }
+  }
+
   /* A framed canvas under a top bar: the map editor. */
   .maped {
     display: grid;

@@ -1,37 +1,43 @@
 ---
 title: Daena Archive documentation
-description: Learn the current Daena beta from first project to connected archive.
+description: Install Daena, write your first scene, back up a project or check plugin permissions.
 template: splash
 hero:
-  tagline: Create a place, introduce a character, and bring them together in a scene.
+  tagline: Start with a blank project or open Eldermere and continue Mira’s story.
   actions:
     - text: Get started
       link: ./getting-started/
       icon: right-arrow
       variant: primary
-    - text: Where your work is saved
-      link: ./project-storage/how-projects-are-stored/
+    - text: Try the sample project
+      link: ./getting-started/#open-eldermere
       icon: document
       variant: secondary
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 <CardGrid>
-  <Card title="Start with the archive" icon="open-book">
-    Install the current beta, create a local project, and learn the workspace without committing to
-    a rigid workflow.
-  </Card>
-  <Card title="Connect the world" icon="random">
-    Follow Mira Vale from her hometown to a scene in your manuscript in [Your first
-    world](/docs/getting-started/your-first-world/).
-  </Card>
-  <Card title="Keep it yours" icon="document">
-    Find your project files, make a backup, and recover an earlier version of your work.
-  </Card>
-  <Card title="Add a plugin" icon="puzzle">
-    See what a plugin can access before you install it.
-  </Card>
+  <LinkCard
+    title="Install Daena"
+    href="./getting-started/installing-daena/"
+    description="Choose a build and handle first-launch warnings on Windows and macOS."
+  />
+  <LinkCard
+    title="Write your first scene"
+    href="./getting-started/your-first-world/"
+    description="Link Mira Vale to her hometown and reference both in a manuscript."
+  />
+  <LinkCard
+    title="Back up a project"
+    href="./project-storage/how-projects-are-stored/"
+    description="Find your files and see what to copy before upgrading."
+  />
+  <LinkCard
+    title="Check plugin permissions"
+    href="./plugins/permissions/"
+    description="See what an extension can read or change before you enable it."
+  />
 </CardGrid>
 
-> Daena is currently an active beta. Guides describe implemented behavior, and pages call out areas that are beta or experimental.
+> Daena is in beta. Keep a separate backup of important work.

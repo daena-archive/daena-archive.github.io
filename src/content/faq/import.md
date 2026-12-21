@@ -4,4 +4,4 @@ order: 80
 category: workflow
 ---
 
-Yes, through an explicit review before anything commits. A format is supported only when the [import guide](/docs/import-export/importing-worlds/) lists it. Formats that guide does not name are not selectable.
+Yes. You can import Markdown, plain text, HTML, DOCX and other [supported formats](../docs/import-export/importing-worlds/). Daena shows a preview so you can review how each item will be added.

@@ -6,6 +6,7 @@ import ArchiveCard from '../components/ArchiveCard.astro';
 import ArchiveFrame from '../components/home/ArchiveFrame.astro';
 import { entrySlug, siteConfig, withBase } from '../config/site';
 import {
+  Download,
   Folder,
   History,
   WifiOff,
@@ -25,22 +26,22 @@ const plugins = (await getCollection('plugins')).sort((a, b) =>
 const keeps = [
   {
     icon: Folder,
-    title: 'Files you can read',
-    text: 'Your project lives in a folder on your computer. Daena saves a portable copy of your writing and world details as Markdown and JSON.',
+    title: 'Project files',
+    text: 'Daena saves your writing as Markdown and your world details as JSON. Copy the whole project folder to move it to another computer.',
     href: '/docs/project-storage/how-projects-are-stored/',
     link: 'How projects are stored',
   },
   {
     icon: History,
     title: 'Snapshots',
-    text: 'Save a snapshot before you rewrite a chapter or change a family tree. Look back at earlier versions and recover work when you need it.',
+    text: 'Take a Git snapshot before rewriting a chapter. You can compare versions or recover a passage you cut.',
     href: '/docs/snapshots-git/snapshots/',
     link: 'Learn about snapshots',
   },
   {
     icon: WifiOff,
     title: 'Works offline',
-    text: 'Write on the train or sketch a new kingdom somewhere without Wi-Fi. You can open and edit your projects without an account or an internet connection.',
+    text: 'Open a map, check a family tree or write a scene without signing in. Your work stays on your computer.',
     href: '/docs/getting-started/',
     link: 'Get started',
   },
@@ -67,20 +68,20 @@ const keeps = [
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="shell hero-inner">
       <div class="hero-copy">
-        <span class="eyebrow">A private place for impossible worlds</span>
+        <span class="eyebrow">For writers and worldbuilders</span>
         <h1 id="hero-title" class="display-heading">
           Build the world <em class="accent-italic">behind the story.</em>
         </h1>
         <p class="lede">
-          Create characters, map kingdoms, trace histories, and write your story in one connected
-          workspace. Daena Archive is free, open source, and works offline.
+          Daena Archive is a free desktop app for writing fiction. Link a name in your draft to a
+          character, then follow their family tree or find their hometown on a map.
         </p>
         <div class="button-row">
           <a class="btn btn--primary btn--lg" href={withBase('/download/')}
             >Download Daena <span aria-hidden="true" set:html={ArrowRight} /></a
           >
           <a class="btn btn--quiet btn--lg" href="#workspace"
-            >Explore the workspace <span aria-hidden="true" set:html={ArrowRight} /></a
+            >Try the preview <span aria-hidden="true" set:html={ArrowRight} /></a
           >
         </div>
       </div>
@@ -114,7 +115,7 @@ const keeps = [
     <div class="shell hero-facts" aria-label="Daena principles">
       <div><strong>Works offline</strong><span>No account required</span></div>
       <div><strong>Open source</strong><span>Apache 2.0</span></div>
-      <div><strong>Free to use</strong><span>No subscription</span></div>
+      <div><strong>No subscription</strong><span>All features included</span></div>
       <div><strong>Your files</strong><span>On your computer</span></div>
     </div>
   </section>
@@ -126,23 +127,39 @@ const keeps = [
         Explore <em class="accent-italic">Eldermere.</em>
       </h2>
       <p class="section-copy">
-        Meet Mira Vale, a cartographer. Switch to Houses to see her family tree, then open Writing
-        Studio to find her in the story.
+        The tide is rising too soon. Follow Mira Vale from her charts to the opening scene of <em
+          >The Sounding Bell</em
+        >.
       </p>
-      <p class="workspace-hint">Swipe the workspace list to see all six views →</p>
+      <p class="workspace-hint">Swipe the workspace tabs to reach Languages and Maps →</p>
       <div class="archive__frame">
         <ArchiveFrame />
       </div>
-      <a class="link first-world" href={withBase('/docs/getting-started/your-first-world/')}
-        >Build your first world in 10 minutes <span aria-hidden="true" set:html={ArrowRight} /></a
-      >
+      <div class="sample">
+        <div>
+          <h3>Continue the story in Daena</h3>
+          <p>
+            The sample includes ten entries, from Mira’s family to the opening scene. Unzip it,
+            choose <strong>Open folder</strong> in Daena and select the folder containing
+            <code>project.json</code>. Find <em>The Sounding Bell</em> in Writing Studio.
+          </p>
+        </div>
+        <div class="sample__actions">
+          <a class="btn btn--primary" href={withBase('/examples/Eldermere.zip')} download>
+            <span aria-hidden="true" set:html={Download} /> Download Eldermere (ZIP)
+          </a>
+          <a class="link" href={withBase('/docs/getting-started/your-first-world/')}
+            >Start from scratch</a
+          >
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="section keep" aria-labelledby="keep-title">
     <div class="content-shell">
-      <span class="overline">Ownership</span>
-      <h2 id="keep-title" class="section-heading">Your world belongs to you.</h2>
+      <span class="overline">Project storage</span>
+      <h2 id="keep-title" class="section-heading">Where your work lives</h2>
       <div class="keep__grid">
         {
           keeps.map((item) => (
@@ -188,10 +205,10 @@ const keeps = [
       </ul>
       <div class="notice plugins__notice" role="status">
         <Fragment set:html={Info} />
-        <strong>Help when you ask for it.</strong>
+        <strong>AI is off by default.</strong>
         <span>
-          AI is optional: nothing happens until you opt in, and every result is a proposal you
-          accept or reject.{' '}
+          If you enable it for a project, you choose the model and review each suggestion before it
+          changes your text.{' '}
           <a class="link" href={withBase('/docs/ai/enabling-ai/')}>Read about AI in Daena</a>
         </span>
       </div>
@@ -202,11 +219,10 @@ const keeps = [
     <div class="content-shell get__row">
       <div>
         <h2 id="get-title" class="section-heading">
-          Build your archive. <em class="accent-italic">Keep it yours.</em>
+          Write your first <em class="accent-italic">scene.</em>
         </h2>
         <p class="section-copy">
-          Daena Archive is free and open source. Download the app, explore the source, or help shape
-          what comes next.
+          Daena is in beta. Keep a backup of your project before upgrading.
         </p>
       </div>
       <div class="get__actions">
@@ -436,15 +452,32 @@ const keeps = [
     color: var(--ink-soft);
     font-size: 0.875rem;
   }
-  .first-world {
-    display: inline-flex;
+  .sample {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2);
-    margin-top: var(--space-4);
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+    margin-top: var(--space-5);
+    border-top: 1px solid var(--line);
   }
-  .first-world :global(svg) {
-    width: 1rem;
-    height: 1rem;
+  .sample > div:first-child {
+    flex: 1 1 28rem;
+    max-width: var(--measure);
+  }
+  .sample h3 {
+    font: 500 1.5rem/1.2 var(--font-display);
+  }
+  .sample p {
+    margin-top: var(--space-2);
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+  .sample__actions {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
   }
   .archive .section-copy {
     margin-top: var(--space-3);

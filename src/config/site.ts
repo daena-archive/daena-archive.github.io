@@ -11,7 +11,7 @@ export const siteConfig = {
   name: 'Daena Archive',
   shortName: 'Daena',
   description:
-    'A free, open-source, local-first desktop studio for building fictional worlds and writing stories in them.',
+    'Write fiction, map places and trace family trees in Daena Archive, a free, open-source desktop app that works offline.',
   status: release.tag.includes('-beta.') ? 'Beta' : 'Stable',
   latestRelease: release.tag,
   desktop: release as DesktopBuild,

@@ -45,7 +45,7 @@ const people = [
           class:list={['card', { 'is-active': person.key === 'mira' }]}
           data-set={`house-person:${person.key}`}
           data-tab-title={person.name}
-          style={`left: ${person.x}px; top: ${person.y}px;`}
+          style={`--x: ${person.x}px; top: ${person.y}px;`}
         >
           <span class="card__avatar">
             <EntityGlyph type="person" size={34} />
@@ -64,6 +64,7 @@ const people = [
 <style>
   .tree {
     position: relative;
+    container-type: inline-size;
     min-height: 0;
     flex: 1;
     overflow: hidden;
@@ -90,6 +91,7 @@ const people = [
     position: absolute;
     inset: 0;
     width: 710px;
+    max-width: none;
     height: 330px;
     color: var(--ink-muted);
   }
@@ -119,6 +121,7 @@ const people = [
   }
   .card {
     position: absolute;
+    left: var(--x);
     display: flex;
     width: 200px;
     box-sizing: border-box;
@@ -177,6 +180,36 @@ const people = [
     font-style: normal;
     letter-spacing: 0.05em;
     text-transform: uppercase;
+  }
+  @container (max-width: 520px) {
+    .tree__stage {
+      width: 100%;
+    }
+    .tree__edges {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .union {
+      left: calc(50% - 11px);
+    }
+    .card {
+      width: calc(50% - 28px);
+      justify-content: center;
+      padding: 0 4px;
+    }
+    .card[data-set='house-person:mira'] {
+      left: 6px;
+    }
+    .card[data-set='house-person:elian'] {
+      left: calc(50% + 22px);
+    }
+    .card[data-set='house-person:neris'] {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .card__avatar {
+      display: none;
+    }
   }
   @media (max-width: 52rem) {
     .tree {

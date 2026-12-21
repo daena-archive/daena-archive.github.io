@@ -6,33 +6,25 @@ import { ArrowUpRight, GitFork, MessagesSquare, Puzzle } from 'lucide-static';
 const links = [
   {
     icon: GitFork,
-    title: 'Contribute to Daena',
-    body: 'Read the repository guidance, choose a bounded issue, and keep architectural contracts and user data ownership in view.',
+    title: 'Contribute code',
+    body: 'Pick an issue, set up a local build and run the checks for your change.',
     label: 'Contribution guide',
     href: siteConfig.contributing,
   },
   {
     icon: MessagesSquare,
-    title: 'Ask and propose',
-    body: 'Use GitHub Discussions for product questions and design directions. Use Issues for reproducible defects and scoped work.',
+    title: 'Ask a question',
+    body: 'Ask how other writers organise their projects, or describe a feature you’d like to use.',
     label: 'Open discussions',
     href: siteConfig.discussions,
   },
   {
     icon: Puzzle,
-    title: 'Prepare a plugin',
-    body: 'Build an extension, test it in Daena, and learn how to submit it for review.',
+    title: 'Build a plugin',
+    body: 'Test an extension in Daena and submit it to the community registry for review.',
     label: 'Plugin development',
     href: withBase('/docs/developer/plugin-development/'),
   },
-  // Hidden until the showcase returns to the navigation.
-  // {
-  //   icon: GalleryVerticalEnd,
-  //   title: 'Prepare a showcase',
-  //   body: 'Future entries will be moderated, content-driven project exhibitions—not a social feed. Creator consent, useful context, and accurate attribution come first.',
-  //   label: 'See the initial format',
-  //   href: withBase('/showcase/'),
-  // },
 ];
 ---
 
@@ -42,11 +34,10 @@ const links = [
 >
   <header class="page-hero">
     <div class="content-shell">
-      <span class="overline">Community · Contribution</span>
-      <h1 class="page-heading">Build worlds together, even when the archives are your own.</h1>
+      <span class="overline">Community</span>
+      <h1 class="page-heading">Help improve Daena</h1>
       <p class="lede">
-        Daena is local-first, but its source, design decisions, bug reports, plugins, and showcase
-        can be shaped in public.
+        Tell us where you got stuck, suggest a change or contribute a fix on GitHub.
       </p>
     </div>
   </header>
@@ -69,18 +60,19 @@ const links = [
 
     <section class="panel principles" aria-labelledby="principles-heading">
       <div>
-        <span class="overline">Participation principles</span>
-        <h2 id="principles-heading">Specific, kind, and technically honest.</h2>
+        <h2 id="principles-heading">Report a bug</h2>
       </div>
       <div>
         <ul>
-          <li>Do not present roadmap ideas as released behavior.</li>
-          <li>Respect project ownership, privacy, and creator attribution.</li>
-          <li>Report evidence and reproduction steps rather than vague failure.</li>
-          <li>Keep changes bounded enough to review and verify.</li>
+          <li>Include your operating system and Daena version.</li>
+          <li>List the steps you took, what you expected and what happened.</li>
+          <li>
+            Remove private details from screenshots. If a project is needed, use a small example you
+            can share.
+          </li>
         </ul>
-        <a class="btn btn--quiet" href={siteConfig.repository}
-          >Visit GitHub <span aria-hidden="true" set:html={ArrowUpRight} /></a
+        <a class="btn btn--quiet" href={siteConfig.issues}
+          >Open GitHub Issues <span aria-hidden="true" set:html={ArrowUpRight} /></a
         >
       </div>
     </section>

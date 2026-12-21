@@ -4,4 +4,4 @@ order: 10
 category: product
 ---
 
-Daena is a local-first, open-source desktop studio for building and organizing fictional worlds. It brings lore, relationships, history, maps, languages, writing, and extensions into one connected project.
+Daena is a desktop app for writers and worldbuilders. You can draft a chapter, follow a character’s name to their biography and check where they were during an event.

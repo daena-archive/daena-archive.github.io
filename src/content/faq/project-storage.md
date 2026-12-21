@@ -4,4 +4,4 @@ order: 30
 category: privacy
 ---
 
-Each project lives in a folder on your computer. Daena uses a local runtime database for active work and produces deterministic portable checkpoints using Markdown, JSON, and native assets. See the storage guide before manually changing or deleting the machine-local `.daena/` directory.
+In a folder you choose. Daena keeps a working database in `.daena/` and saves portable copies of your writing and records as Markdown and JSON. [Back up the entire folder](../docs/project-storage/how-projects-are-stored/), including hidden files.

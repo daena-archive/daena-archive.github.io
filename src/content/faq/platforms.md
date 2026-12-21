@@ -4,4 +4,4 @@ order: 100
 category: technical
 ---
 
-Check the [download page](/download/) for Windows, macOS, and Linux builds. The available platforms can differ between alpha and beta releases.
+Daena has builds for Windows, macOS and Linux. Check the [download page](../download/) for your processor and release. An alpha may support a platform before the beta does.

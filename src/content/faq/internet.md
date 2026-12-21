@@ -4,4 +4,4 @@ order: 40
 category: privacy
 ---
 
-The core application is designed for local, offline use. Optional actions can require a network connection, including remote AI providers, Git remotes, downloads, or external integrations.
+You can write, edit and open projects offline. Downloads, remote AI services and syncing with a remote Git repository need a connection.

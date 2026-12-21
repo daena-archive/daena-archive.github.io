@@ -389,4 +389,29 @@ const details = [
       display: none;
     }
   }
+  @media (max-width: 38rem) {
+    .tl :global(.vis),
+    .tl-card span {
+      display: none;
+    }
+    .tl-outline {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 4px;
+      padding: var(--space-2);
+      border-right: 0;
+      align-items: center;
+    }
+    .tl-heading {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 4px;
+    }
+    .tl-year {
+      margin-block: 0;
+    }
+    .tl-card strong {
+      line-height: 1.25;
+    }
+  }
 </style>
