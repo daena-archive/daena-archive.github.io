@@ -5,9 +5,21 @@ sidebar:
   order: 2
 ---
 
-Open a folder from the project switcher — **Open project folder**, or **Open another folder** once a project is already open — and choose a folder you control. Daena initializes a project there; a fresh, empty folder is the cleanest start, but an existing folder with a valid `project.json` simply opens. The project folder is the boundary for authored records, portable checkpoints, assets, and machine-local runtime state.
+## Start a new project
 
-To move a project later, move or copy the whole folder.
+1. Choose **New project** on the welcome screen.
+2. In the folder picker, create an empty folder called **Eldermere** in Documents. Select that folder and confirm.
+3. Look for **Eldermere** above **Home** in the sidebar. You’re ready to [build your first world](/docs/getting-started/your-first-world/).
+
+<a class="guide-shot" href="../../../images/onboarding/new-project.webp" aria-label="Enlarge screenshot. Daena welcome screen with New project and Open folder in the upper left.">
+  <img src="../../../images/onboarding/new-project.webp" alt="Daena welcome screen with New project and Open folder in the upper left." width="1800" height="1086" loading="lazy" />
+</a>
+
+## Reopen a project
+
+Choose **Open folder** and select the folder that contains `project.json`. If a project is already open, use **Open another folder** in the project switcher. You can also choose a recent project by name.
+
+To move a project later, close Daena and move or copy the whole folder.
 
 ## Choose a useful location
 
@@ -32,4 +44,4 @@ Do not delete `.daena/` while a checkpoint is pending or failed; it can contain 
 
 Next, build [your first connected world](/docs/getting-started/your-first-world/) from one place, one person, and one event.
 
-<!-- TODO(screenshot): project switcher — empty/welcome state with the Open project folder action visible, plus the folder picker. Keep the captured path generic (no personal username). -->
+<!-- TODO(screenshot): Show the empty folder in the native picker using a generic path. -->

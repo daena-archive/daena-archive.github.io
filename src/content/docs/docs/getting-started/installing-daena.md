@@ -1,6 +1,6 @@
 ---
 title: Installing Daena
-description: Find the current beta builds and verify release-specific requirements.
+description: Install Daena and handle first-launch prompts from Windows SmartScreen and macOS Gatekeeper.
 sidebar:
   order: 1
 ---
@@ -9,11 +9,9 @@ Open the [download page](/download/) and choose the current release for your com
 
 Read the release notes before upgrading and keep a separate backup of your project folder. Use alpha builds only with a copy of your project. If your system only has an alpha, you can wait for a beta.
 
-## Verify your download
+## Unsigned builds
 
-Expand the installation instructions beside your download. If GitHub provides a SHA-256 digest, the page shows it with a command for that exact archive. Run the command from the folder containing the downloaded file, before extracting it. If your browser renamed the file, use its new name in the command.
-
-Compare the full result with the displayed digest. Uppercase and lowercase letters are equivalent. If the values differ, discard the download. A match confirms that the file matches the published archive. It does not replace a developer signature.
+The Windows and macOS downloads are unsigned. Download only from the [official Daena releases](https://github.com/daena-archive/daena/releases). The first time you open Daena, you may need to approve it for your computer.
 
 ## Windows
 
@@ -23,7 +21,9 @@ Choose the ZIP for Windows 10 or 11 on a 64-bit Intel or AMD computer. Check **S
 2. Run the `.exe` installer and follow its prompts.
 3. Open **Daena Archive** from the Start menu.
 
-The installer is unsigned. If Microsoft Defender SmartScreen warns about the publisher, check that you downloaded the file from the [official Daena releases](https://github.com/daena-archive/daena/releases) and verify it before deciding whether to proceed.
+If Microsoft Defender SmartScreen displays **Windows protected your PC** for the unrecognized installer, select **More info**. Check the filename, then select **Run anyway** if you trust the download and Windows offers that option. If the option is missing on a managed computer, ask your administrator.
+
+A malware detection is a different warning. Stop if Microsoft Defender reports a threat. Keep antivirus protection on and do not add a file or folder exclusion.
 
 ## macOS
 
@@ -33,7 +33,7 @@ Open **Apple menu → About This Mac**. Look for an Apple chip, such as M1 or M2
 2. Drag **Daena Archive** to **Applications** and eject the disk image.
 3. Launch **Daena Archive** from Applications.
 
-If macOS cannot verify the developer, check the source and digest. Only if you trust the app, follow [Apple’s instructions for opening an unsigned app](https://support.apple.com/en-us/102445) in **Privacy & Security**. Stop if macOS reports malware or a damaged application.
+If Gatekeeper cannot verify the developer, check that your download came from the official release. If you trust this copy, open **System Settings → Privacy & Security** after the first attempt. Look for Daena Archive, click **Open Anyway**, then confirm. On macOS 12, look under **System Preferences → Security & Privacy → General**. See [Apple’s guidance on approving an app](https://support.apple.com/en-us/102445). Stop if macOS reports malware or a damaged application.
 
 ## Linux
 
@@ -44,6 +44,12 @@ Run `uname -m` in a terminal. The AppImage is for `x86_64` computers. Older rele
 3. If the terminal reports “Permission denied”, run `chmod +x Daena.AppImage` once, then try again.
 
 For FUSE errors, follow the [AppImage instructions for your distribution](https://docs.appimage.org/user-guide/troubleshooting/fuse.html).
+
+## Optional checksum verification
+
+Selecting **Download** opens the installation instructions for that build. You can also expand them manually before downloading. If GitHub provides a digest, expand **Verify the SHA-256 checksum** to see the command for that archive. Run the command from the folder containing the downloaded file, before extracting it. If your browser renamed the file, use its new name in the command.
+
+Compare the full result with the displayed digest. Uppercase and lowercase letters are equivalent. If the values differ, discard the download. A match confirms that the file matches the published archive. It does not replace a developer signature.
 
 ## After installation
 

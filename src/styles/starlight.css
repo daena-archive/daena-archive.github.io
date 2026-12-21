@@ -336,3 +336,20 @@ starlight-menu-button button:focus-visible {
     transition: none !important;
   }
 }
+
+.sl-markdown-content .guide-shot {
+  display: block;
+  cursor: zoom-in;
+  border-radius: var(--radius-md);
+  outline-offset: 4px;
+}
+
+.sl-markdown-content .guide-shot img {
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.sl-markdown-content .guide-shot:is(:hover, :focus-visible) {
+  outline: 2px solid var(--sl-color-text-accent);
+}

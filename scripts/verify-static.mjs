@@ -53,6 +53,24 @@ for (const file of walk(root).filter((path) => path.endsWith('.html'))) {
   const html = readFileSync(file, 'utf8');
 
   if (pagePath === '/download/') {
+    const warning = html.indexOf('id="first-launch"');
+    if (
+      warning < 0 ||
+      warning > html.indexOf('data-platform=') ||
+      !html.slice(warning, html.indexOf('data-platform=')).includes('unsigned')
+    ) {
+      errors.push('download/ -> missing unsigned app notice before the builds');
+    }
+    const prompts = { Windows: 'Run anyway', macOS: 'Open Anyway' };
+    for (const [, platform, row] of html.matchAll(
+      /<article[^>]*data-platform="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g,
+    )) {
+      if (!row.includes('/releases/download/') || !prompts[platform]) continue;
+      const instructions = row.split('class="digest"')[0];
+      if (!instructions.includes(prompts[platform])) {
+        errors.push(`download/ -> missing ${platform} first-launch help before the checksum`);
+      }
+    }
     const links = [...html.matchAll(/href="([^"]+\/releases\/download\/[^"]+)"/g)].map(
       (match) => match[1],
     );

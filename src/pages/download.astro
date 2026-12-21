@@ -21,7 +21,7 @@ const platforms = [
       'Open the extracted folder and run the .exe installer.',
       'Follow the setup prompts and open Daena Archive from the Start menu.',
     ],
-    help: 'If SmartScreen warns about an unknown publisher, check the source and file digest before continuing.',
+    help: 'The Windows installer is unsigned. Check the source before you run it.',
   },
   {
     name: 'macOS',
@@ -72,9 +72,18 @@ const channels = [
         Choose a build for your computer. All downloads come from GitHub. If you’re upgrading, back
         up your project folder first.
       </p>
+      <aside class="notice notice--warning" role="note" id="first-launch">
+        <Fragment set:html={TriangleAlert} />
+        <strong>Daena Archive is unsigned on Windows and macOS.</strong>
+        <p>
+          Microsoft Defender SmartScreen or Apple Gatekeeper may block the first launch. Choose
+          Download to see the steps for your system. Only open a copy you trust from Daena’s GitHub
+          releases.
+        </p>
+      </aside>
     </div>
   </header>
-  <div class="content-shell page-body" id="first-launch">
+  <div class="content-shell page-body">
     {
       channels.map(({ build, testing }) => (
         <section
@@ -144,8 +153,12 @@ const channels = [
                     {asset && (
                       <details>
                         <summary>
-                          Install on {name}
-                          {asset.sha256 ? ' and verify download' : ''}
+                          Install on {name} ·{' '}
+                          {name === 'macOS'
+                            ? 'Gatekeeper'
+                            : name === 'Windows'
+                              ? 'SmartScreen'
+                              : 'AppImage permissions'}
                         </summary>
                         <div class="instructions">
                           <div>
@@ -165,9 +178,42 @@ const channels = [
                               Installation guide
                             </a>
                           </div>
+                          {name === 'Windows' && (
+                            <div class="prompt">
+                              <h4>“Windows protected your PC”</h4>
+                              <p>
+                                If Microsoft Defender SmartScreen says the app is unrecognized,
+                                select <strong>More info</strong>. Check the installer name, then
+                                select <strong>Run anyway</strong> if you trust this download and
+                                the option is available.
+                              </p>
+                              <p>
+                                If Defender reports malware, stop. Leave antivirus protection on and
+                                do not add an exclusion.
+                              </p>
+                            </div>
+                          )}
+                          {name === 'macOS' && (
+                            <div class="prompt">
+                              <h4>If Gatekeeper blocks Daena</h4>
+                              <p>
+                                If you trust this copy, try opening it once. Then go to{' '}
+                                <strong>System Settings → Privacy &amp; Security</strong>. Find
+                                Daena Archive, select <strong>Open Anyway</strong> and confirm. This
+                                approves just this app.
+                              </p>
+                              <p>
+                                On macOS 12, look in{' '}
+                                <strong>
+                                  System Preferences → Security &amp; Privacy → General
+                                </strong>
+                                . Stop if macOS reports malware or damage.
+                              </p>
+                            </div>
+                          )}
                           {asset.sha256 && (
-                            <div>
-                              <h4>Verify the archive</h4>
+                            <details class="digest">
+                              <summary>Optional · Verify the SHA-256 checksum</summary>
                               <p>
                                 Before opening the file, run this in {shell} from the download
                                 folder.
@@ -178,7 +224,7 @@ const channels = [
                                 discard the file.
                               </p>
                               <code>{asset.sha256}</code>
-                            </div>
+                            </details>
                           )}
                         </div>
                       </details>
@@ -241,13 +287,14 @@ const channels = [
     if (recommended) {
       row.classList.add('recommended');
       row.parentElement?.prepend(row);
-      instructions.open = true;
     }
   });
   for (const row of document.querySelectorAll('.build')) {
     const instructions = row.querySelector('details');
     row.querySelector('.action a')?.addEventListener('click', () => {
-      if (instructions) instructions.open = true;
+      if (!instructions) return;
+      instructions.open = true;
+      instructions.scrollIntoView({ block: 'nearest' });
     });
   }
 </script>
@@ -265,8 +312,15 @@ const channels = [
     gap: var(--space-7);
     padding-block: var(--space-6) var(--space-8);
   }
+  .notice {
+    margin-top: var(--space-4);
+  }
+  .notice p {
+    margin: 0;
+  }
   .channel,
-  #first-launch {
+  #first-launch,
+  .build details {
     scroll-margin-top: calc(var(--header-height) + var(--space-4));
   }
   .channel-head,
@@ -392,6 +446,20 @@ const channels = [
     margin-top: var(--space-4);
     padding-top: var(--space-4);
     border-top: 1px solid var(--line);
+  }
+  .prompt {
+    border-left: 2px solid var(--warning-line);
+    padding-left: var(--space-4);
+  }
+  .prompt strong {
+    color: var(--ink);
+  }
+  .digest {
+    grid-column: 1/-1;
+    min-width: 0;
+  }
+  .digest summary {
+    margin: 0;
   }
   .instructions h4 {
     font: 600 0.875rem/1.5 var(--font-ui);

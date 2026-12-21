@@ -1,31 +1,67 @@
 ---
 title: Your first world
-description: A small, connected path through Lore, Timeline, and Writing Studio.
+description: Connect Mira Vale to her hometown, add an encounter and link both records from a manuscript in Daena.
 sidebar:
   order: 3
 ---
 
-Start with one place, one person, and one event. Ten unhurried minutes with three connected records teaches more about Daena than an afternoon of empty setup.
+The tide is coming in early. Mira Vale has a few minutes to warn the people of Eldermere before the sea covers the road. In about ten minutes, you’ll turn that idea into two Lore entries, an encounter and a scene.
 
-The names below are examples. Use your own world, or follow along with Eldermere as a placeholder.
+Start in a [new project](/docs/getting-started/creating-a-project/). The screenshots show the desktop app with the example filled in. Select any screenshot to enlarge it.
 
-## The exercise
+## Create Eldermere
 
-1. **Create a place in Lore, such as Eldermere.** Open Lore, choose New, and give the record a name. Write a few sentences in its document — enough to remember what the place feels like. Leave structured fields alone for now.
-2. **Create a person and relate them to the place.** Create a second Lore entry, for example Mira Vale, then link the person to Eldermere. The link works in both directions: the place shows the person, and the person shows the place.
-3. **Add an encounter in Timeline and select both records as context.** Create an encounter, give it a date, and add the person and the place as participants and location. (Encounters carry participants and locations; plain events carry dates and era links.) Keep the date simple — history should add context, not bookkeeping.
-4. **Open Writing Studio and reference the person from a short scene.** Create a manuscript, write a paragraph, and link the person's name to their record. The manuscript keeps readable text; Daena keeps the underlying link to the stable record.
+1. Open **Lore library → All templates**. Under **Lore**, choose **Place**.
+2. Enter **Eldermere** in **Name** and select **Create Place**. You can leave **More details** closed.
+3. Open **Edit** and write a short description. Switch to **Article** to read it back.
 
-## What to notice
+> At low tide, a road of black stones leads out of Eldermere. It disappears beneath the water before noon.
 
-Different modules contribute views and meaning, while the records remain part of one archive. The Mira Vale you linked to Eldermere is the same person in the encounter and the manuscript. Renaming her later keeps those links intact.
+<a class="guide-shot" href="../../../images/onboarding/lore-templates.webp" aria-label="Enlarge screenshot. The Lore template gallery has Place between Person and Artifact.">
+  <img src="../../../images/onboarding/lore-templates.webp" alt="The Lore template gallery has Place between Person and Artifact." width="1450" height="282" loading="lazy" />
+</a>
 
-If something looks thin at this stage, that is expected. A record can remain a few sentences now and grow into a full reference entry later without being moved into another system.
+## Connect Mira to Eldermere
+
+1. Choose **All templates → Person**. Name her **Mira Vale** and select **Create Person**.
+2. In **Edit**, give her a reason to notice the rising water.
+
+   > Mira charts the western shoals of Eldermere. She knows the tide tables by heart and keeps a spare pencil in her boot.
+
+3. In Mira’s inspector, open **Relationships**. Expand **Lore**, find **Born in**, search for **Eldermere** and select the place you created.
+4. Check that Eldermere appears under **Born in** and choose **Done**. Open Eldermere’s **Backlinks** to find Mira from the other direction.
+
+<a class="guide-shot" href="../../../images/onboarding/born-in.webp" aria-label="Enlarge screenshot. Mira Vale’s Relationships tab with Eldermere selected under Born in.">
+  <img src="../../../images/onboarding/born-in.webp" alt="Mira Vale’s Relationships tab with Eldermere selected under Born in." width="1170" height="1220" loading="lazy" />
+</a>
+
+## Add an encounter
+
+1. Open **Timeline → All templates → Encounter**. Name it **The Early Tide** and create it.
+2. In the inspector, open **Relationships → Timeline**. Select **Eldermere** under **Location** and **Mira Vale** under **Participants**.
+3. Choose **Done**. Under **Starts**, select **Add a date** and pick the day the tide came in early. You can leave the end date empty.
+
+<a class="guide-shot" href="../../../images/onboarding/encounter.webp" aria-label="Enlarge screenshot. The Early Tide has two Timeline links, Eldermere as the location and Mira Vale as a participant.">
+  <img src="../../../images/onboarding/encounter.webp" alt="The Early Tide has two Timeline links, Eldermere as the location and Mira Vale as a participant." width="1170" height="925" loading="lazy" />
+</a>
+
+**Missing Participants?** Check the type at the top of the inspector. A **Timeline event** supports dates and eras. Choose **Encounter** for the location and participant fields.
+
+## Write the scene
+
+1. Open **Writing Studio → Manuscripts → New manuscript**. Create **The Sounding Bell** and switch to **Edit**.
+2. Type the opening below. When you reach Mira’s name, type `@Mira` and select **Mira Vale** from the suggestions. Do the same with `@Elder` for **Eldermere**.
+
+   > At first light, Mira Vale found the tide three marks higher than the tables allowed. Beyond the glass, Eldermere was already awake.
+
+3. Switch to **Article**. Both names should be underlined. Follow **Mira Vale** back to her Lore entry. If a name is plain text, return to **Edit** and select the record from the `@` suggestions.
+
+<a class="guide-shot" href="../../../images/onboarding/manuscript.webp" aria-label="Enlarge screenshot. The Sounding Bell in Writing Studio with Mira Vale and Eldermere underlined in the opening paragraph.">
+  <img src="../../../images/onboarding/manuscript.webp" alt="The Sounding Bell in Writing Studio with Mira Vale and Eldermere underlined in the opening paragraph." width="1800" height="509" loading="lazy" />
+</a>
 
 ## Where to go next
 
-- Open the world graph for Eldermere to see the three records connected.
-- Read [Understanding the workspace](/docs/getting-started/workspace/) to learn where Lore, Timeline, Maps, Languages, and Writing Studio each fit.
-- Read [Entities and concepts](/docs/core-concepts/entities-and-concepts/) to understand why identity stays stable while names and types change.
-
-<!-- TODO(screenshot): your-first-world — 2 captures: (1) Lore entry for a place with one relationship visible, (2) manuscript paragraph with one linked reference. Use the Eldermere/Mira Vale demo names so captions match the text. -->
+- Open **Lore library → Graph** to see how the records connect. Renaming Mira later keeps the links intact.
+- [Put Eldermere on a map](/docs/maps/linking-lore/) using the example coastline or your own image.
+- Explore [the workspace](/docs/getting-started/workspace/) or learn how [entities and concepts](/docs/core-concepts/entities-and-concepts/) keep the same identity across views.
