@@ -2,6 +2,11 @@ import release from './release.json';
 
 const repository = 'https://github.com/daena-archive/daena';
 
+export interface DesktopBuild {
+  tag: string;
+  assets: { name: string; size: number; sha256: string | null }[];
+}
+
 export const siteConfig = {
   name: 'Daena Archive',
   shortName: 'Daena',
@@ -9,7 +14,8 @@ export const siteConfig = {
     'A free, open-source, local-first desktop studio for building fictional worlds and writing stories in them.',
   status: release.tag.includes('-beta.') ? 'Beta' : 'Stable',
   latestRelease: release.tag,
-  alpha: release.alpha as { tag: string; assets: string[] } | null,
+  desktop: release as DesktopBuild,
+  alpha: release.alpha as DesktopBuild | null,
   releaseNotes: `${repository}/releases/tag/${release.tag}`,
   pluginRegistry: 'https://github.com/daena-archive/plugin-registry',
   license: 'Apache-2.0',
@@ -20,13 +26,6 @@ export const siteConfig = {
   contributing: 'https://github.com/daena-archive/daena/blob/main/CONTRIBUTING.md',
   discord: '',
 } as const;
-
-export function downloadUrl(suffix: string, build: { tag: string; assets: string[] } = release) {
-  const name = `daena-${build.tag}-${suffix}`;
-  return build.assets.includes(name)
-    ? `${siteConfig.releases}/download/${build.tag}/${name}`
-    : undefined;
-}
 
 export const navItems = [
   { label: 'Home', href: '/' },

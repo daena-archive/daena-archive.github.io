@@ -5,36 +5,52 @@ sidebar:
   order: 1
 ---
 
-Daena is in active beta development. The [download page](/download/) lists the current builds for each platform. Alpha builds are for testing with a copy of your project.
+Open the [download page](/download/) and choose the current release for your computer. The page highlights a build when it can match your operating system and processor. You can always choose a different computer manually.
 
-## Install from a release
+Read the release notes before upgrading and keep a separate backup of your project folder. Use alpha builds only with a copy of your project. If your system only has an alpha, you can wait for a beta.
 
-1. Read the notes for your chosen version on [GitHub Releases](https://github.com/daena-archive/daena/releases), including any migration or project-format notices.
-2. Download the build for your operating system.
-3. Install and open Daena Archive.
-4. Continue with [Creating a project](/docs/getting-started/creating-a-project/).
+## Verify your download
 
-Release notes may also list known limitations for that build. Treat them as part of the install step, not as optional reading.
+Expand the installation instructions beside your download. If GitHub provides a SHA-256 digest, the page shows it with a command for that exact archive. Run the command from the folder containing the downloaded file, before extracting it. If your browser renamed the file, use its new name in the command.
 
-## Linux x86_64
+Compare the full result with the displayed digest. Uppercase and lowercase letters are equivalent. If the values differ, discard the download. A match confirms that the file matches the published archive. It does not replace a developer signature.
 
-On a 64-bit Intel or AMD system, choose a release that lists a Linux AppImage. Older archives ending in `-linux-x86_64.tar.gz` may contain a Debian package instead. For an AppImage, extract the archive and open a terminal in the extracted folder. Run the AppImage directly with `./Daena.AppImage`.
+## Windows
 
-If you see “Permission denied,” run `chmod +x Daena.AppImage` and try again. If the error mentions FUSE, follow the [AppImage instructions for your distribution](https://docs.appimage.org/user-guide/troubleshooting/fuse.html).
+Choose the ZIP for Windows 10 or 11 on a 64-bit Intel or AMD computer. Check **Settings → System → About → System type** if you’re unsure.
 
-## Before installing
+1. Right-click the ZIP, choose **Extract All**, and open the extracted folder.
+2. Run the `.exe` installer and follow its prompts.
+3. Open **Daena Archive** from the Start menu.
 
-- Keep a separate backup of any project you care about while Daena is beta. Storage may change before `v1.0`.
-- Do not assume an installer exists for a platform merely because Tauri can target it. If there is no published build for your system, there is no supported install path for it yet.
-- If you are upgrading, read the new release notes before opening an existing project with the new build.
+The installer is unsigned. If Microsoft Defender SmartScreen warns about the publisher, check that you downloaded the file from the [official Daena releases](https://github.com/daena-archive/daena/releases) and verify it before deciding whether to proceed.
+
+## macOS
+
+Open **Apple menu → About This Mac**. Look for an Apple chip, such as M1 or M2. The Apple Silicon build requires macOS 12 or later and does not run on Intel Macs. [Identify your Mac’s processor](https://support.apple.com/en-us/116943).
+
+1. Open the ZIP, then open the `.dmg` disk image.
+2. Drag **Daena Archive** to **Applications** and eject the disk image.
+3. Launch **Daena Archive** from Applications.
+
+If macOS cannot verify the developer, check the source and digest. Only if you trust the app, follow [Apple’s instructions for opening an unsigned app](https://support.apple.com/en-us/102445) in **Privacy & Security**. Stop if macOS reports malware or a damaged application.
+
+## Linux
+
+Run `uname -m` in a terminal. The AppImage is for `x86_64` computers. Older releases may include a Debian package inside a similarly named archive. Check the release notes for those versions.
+
+1. Extract the `.tar.gz` archive into a folder you want to keep.
+2. Open a terminal there and run `./Daena.AppImage`.
+3. If the terminal reports “Permission denied”, run `chmod +x Daena.AppImage` once, then try again.
+
+For FUSE errors, follow the [AppImage instructions for your distribution](https://docs.appimage.org/user-guide/troubleshooting/fuse.html).
+
+## After installation
+
+Follow [Creating a project](/docs/getting-started/creating-a-project/) to open a folder for your world. If you’re upgrading and an existing project fails to open, keep a copy of the original folder and review the release notes for migration instructions before trying again.
 
 ## Building from source
 
-The recommended path for most authors is the published beta above. Building from source requires Deno, Rust, and the Tauri system dependencies, and is documented in `README.DEV.md` in the Daena repository.
-
-## If something goes wrong
-
-- Re-check the release page: the set of published builds is the answer to "is my OS supported?"
-- If Daena opens but a project will not open after an upgrade, stop, keep a copy of the project folder, and check the release notes for format changes before retrying.
+For Deno, Rust, and Tauri requirements, see [the developer setup guide](https://github.com/daena-archive/daena/blob/main/README.DEV.md).
 
 <!-- TODO(screenshot): install step — Releases page with the current beta assets list highlighted. Replacement: capture the latest release only; do not hard-code version numbers or platforms in the image caption. -->

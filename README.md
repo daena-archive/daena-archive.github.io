@@ -29,6 +29,8 @@ Pages checks GitHub Releases on each deployment and hourly. Scheduled runs skip 
 
 Local builds use `src/config/release.json` offline. To refresh this snapshot, run `npm run sync:release` with an authenticated GitHub CLI. Deployments refresh it in the runner without committing changes. Run the Pages workflow manually to publish immediately. The reviewed plugin version is independent of this refresh.
 
+Each download lists its archive size and installation steps. When GitHub supplies a SHA-256 digest, the page includes it and a command for that specific archive. Platform matching runs in the browser without sending device details to a service. Only a matching current build is recommended. Alpha builds always require an explicit choice. Manual selection and instructions work with JavaScript disabled.
+
 `npm run gen:tokens` writes `src/styles/tokens.css` from the Daena theme catalog. Pass the checkout path as the first argument, or set `DAENA_SOURCE_DIR`.
 
 `npm run verify:tokens` fails when `src/styles/tokens.css` differs from that generated file. Pass the checkout path as the first argument, or set `DAENA_SOURCE_DIR`.

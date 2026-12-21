@@ -9,7 +9,7 @@ const releases = execFileSync(
     '--paginate',
     'repos/daena-archive/daena/releases?per_page=100',
     '--jq',
-    '.[] | {tag_name, draft, assets: [.assets[] | {name, state, size}]}',
+    '.[] | {tag_name, draft, assets: [.assets[] | {name, state, size, digest}]}',
   ],
   { encoding: 'utf8' },
 );

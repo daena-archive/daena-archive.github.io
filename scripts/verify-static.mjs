@@ -16,7 +16,9 @@ const release = JSON.parse(readFileSync('src/config/release.json', 'utf8'));
 const expectedDownloads = [release, release.alpha]
   .filter(Boolean)
   .flatMap(({ tag, assets }) =>
-    assets.map((file) => `https://github.com/daena-archive/daena/releases/download/${tag}/${file}`),
+    assets.map(
+      ({ name }) => `https://github.com/daena-archive/daena/releases/download/${tag}/${name}`,
+    ),
   );
 let htmlCount = 0;
 let referenceCount = 0;
@@ -56,6 +58,12 @@ for (const file of walk(root).filter((path) => path.endsWith('.html'))) {
     );
     if (JSON.stringify(links.sort()) !== JSON.stringify(expectedDownloads.sort())) {
       errors.push('download/ -> installer links differ from published release assets');
+    }
+    for (const build of [release, release.alpha].filter(Boolean)) {
+      for (const { name, sha256 } of build.assets) {
+        if (sha256 && !html.includes(sha256))
+          errors.push(`download/ -> missing SHA-256 for ${name}`);
+      }
     }
   }
 

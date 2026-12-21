@@ -20,14 +20,19 @@ export function selectRelease(releases, alpha = false) {
     .filter(
       ({ name, state, size }) =>
         state === 'uploaded' &&
+        Number.isSafeInteger(size) &&
         size > 0 &&
         name.startsWith(prefix) &&
         /^(windows-x86_64\.zip|macos-aarch64\.zip|linux-x86_64\.tar\.gz)$/.test(
           name.slice(prefix.length),
         ),
     )
-    .map(({ name }) => name)
-    .sort();
+    .map(({ name, size, digest }) => ({
+      name,
+      size,
+      sha256: /^sha256:[a-f0-9]{64}$/i.test(digest) ? digest.slice(7) : null,
+    }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'en'));
   if (!assets.length && alpha) return null;
   if (!assets.length) throw new Error(`No published Daena assets for ${tag}.`);
   return { tag, assets };
