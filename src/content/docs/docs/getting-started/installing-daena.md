@@ -16,6 +16,12 @@ Daena is in active beta development. Use the [latest GitHub release](https://git
 
 Release notes may also list known limitations for that build. Treat them as part of the install step, not as optional reading.
 
+## Linux x86_64
+
+On a 64-bit Intel or AMD system, look for the release asset ending in `-linux-x86_64.tar.gz`. Extract the archive and open a terminal in the extracted folder. Run the AppImage directly with `./Daena.AppImage`.
+
+If you see “Permission denied,” run `chmod +x Daena.AppImage` and try again. If the error mentions FUSE, follow the [AppImage instructions for your distribution](https://docs.appimage.org/user-guide/troubleshooting/fuse.html).
+
 ## Before installing
 
 - Keep a separate backup of any project you care about while Daena is beta. Storage may change before `v1.0`.
