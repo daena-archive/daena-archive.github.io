@@ -7,7 +7,7 @@ sidebar:
 
 The tide is coming in early. Mira Vale has a few minutes to warn the people of Eldermere before the sea covers the road. In about ten minutes, you’ll turn that idea into two Lore entries, an encounter and a scene.
 
-Start in a [new project](/docs/getting-started/creating-a-project/). The screenshots show the desktop app with the example filled in. Select any screenshot to enlarge it.
+Start in a [new project](../creating-a-project/). The screenshots show the desktop app with the example filled in. Select any screenshot to enlarge it.
 
 ## Create Eldermere
 
@@ -64,5 +64,5 @@ Start in a [new project](/docs/getting-started/creating-a-project/). The screens
 
 - [Connect Mira to her father](../../core-concepts/relationships/#connect-two-characters) and find out who was crossing the road when the bell rang.
 - [Explore the world graph](../../lore/world-graph/) to reveal Mira’s family link and add the Tide Charts and Harbour Watch.
-- [Put Eldermere on a map](/docs/maps/linking-lore/) using the example coastline or your own image.
-- Explore [the workspace](/docs/getting-started/workspace/) or learn how [entities and concepts](/docs/core-concepts/entities-and-concepts/) keep the same identity across views.
+- [Put Eldermere on a map](../../maps/linking-lore/) using the example coastline or your own image.
+- Explore [the workspace](../workspace/) or learn how [entities and concepts](../../core-concepts/entities-and-concepts/) keep the same identity across views.

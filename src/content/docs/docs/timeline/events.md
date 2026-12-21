@@ -1,6 +1,6 @@
 ---
-title: Events and eras
-description: Record in-world history with participants, locations, and explicit dates.
+title: Events, encounters and eras
+description: Build a story timeline in Daena. Date events, group them into eras and record where characters met.
 sidebar:
   order: 1
 ---
@@ -11,7 +11,7 @@ Use Eras for named periods and Events for moments, turning points, or spans. Enc
 
 ## Working with events
 
-1. **Create from the current tab.** Use **New event** for a plain event. To link people and places, choose **All templates → Encounter**. See [The Early Tide](/docs/getting-started/your-first-world/#add-an-encounter) for an example.
+1. **Create from the current tab.** Use **New event** for a plain event. To link people and places, choose **All templates → Encounter**. See [The Early Tide](../../getting-started/your-first-world/#add-an-encounter) for an example.
 2. **Date it simply.** Give the event a date at whatever precision you actually know. Daena does not invent missing time detail.
 3. **Attach context.** Link participants, places, and related records. Date, era, and participant relationships survive renames and type changes on either side.
 4. **Check the chronology.** The chronology view refreshes after create, archive, restore, or type change — if your event is missing, check filters and type chips (which show schema names, not raw IDs) before assuming it failed to save.

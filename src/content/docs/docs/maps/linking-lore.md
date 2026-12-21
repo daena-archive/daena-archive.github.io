@@ -1,11 +1,11 @@
 ---
 title: Linking lore to maps
-description: Connect shared records to geography without duplicating them.
+description: Import a map image, mark a town on the coast and open it from the Lore library. Includes a sample map.
 sidebar:
   order: 2
 ---
 
-Give a place in Lore a location on a map. You can use **Eldermere** from [your first world](/docs/getting-started/your-first-world/#create-eldermere) or any existing place. Maps is in beta.
+Give a place in Lore a location on a map. You can use **Eldermere** from [your first world](../../getting-started/your-first-world/#create-eldermere) or any existing place. Maps is in beta.
 
 ## Start with a coastline
 

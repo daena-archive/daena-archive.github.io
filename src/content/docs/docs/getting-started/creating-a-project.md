@@ -9,7 +9,7 @@ sidebar:
 
 1. Choose **New project** on the welcome screen.
 2. In the folder picker, create an empty folder called **Eldermere** in Documents. Select that folder and confirm.
-3. Look for **Eldermere** above **Home** in the sidebar. You’re ready to [build your first world](/docs/getting-started/your-first-world/).
+3. Look for **Eldermere** above **Home** in the sidebar. You’re ready to [build your first world](../your-first-world/).
 
 <a class="guide-shot" href="../../../images/onboarding/new-project.webp" aria-label="Enlarge screenshot. Daena welcome screen with New project and Open folder in the upper left.">
   <img src="../../../images/onboarding/new-project.webp" alt="Daena welcome screen with New project and Open folder in the upper left." width="1800" height="1086" loading="lazy" />
@@ -40,8 +40,8 @@ Do not delete `.daena/` while a checkpoint is pending or failed; it can contain 
 
 - Create one folder per project, and keep unrelated files out of it.
 - Keep a separate backup of important projects outside the project folder.
-- Read [How projects are stored](/docs/project-storage/how-projects-are-stored/) before editing portable files by hand or deleting anything inside `.daena/`.
+- Read [How projects are stored](../../project-storage/how-projects-are-stored/) before editing portable files by hand or deleting anything inside `.daena/`.
 
-Next, build [your first connected world](/docs/getting-started/your-first-world/) from one place, one person, and one event.
+Next, build [your first connected world](../your-first-world/) from one place, one person, and one event.
 
 <!-- TODO(screenshot): Show the empty folder in the native picker using a generic path. -->

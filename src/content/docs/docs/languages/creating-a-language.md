@@ -1,6 +1,6 @@
 ---
-title: Creating a language
-description: Begin with an overview, then add vocabulary and linguistic structure as needed.
+title: Creating a fictional language
+description: Build a conlang in Daena. Add words, translations, sounds, grammar and sample sentences to a searchable lexicon.
 sidebar:
   order: 1
 ---

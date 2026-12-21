@@ -1,6 +1,6 @@
 ---
-title: Creating entries
-description: Build a lore record from prose, fields, relationships, and assets.
+title: Creating Lore entries
+description: Create a character, place or faction in Daena and add an article, relationships, images and custom fields.
 sidebar:
   order: 1
 ---
@@ -11,7 +11,7 @@ Write freely in the record's document and add structured fields only where they 
 
 ## A simple workflow
 
-1. **Create with New.** Use **All templates** to choose the type. Try [creating Eldermere](/docs/getting-started/your-first-world/#create-eldermere) with the Place template.
+1. **Create with New.** Use **All templates** to choose the type. Try [creating Eldermere](../../getting-started/your-first-world/#create-eldermere) with the Place template.
 2. **Name, then write.** Only the name is required. A few sentences today beat an empty perfect template.
 3. **Connect context with relationships.** Link the people, places, and ideas that give the entry meaning. Relationship groups are organized by defining module and stay visible from both sides.
 4. **Archive instead of deleting.** Everyday menus offer Archive, which is reversible. Permanent deletion lives in Project Center → Archive only.

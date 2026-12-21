@@ -1,6 +1,6 @@
 ---
-title: Snapshots
-description: Create and inspect explicit project-history checkpoints.
+title: Git snapshots
+description: Save a version of your Daena project before a rewrite. Review changes and choose which files to commit to Git.
 sidebar:
   order: 1
 ---

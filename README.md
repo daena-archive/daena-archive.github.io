@@ -15,6 +15,7 @@ Validation:
 npm run check
 npm run test:release
 npm run build
+npm run verify:static
 npm run format:check
 npm run verify:registry -- ../daena
 npm run gen:tokens -- ../daena

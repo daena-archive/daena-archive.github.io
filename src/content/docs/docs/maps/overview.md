@@ -1,6 +1,6 @@
 ---
-title: Maps overview
-description: Understand the current beta Maps workspace and its provider boundaries.
+title: Maps and terrain
+description: Create a physical world with climate and biomes, edit a vector map or import your own map image in Daena.
 sidebar:
   order: 1
 ---

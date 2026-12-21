@@ -1,13 +1,13 @@
 ---
-title: Documents
-description: Work with manuscripts and reference pages in Writing Studio.
+title: Manuscripts and reference pages
+description: Organize a novel into books and chapters in Writing Studio. Link people and places in the draft to their Lore entries.
 sidebar:
   order: 1
 ---
 
 Use **Manuscripts** for stories, essays, and other long-form work. Use **Reference pages** for research, plot notes, setting material, and supporting documents. These are the two Writing Studio templates; each record is a normal entity with its own document, relationships, and revision history.
 
-Type `@` followed by part of a name, then select the record from the suggestions. Daena links to its stable ID so a later rename keeps the connection intact. [Write a scene with Mira Vale](/docs/getting-started/your-first-world/#write-the-scene) to see the links in a manuscript.
+Type `@` followed by part of a name, then select the record from the suggestions. Daena links to its stable ID so a later rename keeps the connection intact. [Write a scene with Mira Vale](../../getting-started/your-first-world/#write-the-scene) to see the links in a manuscript.
 
 ## Working habits
 

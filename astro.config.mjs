@@ -1,28 +1,15 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
-import { siteConfig } from './src/config/site.ts';
-
-const repository = process.env.GITHUB_REPOSITORY?.split('/')[1];
-const repositoryOwner = process.env.GITHUB_REPOSITORY_OWNER;
-const pagesBuild = process.env.GITHUB_ACTIONS === 'true';
-const configuredBase = process.env.PUBLIC_BASE_PATH?.trim();
-const configuredSite = process.env.PUBLIC_SITE_URL?.trim();
-const organizationSite =
-  repository &&
-  repositoryOwner &&
-  repository.toLowerCase() === `${repositoryOwner}.github.io`.toLowerCase();
-const base =
-  configuredBase || (pagesBuild && repository && !organizationSite ? `/${repository}` : '/');
-const site =
-  configuredSite || (pagesBuild ? `https://${repositoryOwner}.github.io` : 'http://localhost:4321');
+import { isIndexable, siteConfig } from './src/config/site.ts';
+import { base, site } from './src/config/deployment.mjs';
 
 export default defineConfig({
   site,
   base,
   trailingSlash: 'always',
   integrations: [
-    sitemap(),
+    sitemap({ filter: (url) => isIndexable(new URL(url).pathname, base) }),
     starlight({
       title: 'Daena Archive',
       description: 'Guides and reference documentation for Daena Archive.',
@@ -104,6 +91,7 @@ export default defineConfig({
         },
       ],
       components: {
+        Head: './src/components/StarlightHead.astro',
         Header: './src/components/StarlightHeader.astro',
         ThemeProvider: './src/components/StarlightThemeProvider.astro',
       },

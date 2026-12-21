@@ -1,6 +1,6 @@
 ---
 title: Importing an existing world
-description: Bring outside material into Daena through an explicit, reviewable migration.
+description: Import an Obsidian vault, Markdown files, Word documents or a MediaWiki export into Daena. Review changes before adding them to your project.
 sidebar:
   order: 1
 ---

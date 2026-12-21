@@ -15,7 +15,7 @@ const { plugin } = Astro.props;
 const { Content } = await render(plugin);
 ---
 
-<BaseLayout title={`${plugin.data.name} plugin`} description={plugin.data.summary}>
+<BaseLayout title={plugin.data.title} description={plugin.data.summary}>
   <div class="content-shell plugin-layout">
     <div class="plugin-main">
       <header class="plugin-head">
@@ -37,8 +37,8 @@ const { Content } = await render(plugin);
       </div>
 
       <section class="panel plugin-cta" aria-labelledby="inspect-heading">
-        <h2 id="inspect-heading">Inspect before you enable.</h2>
-        <p>Check the permissions in your installed version of Daena before enabling a plugin.</p>
+        <h2 id="inspect-heading">Plugin permissions</h2>
+        <p>Open Extensions in Daena to check the permissions for your installed version.</p>
         <div class="cta-row">
           <a class="btn btn--primary" href={withBase('/plugins/')}>Back to registry</a>
           <a class="btn btn--quiet" href={withBase('/docs/plugins/permissions/')}

@@ -2,7 +2,8 @@
 name: Lore
 package: daena.lore
 author: daena-archive
-summary: Keep people, places, and factions in one library and follow the links between them.
+title: Lore library for characters, places and factions
+summary: Organize character profiles, places and factions, then explore their connections in the world graph.
 module: lore
 version: 0.1.0
 hostApi: '>=1.0.0 <2.0.0'
@@ -36,7 +37,7 @@ license: Apache-2.0
 updated: 2026-11-07
 ---
 
-Lore contributes Daena's first-party people, places, artifacts, factions, cultures, and concepts. Each entry holds a readable article and structured details, and links to others through relationships that work in both directions.
+[Create a Lore entry](../../docs/lore/creating-entries/) for a character and link it to their hometown. Open the [world graph](../../docs/lore/world-graph/) to follow that connection or filter the view to show relatives.
 
 ## Installation
 

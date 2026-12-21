@@ -64,7 +64,7 @@ The site avoids repeated equal-sized feature-card sections. Each major home-page
 
 The supplied map remains the canonical source. The website renders it as an image, not as recreated CSS, SVG, canvas, or generated art. The Eldermere quote is an independent semantic `ArchiveCard` HTML component.
 
-The original PNG remains the fallback and social preview source. Lossy WebP delivery derivatives are generated for performance, including a 960-pixel mobile variant. Cropping changes at the mobile breakpoint so the right-hand map detail remains legible while copy stays first. Dark mode uses reduced opacity and surrounding tonal overlays; it never inverts the artwork.
+The original PNG remains the fallback. Link previews use a 1200 × 630 JPEG with the same coastline, Daena’s mark and Newsreader typography. Lossy WebP delivery derivatives are generated for performance, including a 960-pixel mobile variant. Cropping changes at the mobile breakpoint so the right-hand map detail remains legible while copy stays first. Dark mode uses reduced opacity and surrounding tonal overlays; it never inverts the artwork.
 
 ## Product visuals
 
@@ -110,7 +110,11 @@ The hero has explicit dimensions and high fetch priority. Below-fold artwork is 
 
 Starlight builds a local Pagefind index for documentation. Plugin search and filters run entirely in the browser against static metadata. Global marketing-site search is intentionally deferred because the initial public dataset does not justify another index or navigation surface.
 
-Every custom page receives a unique title, description, canonical URL, Open Graph fields, and Twitter card fields from `BaseLayout`. Dynamic feature, plugin, and showcase routes use their content metadata. Astro's sitemap integration generates the complete static route index, and `robots.txt` follows the configured deployment base.
+The homepage identifies Daena Archive as a website and a free desktop application. Its structured data follows the current release. The download page labels platforms that have only an alpha build. Both use the [release data](../README.md#desktop-downloads) from GitHub.
+
+Public pages share the same preview image. Plugin titles and summaries come from their Markdown entries. The sitemap excludes the 404 page, roadmap and showcase. These pages request `noindex` while the latter two sections remain outside navigation. Direct links still work.
+
+After a build, `npm run verify:static` checks that each indexable page has a unique title and description, a matching canonical URL and sitemap entry, and a path from the homepage. Use the same site and base settings for both commands.
 
 ## Content maintenance
 

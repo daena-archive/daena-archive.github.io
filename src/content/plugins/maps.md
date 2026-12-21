@@ -2,7 +2,8 @@
 name: Maps
 package: daena.maps
 author: daena-archive
-summary: Place a city on a map and open its history from the same spot.
+title: Maps for fictional worlds
+summary: Import a map or generate terrain. Mark a town on the coast and open its history from the map.
 module: maps
 version: 0.1.0
 hostApi: '>=1.0.0 <2.0.0'
@@ -34,11 +35,11 @@ license: Apache-2.0
 updated: 2026-09-04
 ---
 
-Maps keeps geography beside the lore, events, and characters that give it meaning. Physical terrain, native vector maps, and optional external map sources all point back to the same shared places, without making a separate copy of your archive.
+[Put a place on a map](../../docs/maps/linking-lore/) using your own image or the sample coastline. You can also [generate a physical world](../../docs/maps/overview/) with landforms, climate and biomes.
 
 ## Installation
 
-Maps is bundled with Daena. Enable or disable it from the application's module management surface. Provider files and adapters, when used, keep their own requirements as noted with each provider.
+Maps is bundled with Daena. Turn it on or off in Extensions. Some map providers require additional files.
 
 ## How it connects
 
@@ -46,4 +47,4 @@ Places and events that appear on a map are the same records used elsewhere. Othe
 
 ## Maturity
 
-Maps is in beta and is actively evolving. Native terrain, editing, and provider workflows are at different stages; the roadmap marks what is ready, what is being refined, and what is still ahead.
+Maps is in beta. Keep a backup of your project before trying a new version.

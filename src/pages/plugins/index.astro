@@ -14,8 +14,8 @@ const categories = [...new Set(plugins.flatMap((plugin) => plugin.data.categorie
 ---
 
 <BaseLayout
-  title="Plugin registry"
-  description="Explore the workspaces included with Daena, check their permissions, and learn how to publish a community extension."
+  title="Worldbuilding and writing plugins"
+  description="Find Daena plugins for maps, timelines, family trees, languages, lore and writing. Check their permissions or learn how to publish your own."
 >
   <header class="page-hero">
     <div class="content-shell">
@@ -74,7 +74,7 @@ const categories = [...new Set(plugins.flatMap((plugin) => plugin.data.categorie
             class="plugin-card panel panel--interactive"
             href={withBase(`/plugins/${entrySlug(plugin.id)}/`)}
             data-plugin-card
-            data-name={`${plugin.data.name} ${plugin.data.package} ${plugin.data.summary} ${plugin.data.capabilities.join(' ')}`.toLowerCase()}
+            data-name={`${plugin.data.name} ${plugin.data.title} ${plugin.data.categories.join(' ')} ${plugin.data.package} ${plugin.data.summary} ${plugin.data.capabilities.join(' ')}`.toLowerCase()}
             data-categories={plugin.data.categories.join(' ')}
             data-status={plugin.data.status}
           >
@@ -144,10 +144,10 @@ const categories = [...new Set(plugins.flatMap((plugin) => plugin.data.categorie
     const count = document.querySelector('[data-plugin-count]');
     const empty = document.querySelector('[data-plugin-empty]');
     const update = () => {
-      const query = search.value.trim().toLowerCase();
+      const terms = search.value.toLowerCase().split(/\s+/).filter(Boolean);
       let visible = 0;
       cards.forEach((card) => {
-        const matchesSearch = !query || card.dataset.name.includes(query);
+        const matchesSearch = terms.every((term) => card.dataset.name.includes(term));
         const matchesCategory =
           category.value === 'all' || card.dataset.categories.split(' ').includes(category.value);
         const matchesStatus = status.value === 'all' || card.dataset.status === status.value;

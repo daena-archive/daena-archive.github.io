@@ -2,7 +2,8 @@
 name: Writing Studio
 package: daena.writing
 author: daena-archive
-summary: Draft a scene and link a name in the text to the character’s story.
+title: Writing Studio for novels and short stories
+summary: Write a manuscript and link names in the text to character profiles, places and events.
 module: writing
 version: 0.1.0
 hostApi: '>=1.0.0 <2.0.0'
@@ -32,7 +33,7 @@ license: Apache-2.0
 updated: 2026-11-07
 ---
 
-Writing Studio is a quiet space for long-form work. It holds manuscripts and reference pages that can point directly to the people, places, events, and language in your archive, without pretending Daena is only a word processor.
+In a [Writing Studio manuscript](../../docs/writing/documents/), type `@` and a name to link a character to the scene. Rename the character in Lore and the link still works. [Try it in the opening scene](../../docs/getting-started/your-first-world/#write-the-scene) of _The Sounding Bell_.
 
 ## Installation
 

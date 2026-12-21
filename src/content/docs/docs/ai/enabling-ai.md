@@ -1,6 +1,6 @@
 ---
 title: Enabling AI
-description: Opt in to a local or remote model provider and understand the trust boundary.
+description: Connect Daena to a local model with Ollama or LM Studio, or choose a remote provider. Enable AI separately for each project.
 sidebar:
   order: 1
 ---

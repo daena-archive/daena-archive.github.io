@@ -1,0 +1,78 @@
+---
+import { isIndexable, operatingSystems, siteConfig, withBase } from '../config/site';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+const home = new URL(withBase('/'), canonical);
+const path = canonical.pathname.slice(home.pathname.length);
+const indexable = isIndexable(canonical.pathname, import.meta.env.BASE_URL);
+const image = new URL('social/daena.jpg', home);
+const imageAlt =
+  'Daena Archive. Build the world behind the story. Offline worldbuilding for writers. A gold compass marks a forest on a coastal map.';
+
+const sections = [
+  { name: 'Documentation', path: 'docs/' },
+  { name: 'Plugins', path: 'plugins/' },
+];
+const section = sections.find((item) => path.startsWith(item.path) && path !== item.path);
+const trail = [
+  { name: siteConfig.name, item: home },
+  ...(section ? [{ name: section.name, item: new URL(section.path, home) }] : []),
+  { name: title, item: canonical },
+];
+
+const data = path
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: trail.map((item, i) => ({ '@type': 'ListItem', position: i + 1, ...item })),
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          name: siteConfig.name,
+          alternateName: siteConfig.shortName,
+          url: home,
+        },
+        {
+          '@type': 'SoftwareApplication',
+          name: siteConfig.name,
+          url: home,
+          image,
+          description: siteConfig.description,
+          applicationCategory: 'ProductivityApplication',
+          operatingSystem: operatingSystems(siteConfig.desktop),
+          softwareVersion: siteConfig.latestRelease,
+          installUrl: new URL('download/', home),
+          license: `${siteConfig.repository}/blob/main/LICENSE`,
+          isAccessibleForFree: true,
+          offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+        },
+      ],
+    };
+---
+
+<meta property="og:image" content={image} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={imageAlt} />
+{
+  indexable ? (
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(data).replaceAll('<', '\\u003c')}
+    />
+  ) : (
+    <meta name="robots" content="noindex" />
+  )
+}

@@ -12,6 +12,7 @@ const plugins = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/plugins' }),
   schema: z.object({
     name: z.string(),
+    title: z.string(),
     package: z.string(),
     author: z.string(),
     summary: z.string(),

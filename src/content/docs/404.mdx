@@ -1,0 +1,30 @@
+---
+title: Page not found
+description: Find the Daena Archive homepage, downloads and documentation.
+template: splash
+pagefind: false
+hero:
+  tagline: This link may be out of date. Try one of these pages or search the guides above.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { withBase } from '../../config/site';
+
+<CardGrid>
+  <LinkCard title="Daena Archive" href={withBase('/')} description="Try the interactive preview." />
+  <LinkCard
+    title="Download Daena"
+    href={withBase('/download/')}
+    description="Find the build for your computer."
+  />
+  <LinkCard
+    title="Documentation"
+    href={withBase('/docs/')}
+    description="Get started or find a guide."
+  />
+  <LinkCard
+    title="Plugins"
+    href={withBase('/plugins/')}
+    description="Explore the bundled workspaces."
+  />
+</CardGrid>

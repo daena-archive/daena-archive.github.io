@@ -2,7 +2,8 @@
 name: Timeline
 package: daena.timeline
 author: daena-archive
-summary: Follow characters through encounters, mark turning points, and invent your own calendar.
+title: Timelines and calendars for fictional worlds
+summary: Plot events on a story timeline, track encounters and create a calendar for your world.
 module: timeline
 version: 0.1.0
 hostApi: '>=1.0.0 <2.0.0'
@@ -36,7 +37,7 @@ license: Apache-2.0
 updated: 2026-09-04
 ---
 
-Timeline gives in-world history a home — events, encounters, eras, and calendars — while keeping every moment linked to the people, places, and records that took part in it.
+[Add an encounter](../../docs/timeline/events/) to record who met, where and when. Use familiar dates or [design a fictional calendar](../../docs/timeline/calendars/) with its own months and years.
 
 ## Installation
 

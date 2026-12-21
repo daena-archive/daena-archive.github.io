@@ -13,17 +13,22 @@
     }
   ],
   "alpha": {
-    "tag": "v0.1.0-alpha.7",
+    "tag": "v0.1.0-alpha.8",
     "assets": [
       {
-        "name": "daena-v0.1.0-alpha.7-macos-aarch64.zip",
-        "size": 22490583,
-        "sha256": "45596b1c24bd03f4d52d5a9084a0785a9e841080eedbe2aa68e9a20abcd6cf59"
+        "name": "daena-v0.1.0-alpha.8-linux-x86_64.tar.gz",
+        "size": 98305966,
+        "sha256": "b65fed6cda86e1a221b2a9b23afd870daa98eaf411c50b6a771ce9cf6a667dd7"
       },
       {
-        "name": "daena-v0.1.0-alpha.7-windows-x86_64.zip",
-        "size": 15656502,
-        "sha256": "c90d5906d792a984cf5f69a5a7ecaec7a1a549adfb8c7ebf3b11083148d633bd"
+        "name": "daena-v0.1.0-alpha.8-macos-aarch64.zip",
+        "size": 22820172,
+        "sha256": "66c99d39abed31bb9a76582594984ff18135f4104419dc1086f95bc1cde65518"
+      },
+      {
+        "name": "daena-v0.1.0-alpha.8-windows-x86_64.zip",
+        "size": 15875499,
+        "sha256": "7dbcfba60528cf5b762eca9759040b7733bc5f3535c294567829ba9e8c73eee2"
       }
     ]
   }

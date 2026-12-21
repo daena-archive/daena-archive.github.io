@@ -2,7 +2,8 @@
 name: Houses
 package: daena.houses
 author: daena-archive
-summary: Trace family ties, follow a line of succession, and see how characters belong to a house.
+title: Houses and family trees for fictional characters
+summary: Build a family tree, trace a line of succession and see which houses a character belongs to.
 module: houses
 version: 0.1.0
 hostApi: '>=1.0.0 <2.0.0'
@@ -25,11 +26,11 @@ license: Apache-2.0
 updated: 2026-09-04
 ---
 
-Houses adds lineage, household, and dynasty structure to Daena without duplicating people. It gathers houses themselves and the family links around them — parents and children, partners, and who belongs to which house — while the people you already keep in Lore remain the single source for prose, dates, and portraits.
+Start with two people in Lore. [Add a parent or child](../../docs/core-concepts/relationships/#connect-two-characters), then [open the family tree](../../docs/houses/houses-and-tree/) to see both generations. You can give each person a role in a house later.
 
 ## Installation
 
-Houses is bundled with Daena. Enable or disable it from the application's module management surface; it appears when Lore is available and no separate download is required.
+Houses is bundled with Daena. Turn it on in Extensions with Lore enabled.
 
 ## Kinship without copies
 

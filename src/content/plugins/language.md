@@ -2,7 +2,8 @@
 name: Language
 package: daena.language
 author: daena-archive
-summary: Invent sounds, build a vocabulary, and record how words change in a sentence.
+title: Language tools for conlangs and fictional scripts
+summary: Create a fictional language with its own sounds, vocabulary, grammar and writing system.
 module: language
 version: 0.1.0
 hostApi: '>=1.0.0 <2.0.0'
@@ -28,7 +29,7 @@ license: Apache-2.0
 updated: 2026-11-07
 ---
 
-Language gives each invented language a steady home — from a name and a few words to sounds, scripts, grammar, and examples — without pulling it away from the cultures and places that use it.
+[Start a conlang](../../docs/languages/creating-a-language/) with a name and a handful of words. Add a pronunciation, a translation and an example sentence to show how a word changes in context.
 
 ## Installation
 

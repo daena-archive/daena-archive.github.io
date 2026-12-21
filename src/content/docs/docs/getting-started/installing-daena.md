@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Open the [download page](/download/) and choose the current release for your computer. The page highlights a build when it can match your operating system and processor. You can always choose a different computer manually.
+Open the [download page](../../../download/) and choose the current release for your computer. The page highlights a build when it can match your operating system and processor. You can always choose a different computer manually.
 
 Read the release notes before upgrading and keep a separate backup of your project folder. Use alpha builds only with a copy of your project. If your system only has an alpha, you can wait for a beta.
 
@@ -53,7 +53,7 @@ Compare the full result with the displayed digest. Uppercase and lowercase lette
 
 ## After installation
 
-Follow [Creating a project](/docs/getting-started/creating-a-project/) to open a folder for your world. If you’re upgrading and an existing project fails to open, keep a copy of the original folder and review the release notes for migration instructions before trying again.
+Follow [Creating a project](../creating-a-project/) to open a folder for your world. If you’re upgrading and an existing project fails to open, keep a copy of the original folder and review the release notes for migration instructions before trying again.
 
 ## Building from source
 

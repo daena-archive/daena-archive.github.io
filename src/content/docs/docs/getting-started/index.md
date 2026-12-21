@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Install the current Daena beta, create a local project, and learn the connected workspace.
+description: Install Daena and open the Eldermere sample project or start a world of your own.
 sidebar:
   order: 0
 ---

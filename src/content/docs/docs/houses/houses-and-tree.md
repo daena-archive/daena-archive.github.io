@@ -1,6 +1,6 @@
 ---
-title: Houses and Tree
-description: Browse houses in a collection and explore kinship in a bounded tree view.
+title: Houses and family trees
+description: Trace a character’s parents, siblings and children in Daena. Switch between house members and their immediate families.
 sidebar:
   order: 1
 ---

@@ -1,17 +1,37 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { extname, join, relative, resolve } from 'node:path';
+import { base as buildBase, site } from '../src/config/deployment.mjs';
 
 const root = resolve('dist');
-const repository = process.env.GITHUB_REPOSITORY?.split('/')[1];
-const repositoryOwner = process.env.GITHUB_REPOSITORY_OWNER;
-const organizationSite =
-  repository &&
-  repositoryOwner &&
-  repository.toLowerCase() === `${repositoryOwner}.github.io`.toLowerCase();
-const inferredPagesBase = repository && !organizationSite ? `/${repository}` : '/';
-const configuredBase = process.env.STATIC_BASE || process.env.PUBLIC_BASE_PATH || inferredPagesBase;
+const configuredBase = process.env.STATIC_BASE || buildBase;
 const base = configuredBase === '/' ? '/' : `/${configuredBase.replace(/^\/+|\/+$/g, '')}/`;
+const home = new URL(base, site);
 const errors = [];
+const titles = new Set();
+const descriptions = new Set();
+const pages = new Map();
+
+function locations(file) {
+  const xml = readFileSync(file, 'utf8');
+  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+}
+
+const robots = readFileSync(join(root, 'robots.txt'), 'utf8');
+if (!robots.split('\n').includes(`Sitemap: ${home}sitemap-index.xml`))
+  errors.push('robots.txt -> incorrect sitemap URL');
+
+const sitemap = new Set();
+for (const url of locations(join(root, 'sitemap-index.xml'))) {
+  if (!url.startsWith(home.href)) {
+    errors.push(`Unexpected sitemap URL: ${url}`);
+    continue;
+  }
+  for (const loc of locations(targetFor(new URL(url).pathname))) {
+    if (sitemap.has(loc)) errors.push(`Duplicate in sitemap: ${loc}`);
+    sitemap.add(loc);
+  }
+}
+
 const release = JSON.parse(readFileSync('src/config/release.json', 'utf8'));
 const expectedDownloads = [release, release.alpha]
   .filter(Boolean)
@@ -49,7 +69,8 @@ for (const file of walk(root).filter((path) => path.endsWith('.html'))) {
   const pagePath = `/${relative(root, file)
     .replace(/index\.html$/, '')
     .replaceAll('\\', '/')}`;
-  const documentUrl = new URL(pagePath, 'https://verify.invalid');
+  const documentUrl = new URL(pagePath.slice(1), home);
+  const links = new Set();
   const html = readFileSync(file, 'utf8');
 
   if (pagePath === '/download/') {
@@ -71,10 +92,10 @@ for (const file of walk(root).filter((path) => path.endsWith('.html'))) {
         errors.push(`download/ -> missing ${platform} first-launch help before the checksum`);
       }
     }
-    const links = [...html.matchAll(/href="([^"]+\/releases\/download\/[^"]+)"/g)].map(
+    const downloads = [...html.matchAll(/href="([^"]+\/releases\/download\/[^"]+)"/g)].map(
       (match) => match[1],
     );
-    if (JSON.stringify(links.sort()) !== JSON.stringify(expectedDownloads.sort())) {
+    if (JSON.stringify(downloads.sort()) !== JSON.stringify(expectedDownloads.sort())) {
       errors.push('download/ -> installer links differ from published release assets');
     }
     for (const build of [release, release.alpha].filter(Boolean)) {
@@ -90,35 +111,91 @@ for (const file of walk(root).filter((path) => path.endsWith('.html'))) {
   if (!/<html\b[^>]*\blang=/.test(html))
     errors.push(`${relative(root, file)} -> missing html language`);
   if (!/<main\b/.test(html)) errors.push(`${relative(root, file)} -> missing main landmark`);
-  if (!/<meta\b[^>]*\bname=["']description["']/.test(html)) {
-    errors.push(`${relative(root, file)} -> missing meta description`);
-  }
-  if (!/<link\b[^>]*\brel=["']canonical["']/.test(html)) {
-    errors.push(`${relative(root, file)} -> missing canonical link`);
+  const head = html.split('</head>')[0];
+  const noindex = head.includes('name="robots" content="noindex"');
+  if (!noindex) {
+    const url = documentUrl.href;
+    pages.set(url, links);
+    if (!sitemap.delete(url)) errors.push(`${pagePath} -> missing from sitemap`);
+    for (const [label, pattern, seen] of [
+      ['title', /<title>([^<]+)<\/title>/g, titles],
+      ['description', /<meta name="description" content="([^"]+)"/g, descriptions],
+    ]) {
+      const matches = [...head.matchAll(pattern)];
+      const value = matches[0]?.[1].trim();
+      if (matches.length !== 1 || !value || seen.has(value))
+        errors.push(`${pagePath} -> missing or duplicate ${label}`);
+      seen.add(value);
+    }
+    const canonical = [...head.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
+    if (
+      canonical.length !== 1 ||
+      canonical[0][1] !== url ||
+      !head.includes(`property="og:url" content="${url}"`)
+    )
+      errors.push(`${pagePath} -> canonical and sharing URLs must match ${url}`);
+    const image = head.match(/property="og:image" content="([^"]+)"/)?.[1];
+    if (
+      !image?.startsWith(home.href) ||
+      !existsSync(targetFor(new URL(image).pathname)) ||
+      !head.includes(`name="twitter:image" content="${image}"`)
+    )
+      errors.push(`${pagePath} -> missing or inconsistent preview image`);
+
+    const json = head.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)?.[1];
+    const data = JSON.parse(json || '{}');
+    if (pagePath === '/') {
+      const app = data['@graph']?.find((item) => item['@type'] === 'SoftwareApplication');
+      if (
+        app?.softwareVersion !== release.tag ||
+        app.installUrl !== `${home}download/` ||
+        !data['@graph'].some((item) => item['@type'] === 'WebSite' && item.url === url)
+      )
+        errors.push('Homepage -> website or software metadata does not match this release');
+    } else if (data.itemListElement?.at(-1)?.item !== url) {
+      errors.push(`${pagePath} -> missing or incorrect breadcrumb trail`);
+    }
+    structuralCheckCount += 5;
   }
   for (const image of html.matchAll(/<img\b[^>]*>/g)) {
     if (!/\balt(?:=["'][^"']*["'])?/.test(image[0])) {
       errors.push(`${relative(root, file)} -> image missing alt attribute`);
     }
   }
-  structuralCheckCount += 5;
+  structuralCheckCount += 3;
 
-  for (const match of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)) {
-    const value = match[1];
-    if (/^(?:https?:|mailto:|tel:|data:|#|javascript:)/.test(value)) continue;
+  for (const [, tag, value] of html.matchAll(/<(\w+)\b[^>]*?\s(?:href|src)=["']([^"']+)["']/g)) {
+    if (/^(?:mailto:|tel:|data:|#|javascript:)/.test(value)) continue;
     const resolved = new URL(value, documentUrl);
     if (resolved.origin !== documentUrl.origin) continue;
+    if (!resolved.pathname.startsWith(base)) {
+      errors.push(`${pagePath} -> link outside deployment base: ${value}`);
+      continue;
+    }
     referenceCount += 1;
+    if (tag === 'a') links.add(resolved.origin + resolved.pathname);
     const target = targetFor(resolved.pathname);
     if (!existsSync(target)) errors.push(`${relative(root, file)} -> ${value}`);
   }
 }
 
+for (const url of sitemap) errors.push(`Sitemap includes a missing or noindex page: ${url}`);
+
+const reachable = new Set([home.href]);
+for (const url of reachable) {
+  for (const link of pages.get(url) ?? []) {
+    if (pages.has(link)) reachable.add(link);
+  }
+}
+for (const url of pages.keys()) {
+  if (!reachable.has(url)) errors.push(`No path from the homepage to ${url}`);
+}
+
 if (errors.length > 0) {
-  console.error(`Broken internal references (${errors.length}):\n${errors.join('\n')}`);
+  console.error(`Static verification errors (${errors.length}):\n${errors.join('\n')}`);
   process.exit(1);
 }
 
 console.log(
-  `Verified ${referenceCount} internal references and ${structuralCheckCount} page-structure checks across ${htmlCount} generated pages (base ${base}).`,
+  `Verified ${referenceCount} internal references and ${structuralCheckCount} page-structure checks across ${htmlCount} generated pages, ${pages.size} indexable (base ${base}).`,
 );

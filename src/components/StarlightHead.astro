@@ -1,0 +1,15 @@
+---
+import Head from '@astrojs/starlight/components/Head.astro';
+import SearchMetadata from './SearchMetadata.astro';
+
+const route = Astro.locals.starlightRoute;
+// Pages serves 404.html at the requested URL. There is no canonical /404/ page.
+if (route.entry.id === '404') {
+  route.head = route.head.filter(
+    ({ attrs }) => attrs?.rel !== 'canonical' && attrs?.property !== 'og:url',
+  );
+}
+---
+
+<Head />
+<SearchMetadata title={route.entry.data.title} />
