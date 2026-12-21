@@ -63,6 +63,6 @@ Start in a [new project](/docs/getting-started/creating-a-project/). The screens
 ## Where to go next
 
 - [Connect Mira to her father](../../core-concepts/relationships/#connect-two-characters) and find out who was crossing the road when the bell rang.
-- [Explore the world graph](../../lore/world-graph/) to see Mira’s connection to Eldermere.
+- [Explore the world graph](../../lore/world-graph/) to reveal Mira’s family link and add the Tide Charts and Harbour Watch.
 - [Put Eldermere on a map](/docs/maps/linking-lore/) using the example coastline or your own image.
 - Explore [the workspace](/docs/getting-started/workspace/) or learn how [entities and concepts](/docs/core-concepts/entities-and-concepts/) keep the same identity across views.

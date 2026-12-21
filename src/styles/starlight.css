@@ -353,3 +353,56 @@ starlight-menu-button button:focus-visible {
 .sl-markdown-content .guide-shot:is(:hover, :focus-visible) {
   outline: 2px solid var(--sl-color-text-accent);
 }
+
+.graph-example {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: var(--space-2);
+  margin: var(--space-5) 0;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 0.875rem/1.5 var(--font-ui);
+}
+
+.graph-example input {
+  margin: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--accent-text);
+}
+
+.graph-example label {
+  padding-block: var(--space-3);
+  cursor: pointer;
+}
+
+.graph-example .guide-shot,
+.graph-example figcaption {
+  grid-column: 1 / -1;
+}
+
+.graph-example .guide-shot {
+  background: var(--surface-muted);
+}
+
+.graph-example [role='status'],
+.graph-example figcaption {
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.graph-example figcaption {
+  padding-block: var(--space-3);
+}
+
+.graph-example input:checked ~ .without-parent,
+.graph-example input:checked ~ * .without-parent,
+.graph-example input:not(:checked) ~ .with-parent,
+.graph-example input:not(:checked) ~ * .with-parent {
+  display: none;
+}
