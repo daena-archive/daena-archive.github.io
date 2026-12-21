@@ -8,6 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "sync:release": "node scripts/sync-release.mjs",
+    "test:release": "node --test scripts/release.test.mjs",
     "verify:registry": "node scripts/verify-registry.mjs",
     "gen:tokens": "node scripts/gen-tokens.mjs",
     "verify:tokens": "node scripts/gen-tokens.mjs --check",

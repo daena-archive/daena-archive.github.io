@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
 
 permissions:
   contents: read
@@ -12,11 +14,13 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.refresh.outputs.publish }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -26,24 +30,79 @@ jobs:
           node-version: 22
           cache: npm
       - name: Configure GitHub Pages
+        id: pages
         uses: actions/configure-pages@v5
-      - name: Install dependencies
-        run: npm ci
-      - name: Build static site
-        run: npm run build
+      - name: Test release selection
+        run: npm run test:release
+      - name: Refresh desktop downloads
+        id: refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE: ${{ steps.pages.outputs.base_url }}
+        run: |
+          npm run sync:release
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]] &&
+             curl -fsSL --max-time 20 "$SITE/release.json" | cmp -s - src/config/release.json; then
+            echo "Download list unchanged."
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check and build static site
+        if: steps.refresh.outputs.publish == 'true'
         env:
           PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
           PUBLIC_BASE_PATH: ${{ vars.PUBLIC_BASE_PATH }}
-      - name: Verify static artifact
-        run: npm run verify:static
-        env:
-          PUBLIC_BASE_PATH: ${{ vars.PUBLIC_BASE_PATH }}
+        run: |
+          npm ci
+          npm run check
+          npm run build
+          npm run verify:static
+          cp src/config/release.json dist/release.json
       - name: Upload Pages artifact
+        if: steps.refresh.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
+  metadata:
+    # The reviewed plugin catalogue and design tokens have their own update cycles.
+    # Report drift without blocking the publication of new desktop installers.
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Resolve reviewed plugin version
+        id: registry
+        run: echo "tag=$(jq -r .tag src/config/registry.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: daena-archive/daena
+          ref: ${{ steps.registry.outputs.tag }}
+          path: .daena-registry
+          sparse-checkout: packages/modules
+          persist-credentials: false
+      - run: npm run verify:registry -- .daena-registry
+      - uses: actions/checkout@v4
+        with:
+          repository: daena-archive/daena
+          ref: main
+          path: .daena-themes
+          sparse-checkout: |
+            packages/plugin-sdk/src/generated.ts
+            src/lib/entity-colors/presets.ts
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: npm run verify:tokens -- .daena-themes
+
   deploy:
+    if: needs.build.outputs.publish == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

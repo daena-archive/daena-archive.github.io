@@ -1,6 +1,6 @@
 ---
 title: Your first world
-description: A small, connected path through Lore, Timeline, Maps, and Writing.
+description: A small, connected path through Lore, Timeline, and Writing Studio.
 sidebar:
   order: 3
 ---
@@ -18,7 +18,7 @@ The names below are examples. Use your own world, or follow along with Eldermere
 
 ## What to notice
 
-Different modules contribute views and meaning, while the records remain part of one archive. The person on the map, in the event, and in the manuscript is still one entity — renaming them later does not create copies.
+Different modules contribute views and meaning, while the records remain part of one archive. The Mira Vale you linked to Eldermere is the same person in the encounter and the manuscript. Renaming her later keeps those links intact.
 
 If something looks thin at this stage, that is expected. A record can remain a few sentences now and grow into a full reference entry later without being moved into another system.
 

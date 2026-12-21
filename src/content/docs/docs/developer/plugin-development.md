@@ -19,4 +19,8 @@ Do not call private Tauri commands or assume access to the main webview. Plugin 
 
 Public API major versions are incompatible by definition; compatible minor changes validate against the host-supported range. The manifest, RPC, and capability registries are versioned, and compatible evolution is validated rather than assumed.
 
+## Publish an extension
+
+Follow the [extension registry guide](https://github.com/daena-archive/plugin-registry#register-an-extension) to register your publisher and submit a pull request for review. Host your source and signed releases in your own repository.
+
 <!-- TODO(screenshot): none required — code-first page. Optional: manifest snippet with identity, host API range, and capabilities highlighted. Verify the snippet against the current SDK before capturing. -->

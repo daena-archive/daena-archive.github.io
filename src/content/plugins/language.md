@@ -2,10 +2,9 @@
 name: Language
 package: daena.language
 author: daena-archive
-summary: Vocabulary, phonology, orthographies, grammar, paradigms, and samples for fictional languages.
-repository: https://github.com/daena-archive/daena/tree/main/packages/modules/language
+summary: Invent sounds, build a vocabulary, and record how words change in a sentence.
+module: language
 version: 0.1.0
-daenaCompatibility: 'Daena 0.1 beta'
 hostApi: '>=1.0.0 <2.0.0'
 runtimeKind: sandboxed
 categories: [sounds, vocabulary, grammar]
@@ -23,12 +22,7 @@ capabilities:
     'field.write:self',
     'record.read:self',
     'record.write:self',
-    'asset.read:self',
-    'asset.read:shared',
-    'asset.write:self',
-    asset.register,
     'host.surface:daena.language/workspace@1',
-    'event.publish:daena.language/state@1',
   ]
 license: Apache-2.0
 updated: 2026-11-07
@@ -38,7 +32,7 @@ Language gives each invented language a steady home — from a name and a few wo
 
 ## Installation
 
-Language is bundled with Daena. Enable or disable it from the application's module management surface; no separate package download is required.
+Language is bundled with Daena. You can turn it on or off in Extensions.
 
 ## What it adds
 

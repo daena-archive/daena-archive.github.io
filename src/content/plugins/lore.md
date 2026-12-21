@@ -2,10 +2,9 @@
 name: Lore
 package: daena.lore
 author: daena-archive
-summary: The connected world bible for people, places, artifacts, factions, cultures, and concepts.
-repository: https://github.com/daena-archive/daena/tree/main/packages/modules/lore
+summary: Keep people, places, and factions in one library and follow the links between them.
+module: lore
 version: 0.1.0
-daenaCompatibility: 'Daena 0.1 beta'
 hostApi: '>=1.0.0 <2.0.0'
 runtimeKind: sandboxed
 categories: [people, places, relationships]
@@ -41,7 +40,7 @@ Lore contributes Daena's first-party people, places, artifacts, factions, cultur
 
 ## Installation
 
-Lore is bundled with Daena. Enable or disable it from the application's module management surface; no separate package download is required.
+Lore is bundled with Daena. You can turn it on or off in Extensions.
 
 ## How it connects
 

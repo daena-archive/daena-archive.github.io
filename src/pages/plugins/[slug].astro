@@ -3,7 +3,8 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import { moduleIcon } from '../../config/icons';
-import { entrySlug, withBase } from '../../config/site';
+import registry from '../../config/registry.json';
+import { entrySlug, siteConfig, withBase } from '../../config/site';
 import { ArrowUpRight } from 'lucide-static';
 
 export async function getStaticPaths() {
@@ -37,10 +38,7 @@ const { Content } = await render(plugin);
 
       <section class="panel plugin-cta" aria-labelledby="inspect-heading">
         <h2 id="inspect-heading">Inspect before you enable.</h2>
-        <p>
-          Identity, source, compatibility, license, and requested access belong together in every
-          registry entry.
-        </p>
+        <p>Check the permissions in your installed version of Daena before enabling a plugin.</p>
         <div class="cta-row">
           <a class="btn btn--primary" href={withBase('/plugins/')}>Back to registry</a>
           <a class="btn btn--quiet" href={withBase('/docs/plugins/permissions/')}
@@ -57,7 +55,7 @@ const { Content } = await render(plugin);
       <ul class="panel__rows">
         <li><small>Package id</small><code>{plugin.data.package}</code></li>
         <li><small>Version</small><code>{plugin.data.version}</code></li>
-        <li><small>Daena</small><span>{plugin.data.daenaCompatibility}</span></li>
+        <li><small>Daena</small><span>{registry.tag}</span></li>
         <li><small>Host API</small><code>{plugin.data.hostApi}</code></li>
         <li><small>Runtime</small><span>{plugin.data.runtimeKind}</span></li>
         <li><small>Publisher</small><span>{plugin.data.author}</span></li>
@@ -99,15 +97,18 @@ const { Content } = await render(plugin);
           }
         </ul>
         <p>
-          These identifiers mirror the current module manifest. The host still validates the active
-          session, project, namespace, payload, and current revisions.
+          These are the permissions requested by the module in Daena {registry.tag}. Other releases
+          may differ.
         </p>
       </div>
 
       {
-        plugin.data.repository && (
+        plugin.data.module && (
           <div class="manifest-source">
-            <a class="btn btn--quiet" href={plugin.data.repository}>
+            <a
+              class="btn btn--quiet"
+              href={`${siteConfig.repository}/tree/${registry.tag}/packages/modules/${plugin.data.module}`}
+            >
               View source <span aria-hidden="true" set:html={ArrowUpRight} />
             </a>
           </div>

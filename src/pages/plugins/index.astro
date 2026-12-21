@@ -3,7 +3,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import { moduleIcon } from '../../config/icons';
-import { entrySlug, withBase } from '../../config/site';
+import { entrySlug, siteConfig, withBase } from '../../config/site';
+import registry from '../../config/registry.json';
 import { Info, Search } from 'lucide-static';
 
 const plugins = (await getCollection('plugins')).sort((a, b) =>
@@ -14,16 +15,15 @@ const categories = [...new Set(plugins.flatMap((plugin) => plugin.data.categorie
 
 <BaseLayout
   title="Plugin registry"
-  description="Browse Daena's static, permission-aware catalogue of bundled modules and future community extensions."
+  description="Explore the workspaces included with Daena, check their permissions, and learn how to publish a community extension."
 >
   <header class="page-hero">
     <div class="content-shell">
       <span class="overline">Plugin registry</span>
-      <h1 class="page-heading">Extensions, catalogued with their boundaries.</h1>
+      <h1 class="page-heading">Extend your worldbuilding workspace.</h1>
       <p class="lede">
-        Browse the first-party modules shipped with Daena. Every entry exposes identity, version,
-        compatibility, status, license, and requested capabilities—without ratings or store
-        mechanics.
+        These six workspaces come with Daena. Explore what each one does and the access it requests.
+        You can turn individual modules on or off in Extensions.
       </p>
     </div>
   </header>
@@ -31,10 +31,11 @@ const categories = [...new Set(plugins.flatMap((plugin) => plugin.data.categorie
   <div class="content-shell page-body">
     <div class="notice" role="status">
       <Fragment set:html={Info} />
-      <strong>Current catalogue</strong>
+      <strong>Included in {registry.tag}</strong>
       <p>
-        The initial registry contains real bundled modules from the Daena repository. Community
-        submission and review are planned.
+        For third-party plugins, visit the <a class="link" href={siteConfig.pluginRegistry}
+          >community extension registry</a
+        >.
       </p>
     </div>
 
@@ -107,13 +108,27 @@ const categories = [...new Set(plugins.flatMap((plugin) => plugin.data.categorie
 
     <section class="workflow panel" aria-labelledby="registry-workflow">
       <div>
-        <span class="overline">Registry workflow</span>
-        <h2 id="registry-workflow">Contribution, review, rebuild.</h2>
+        <span class="overline">For developers</span>
+        <h2 id="registry-workflow">Publish a community extension</h2>
       </div>
       <ol>
-        <li><span>01</span><p>Author submits validated metadata.</p></li>
-        <li><span>02</span><p>Maintainers review identity, source, and compatibility.</p></li>
-        <li><span>03</span><p>The static site rebuilds from merged content.</p></li>
+        <li>
+          <span>01</span><p>
+            Build and test your plugin with the <a
+              class="link"
+              href={withBase('/docs/developer/plugin-development/')}>developer guide</a
+            >.
+          </p>
+        </li>
+        <li>
+          <span>02</span><p>
+            Submit your publisher details and source repository for <a
+              class="link"
+              href={`${siteConfig.pluginRegistry}#register-an-extension`}>registry review</a
+            >.
+          </p>
+        </li>
+        <li><span>03</span><p>Publish a signed package on your own GitHub Releases page.</p></li>
       </ol>
     </section>
   </div>

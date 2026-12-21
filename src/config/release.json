@@ -1,0 +1,8 @@
+{
+  "tag": "v0.1.0-beta.2",
+  "assets": ["daena-v0.1.0-beta.2-macos-aarch64.zip", "daena-v0.1.0-beta.2-windows-x86_64.zip"],
+  "alpha": {
+    "tag": "v0.1.0-alpha.7",
+    "assets": ["daena-v0.1.0-alpha.7-macos-aarch64.zip", "daena-v0.1.0-alpha.7-windows-x86_64.zip"]
+  }
+}

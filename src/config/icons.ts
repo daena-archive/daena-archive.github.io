@@ -1,12 +1,4 @@
-import {
-  CalendarRange,
-  Castle,
-  Languages,
-  Library,
-  Map,
-  Pencil,
-  Puzzle,
-} from 'lucide-static';
+import { CalendarRange, Castle, Languages, Library, Map, Pencil, Puzzle } from 'lucide-static';
 
 const MODULE_ICONS: Record<string, string> = {
   'daena.lore': Library,

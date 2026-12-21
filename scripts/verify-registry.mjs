@@ -1,8 +1,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const websiteRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const { tag } = JSON.parse(readFileSync(join(websiteRoot, 'src/config/registry.json'), 'utf8'));
 const daenaRoot = resolve(
   process.argv[2] ?? process.env.DAENA_SOURCE_DIR ?? join(websiteRoot, '..', 'daena'),
 );
@@ -15,6 +17,7 @@ const entries = [
   ['writing-studio', 'writing'],
 ];
 const errors = [];
+const isCheckout = existsSync(join(daenaRoot, '.git'));
 
 function frontmatter(source, path) {
   const match = source.match(/^---\s*\n([\s\S]*?)\n---(?:\s*\n|$)/);
@@ -58,14 +61,23 @@ for (const [websiteSlug, moduleDirectory] of entries) {
     errors.push(`Missing website registry entry: ${websitePath}`);
     continue;
   }
-  if (!existsSync(manifestPath)) {
+  if (!isCheckout && !existsSync(manifestPath)) {
     errors.push(`Missing Daena module manifest: ${manifestPath}`);
     continue;
   }
 
   const websiteData = frontmatter(readFileSync(websitePath, 'utf8'), websitePath);
-  const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  const manifest = JSON.parse(
+    isCheckout
+      ? execFileSync(
+          'git',
+          ['show', `refs/tags/${tag}:packages/modules/${moduleDirectory}/manifest.json`],
+          { cwd: daenaRoot, encoding: 'utf8' },
+        )
+      : readFileSync(manifestPath, 'utf8'),
+  );
 
+  compare('source directory', scalar(websiteData, 'module'), moduleDirectory, websitePath);
   compare('package identity', scalar(websiteData, 'package'), manifest.id, websitePath);
   compare('publisher', scalar(websiteData, 'author'), manifest.publisher, websitePath);
   compare('version', scalar(websiteData, 'version'), manifest.version, websitePath);
@@ -83,4 +95,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`Verified ${entries.length} registry entries against ${daenaRoot}.`);
+console.log(`Verified ${entries.length} registry entries against Daena ${tag} in ${daenaRoot}.`);

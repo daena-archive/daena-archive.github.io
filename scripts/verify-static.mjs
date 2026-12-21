@@ -12,6 +12,12 @@ const inferredPagesBase = repository && !organizationSite ? `/${repository}` : '
 const configuredBase = process.env.STATIC_BASE || process.env.PUBLIC_BASE_PATH || inferredPagesBase;
 const base = configuredBase === '/' ? '/' : `/${configuredBase.replace(/^\/+|\/+$/g, '')}/`;
 const errors = [];
+const release = JSON.parse(readFileSync('src/config/release.json', 'utf8'));
+const expectedDownloads = [release, release.alpha]
+  .filter(Boolean)
+  .flatMap(({ tag, assets }) =>
+    assets.map((file) => `https://github.com/daena-archive/daena/releases/download/${tag}/${file}`),
+  );
 let htmlCount = 0;
 let referenceCount = 0;
 let structuralCheckCount = 0;
@@ -43,6 +49,15 @@ for (const file of walk(root).filter((path) => path.endsWith('.html'))) {
     .replaceAll('\\', '/')}`;
   const documentUrl = new URL(pagePath, 'https://verify.invalid');
   const html = readFileSync(file, 'utf8');
+
+  if (pagePath === '/download/') {
+    const links = [...html.matchAll(/href="([^"]+\/releases\/download\/[^"]+)"/g)].map(
+      (match) => match[1],
+    );
+    if (JSON.stringify(links.sort()) !== JSON.stringify(expectedDownloads.sort())) {
+      errors.push('download/ -> installer links differ from published release assets');
+    }
+  }
 
   const h1Count = (html.match(/<h1\b/g) || []).length;
   if (h1Count !== 1) errors.push(`${relative(root, file)} -> expected one h1, found ${h1Count}`);

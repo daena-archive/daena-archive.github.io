@@ -2,10 +2,9 @@
 name: Houses
 package: daena.houses
 author: daena-archive
-summary: Houses, kinship, and bounded family trees built on the people already in your archive.
-repository: https://github.com/daena-archive/daena/tree/main/packages/modules/houses
+summary: Trace family ties, follow a line of succession, and see how characters belong to a house.
+module: houses
 version: 0.1.0
-daenaCompatibility: 'Daena 0.1 beta'
 hostApi: '>=1.0.0 <2.0.0'
 runtimeKind: declarative
 categories: [lineage, kinship, trees]

@@ -13,13 +13,11 @@ The implementation used this order of authority:
 3. the supplied light and dark mockup boards for visual ambition and composition;
 4. the current Daena repository README, architecture, storage, module manifests, and release metadata for public product claims.
 
-The site deliberately says that Daena is alpha and not production ready. Maps is labeled Beta. The plugin platform and optional AI are labeled Experimental. Planned import/export and community-registry work is not presented as shipped. The download page links to GitHub Releases instead of duplicating a platform matrix that could become stale.
+The site describes Daena as beta software. Maps carries its own Beta label. The plugin platform and optional AI remain experimental. Import and export plans and community listings on the website are distinct from features already available in the app. Publishers can submit extensions through the separate [extension registry](https://github.com/daena-archive/plugin-registry).
 
-No fictional plugin packages, ratings, download counts, testimonials, or community metrics are shown. The initial plugin registry contains the five real bundled module manifests found in the Daena repository. The initial showcase entries are explicitly labeled “Daena demonstration archive,” so coherent example lore is not mistaken for a community submission.
+The website lists the six bundled workspaces. Each detail page identifies the reviewed tag and links to that version’s source. Package identity, publisher, version, host API range, runtime kind, declared stability and ordered permissions must match the tagged manifests. Review these entries together when changing the catalogue version. See the [validation instructions](../README.md#local-development).
 
-Registry trust metadata mirrors the current first-party manifests rather than translating permissions into friendlier but inaccurate names. Each entry records the exact module version, host API range, runtime kind, and capability identifiers. The prose explains those identifiers, while the detail page keeps the manifest strings intact so security-relevant scope is not understated. When a Daena module manifest changes, its website registry entry must be updated in the same maintenance pass.
-
-`npm run verify:registry -- <path-to-daena>` enforces that contract without coupling the static deployment to a sibling checkout. It compares package identity, publisher, version, host API range, runtime kind, optional declared stability, and the ordered capability list for all five first-party entries.
+Downloads use the published assets for each channel. The [release refresh](../README.md#desktop-downloads) runs independently of catalogue updates. No fictional packages, ratings, download counts, testimonials or community metrics are shown. Showcase examples are labeled “Daena demonstration archive.”
 
 ## Architecture
 
@@ -36,7 +34,7 @@ Routine content lives in validated collections:
 
 The nested `docs/docs` path is intentional. The outer directory is the Starlight content collection; the inner `docs` segment makes Starlight generate the required `/docs/` route while the marketing site retains `/`.
 
-Shared external URLs, alpha status, license, release links, and platform wording live in `src/config/site.ts`. Layout components use a single `withBase()` helper for internal links and public assets.
+Shared URLs, release links and license details live in `src/config/site.ts`. The download page lists the supported platforms. Layout components use a single `withBase()` helper for internal links and public assets.
 
 ## GitHub Pages and base paths
 

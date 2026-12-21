@@ -2,10 +2,9 @@
 name: Timeline
 package: daena.timeline
 author: daena-archive
-summary: Events, encounters, eras, calendars, dates, locations, and participants in one historical view.
-repository: https://github.com/daena-archive/daena/tree/main/packages/modules/timeline
+summary: Follow characters through encounters, mark turning points, and invent your own calendar.
+module: timeline
 version: 0.1.0
-daenaCompatibility: 'Daena 0.1 beta'
 hostApi: '>=1.0.0 <2.0.0'
 runtimeKind: sandboxed
 categories: [events, eras, calendars]
@@ -41,7 +40,7 @@ Timeline gives in-world history a home — events, encounters, eras, and calenda
 
 ## Installation
 
-Timeline is bundled with Daena. Enable or disable it from the application's module management surface; no separate package download is required.
+Timeline is bundled with Daena. You can turn it on or off in Extensions.
 
 ## How it connects
 

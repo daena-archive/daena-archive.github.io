@@ -1,9 +1,9 @@
 ---
-title: Community plugin registry
-summary: Accept reviewed metadata contributions and publish compatible extensions through a static catalogue.
+title: Community extensions on the website
+summary: Let visitors browse reviewed third-party extensions alongside the modules included with Daena.
 status: planned
 area: plugins
 order: 70
 ---
 
-This item is submission and review of third-party listings on the website. The website registry still begins with bundled first-party modules. Local `.daenaplugin` install and the desktop catalog already exist in the app, and they are not this item.
+The [extension registry](https://github.com/daena-archive/plugin-registry) handles submissions and review. The website currently lists bundled modules. Browsing community listings here is planned.

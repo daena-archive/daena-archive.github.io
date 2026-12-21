@@ -13,6 +13,7 @@ Validation:
 
 ```sh
 npm run check
+npm run test:release
 npm run build
 npm run format:check
 npm run verify:registry -- ../daena
@@ -20,7 +21,13 @@ npm run gen:tokens -- ../daena
 npm run verify:tokens -- ../daena
 ```
 
-The registry verifier compares the five website entries with the authoritative module manifests in a Daena checkout. Pass its path as the first argument, or set `DAENA_SOURCE_DIR`.
+The six bundled plugin entries describe the reviewed tag in `src/config/registry.json`. The verifier reads that tag directly from the Daena checkout, leaving its working tree untouched. Fetch the tag if needed. A source archive for that tag also works. To review a newer catalogue, change the tag, update the relevant entries and run `npm run verify:registry -- ../daena`.
+
+## Desktop downloads
+
+Pages checks GitHub Releases on each deployment and hourly. Scheduled runs skip publication when the asset list is unchanged. Alpha and beta builds are selected by numbered version tags independently of GitHub’s pre-release flag. A final version supersedes its own beta. Each download requires a matching uploaded, nonempty asset for that exact tag.
+
+Local builds use `src/config/release.json` offline. To refresh this snapshot, run `npm run sync:release` with an authenticated GitHub CLI. Deployments refresh it in the runner without committing changes. Run the Pages workflow manually to publish immediately. The reviewed plugin version is independent of this refresh.
 
 `npm run gen:tokens` writes `src/styles/tokens.css` from the Daena theme catalog. Pass the checkout path as the first argument, or set `DAENA_SOURCE_DIR`.
 

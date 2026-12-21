@@ -1,0 +1,34 @@
+// GitHub's pre-release flag is also used for beta builds. Select by tag instead.
+export function selectRelease(releases, alpha = false) {
+  const pattern = alpha ? /^v\d+\.\d+\.\d+-alpha\.\d+$/ : /^v\d+\.\d+\.\d+(-beta\.\d+)?$/;
+  const candidates = releases
+    .filter(({ draft, tag_name }) => !draft && pattern.test(tag_name))
+    .sort((a, b) => {
+      const [av, ab] = a.tag_name.split(/-(?:alpha|beta)\./);
+      const [bv, bb] = b.tag_name.split(/-(?:alpha|beta)\./);
+      return (
+        bv.localeCompare(av, 'en', { numeric: true }) ||
+        (ab === bb ? 0 : Number(bb ?? Infinity) - Number(ab ?? Infinity))
+      );
+    });
+  const release = candidates[0];
+  if (!release && alpha) return null;
+  if (!release) throw new Error('No published Daena beta or stable release found.');
+  const tag = release.tag_name;
+  const prefix = `daena-${tag}-`;
+  const assets = release.assets
+    .filter(
+      ({ name, state, size }) =>
+        state === 'uploaded' &&
+        size > 0 &&
+        name.startsWith(prefix) &&
+        /^(windows-x86_64\.zip|macos-aarch64\.zip|linux-x86_64\.tar\.gz)$/.test(
+          name.slice(prefix.length),
+        ),
+    )
+    .map(({ name }) => name)
+    .sort();
+  if (!assets.length && alpha) return null;
+  if (!assets.length) throw new Error(`No published Daena assets for ${tag}.`);
+  return { tag, assets };
+}

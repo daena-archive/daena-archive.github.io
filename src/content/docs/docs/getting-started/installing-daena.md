@@ -5,11 +5,11 @@ sidebar:
   order: 1
 ---
 
-Daena is in active beta development. Use the [latest GitHub release](https://github.com/daena-archive/daena/releases) as the authority for currently published operating-system builds, package formats, checksums, and known limitations.
+Daena is in active beta development. The [download page](/download/) lists the current builds for each platform. Alpha builds are for testing with a copy of your project.
 
 ## Install from a release
 
-1. Open the latest release and read its notes, including any migration or project-format notices.
+1. Read the notes for your chosen version on [GitHub Releases](https://github.com/daena-archive/daena/releases), including any migration or project-format notices.
 2. Download the build for your operating system.
 3. Install and open Daena Archive.
 4. Continue with [Creating a project](/docs/getting-started/creating-a-project/).
@@ -18,7 +18,7 @@ Release notes may also list known limitations for that build. Treat them as part
 
 ## Linux x86_64
 
-On a 64-bit Intel or AMD system, look for the release asset ending in `-linux-x86_64.tar.gz`. Extract the archive and open a terminal in the extracted folder. Run the AppImage directly with `./Daena.AppImage`.
+On a 64-bit Intel or AMD system, choose a release that lists a Linux AppImage. Older archives ending in `-linux-x86_64.tar.gz` may contain a Debian package instead. For an AppImage, extract the archive and open a terminal in the extracted folder. Run the AppImage directly with `./Daena.AppImage`.
 
 If you see “Permission denied,” run `chmod +x Daena.AppImage` and try again. If the error mentions FUSE, follow the [AppImage instructions for your distribution](https://docs.appimage.org/user-guide/troubleshooting/fuse.html).
 

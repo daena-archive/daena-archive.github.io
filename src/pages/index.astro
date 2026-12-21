@@ -25,22 +25,22 @@ const plugins = (await getCollection('plugins')).sort((a, b) =>
 const keeps = [
   {
     icon: Folder,
-    title: 'Plain files',
-    text: 'Daena is built around local projects, open formats, and user-controlled files. Your archive stays useful outside the application that created it.',
+    title: 'Files you can read',
+    text: 'Your project lives in a folder on your computer. Daena saves a portable copy of your writing and world details as Markdown and JSON.',
     href: '/docs/project-storage/how-projects-are-stored/',
     link: 'How projects are stored',
   },
   {
     icon: History,
     title: 'Snapshots',
-    text: 'Browse snapshots of the archive, inspect earlier states, and recover work when the project changes direction. Use Git when you want history and remotes.',
+    text: 'Save a snapshot before you rewrite a chapter or change a family tree. Look back at earlier versions and recover work when you need it.',
     href: '/docs/snapshots-git/snapshots/',
     link: 'Learn about snapshots',
   },
   {
     icon: WifiOff,
     title: 'Works offline',
-    text: 'Keep projects on your own machine and work without a connection. Free and open source, with no subscription.',
+    text: 'Write on the train or sketch a new kingdom somewhere without Wi-Fi. You can open and edit your projects without an account or an internet connection.',
     href: '/docs/getting-started/',
     link: 'Get started',
   },
@@ -72,15 +72,15 @@ const keeps = [
           Build the world <em class="accent-italic">behind the story.</em>
         </h1>
         <p class="lede">
-          Daena Archive is a local-first worldbuilding studio. Shape characters, places, factions,
-          houses, languages, timelines, maps, and more — all connected.
+          Create characters, map kingdoms, trace histories, and write your story in one connected
+          workspace. Daena Archive is free, open source, and works offline.
         </p>
         <div class="button-row">
-          <a class="btn btn--primary btn--lg" href={withBase('/docs/')}
-            >Read the docs <span aria-hidden="true" set:html={ArrowRight} /></a
+          <a class="btn btn--primary btn--lg" href={withBase('/download/')}
+            >Download Daena <span aria-hidden="true" set:html={ArrowRight} /></a
           >
-          <a class="btn btn--quiet btn--lg" href={withBase('/download/')}
-            >Download for Desktop <span aria-hidden="true" set:html={ArrowRight} /></a
+          <a class="btn btn--quiet btn--lg" href="#workspace"
+            >Explore the workspace <span aria-hidden="true" set:html={ArrowRight} /></a
           >
         </div>
       </div>
@@ -112,23 +112,30 @@ const keeps = [
       <ArchiveCard class="hero-archive-card" />
     </div>
     <div class="shell hero-facts" aria-label="Daena principles">
-      <div><strong>100%</strong><span>Offline First</span></div>
-      <div><strong>Open Source</strong><span>Apache 2.0</span></div>
-      <div><strong>Built for Creators</strong><span>Not for Corporations</span></div>
-      <div><strong>Your Data</strong><span>Stays Yours</span></div>
+      <div><strong>Works offline</strong><span>No account required</span></div>
+      <div><strong>Open source</strong><span>Apache 2.0</span></div>
+      <div><strong>Free to use</strong><span>No subscription</span></div>
+      <div><strong>Your files</strong><span>On your computer</span></div>
     </div>
   </section>
 
-  <section class="section archive" aria-labelledby="archive-title">
+  <section id="workspace" class="section archive" aria-labelledby="archive-title" tabindex="-1">
     <div class="content-shell">
-      <span class="overline">The archive</span>
+      <span class="overline">Interactive preview</span>
       <h2 id="archive-title" class="section-heading">
-        Worlds are complicated. <em class="accent-italic">Keeping track of them shouldn’t be.</em>
+        Explore <em class="accent-italic">Eldermere.</em>
       </h2>
-      <p class="section-copy">Daena brings the pieces of a world into one connected archive.</p>
+      <p class="section-copy">
+        Meet Mira Vale, a cartographer. Switch to Houses to see her family tree, then open Writing
+        Studio to find her in the story.
+      </p>
+      <p class="workspace-hint">Swipe the workspace list to see all six views →</p>
       <div class="archive__frame">
         <ArchiveFrame />
       </div>
+      <a class="link first-world" href={withBase('/docs/getting-started/your-first-world/')}
+        >Build your first world in 10 minutes <span aria-hidden="true" set:html={ArrowRight} /></a
+      >
     </div>
   </section>
 
@@ -160,8 +167,8 @@ const keeps = [
   <section class="section plugins" aria-labelledby="plugins-title">
     <div class="content-shell">
       <div class="plugins__head">
-        <h2 id="plugins-title" class="section-heading">Plugins</h2>
-        <a class="link" href={withBase('/plugins/')}>Browse the registry</a>
+        <h2 id="plugins-title" class="section-heading">Included with Daena</h2>
+        <a class="link" href={withBase('/plugins/')}>Explore plugins and permissions</a>
       </div>
       <ul class="plugins__grid">
         {
@@ -173,10 +180,7 @@ const keeps = [
               >
                 <span class="plugin__name">{plugin.data.name}</span>
                 <span class="plugin__summary">{plugin.data.summary}</span>
-                <span class="plugin__foot">
-                  <code>{plugin.data.version}</code>
-                  {plugin.data.status && <StatusBadge status={plugin.data.status} />}
-                </span>
+                {plugin.data.status && <StatusBadge status={plugin.data.status} />}
               </a>
             </li>
           ))
@@ -201,8 +205,8 @@ const keeps = [
           Build your archive. <em class="accent-italic">Keep it yours.</em>
         </h2>
         <p class="section-copy">
-          Daena Archive is free and open source. Download the beta, explore the source, or help
-          shape what comes next.
+          Daena Archive is free and open source. Download the app, explore the source, or help shape
+          what comes next.
         </p>
       </div>
       <div class="get__actions">
@@ -417,10 +421,30 @@ const keeps = [
   }
 
   .archive {
+    scroll-margin-top: var(--header-height);
     padding-top: clamp(1.5rem, 3vw, 2.5rem);
   }
   .archive__frame {
-    margin-top: var(--space-6);
+    margin-top: var(--space-4);
+  }
+  .archive .accent-italic {
+    display: inline;
+  }
+  .workspace-hint {
+    display: none;
+    margin-top: var(--space-3);
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+  }
+  .first-world {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+  .first-world :global(svg) {
+    width: 1rem;
+    height: 1rem;
   }
   .archive .section-copy {
     margin-top: var(--space-3);
@@ -469,6 +493,7 @@ const keeps = [
   .plugin {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: var(--space-2);
     height: 100%;
     padding: var(--space-4) var(--space-5);
@@ -479,17 +504,6 @@ const keeps = [
   .plugin__name {
     color: var(--ink);
     font: 500 20px/1.2 var(--font-display);
-  }
-  .plugin__foot {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    margin-top: auto;
-    padding-top: var(--space-2);
-  }
-  .plugin__foot code {
-    color: var(--ink-soft);
-    font: 500 12px/1 var(--font-mono);
   }
   .plugins__notice {
     margin-top: var(--space-5);
@@ -538,6 +552,9 @@ const keeps = [
     }
   }
   @media (max-width: 52rem) {
+    .workspace-hint {
+      display: block;
+    }
     .keep__grid {
       grid-template-columns: minmax(0, 1fr);
     }
