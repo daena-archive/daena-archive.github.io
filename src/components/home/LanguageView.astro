@@ -104,13 +104,12 @@ const languages = [
 ---
 
 <section class="app-screen">
-  <WorkspaceHeading kicker="Language workshop" title="Languages" create="New" />
+  <WorkspaceHeading title="Languages" create="New language" />
 
   <div class="app-stage">
     <div class="app-page is-open">
       <div class="app-grid app-grid--entry">
         <CollectionPane
-          kicker="Languages"
           count={2}
           label="languages"
           search="Search languages"
@@ -118,7 +117,7 @@ const languages = [
           rows={languages.map((language) => ({
             type: 'language',
             name: language.name,
-            subtitle: 'Language',
+            subtitle: language.family,
             value: language.id,
           }))}
         />
@@ -150,14 +149,14 @@ const languages = [
                         <div class="app-empty">
                           <strong>No {tab.label.toLowerCase()} recorded yet.</strong>
                           <p>
-                            A language does not need every layer. Add {tab.label.toLowerCase()} when
-                            this language asks for it.
+                            Explore {language.name} in Overview or choose another language from the
+                            list.
                           </p>
                         </div>
                       ) : tab.id === 'overview' ? (
                         <>
                           <div class="lang__bar">
-                            <h2>Overview</h2>
+                            <h2>{language.name}</h2>
                             <span class="app-primary">Edit identity</span>
                           </div>
                           <div class="lang__props">
@@ -170,7 +169,7 @@ const languages = [
                               <strong>{language.status}</strong>
                             </div>
                             <div>
-                              <span>Family</span>
+                              <span>Language family</span>
                               <strong>{language.family}</strong>
                             </div>
                             <div>
@@ -178,6 +177,7 @@ const languages = [
                               <strong>{language.writingSystem}</strong>
                             </div>
                           </div>
+                          <strong>Notes</strong>
                           <p class="lang__note">{language.notes}</p>
                         </>
                       ) : tab.id === 'lexicon' ? (
@@ -226,7 +226,7 @@ const languages = [
                         <>
                           <div class="lang__bar">
                             <h2>Writing</h2>
-                            <span class="app-primary">Add system</span>
+                            <span class="app-primary">Add writing system</span>
                           </div>
                           <p class="lang__note">{language.script.note}</p>
                           <table class="lang__table">
@@ -329,13 +329,13 @@ const languages = [
     flex: none;
     gap: var(--space-1);
     margin-bottom: var(--space-4);
-    overflow-x: auto;
+    flex-wrap: wrap;
     border-bottom: 1px solid var(--line);
     scrollbar-width: thin;
   }
   .lang__tab {
     flex: none;
-    padding: var(--space-4) 10px var(--space-3);
+    padding: var(--space-3) var(--space-2);
     border-bottom: 2px solid transparent;
     color: var(--ink-soft);
     font: 600 13px/1 var(--font-ui);
@@ -348,7 +348,7 @@ const languages = [
     color: var(--ink);
   }
   .lang__tab.is-active {
-    border-bottom-color: var(--accent);
+    border-bottom-color: var(--link-ink);
     color: var(--ink);
   }
   .lang__pane {
@@ -356,7 +356,7 @@ const languages = [
     min-height: 0;
     flex: 1;
     flex-direction: column;
-    overflow: hidden;
+    overflow: auto;
   }
   .lang__bar {
     display: flex;
@@ -384,9 +384,7 @@ const languages = [
   }
   .lang__props span {
     color: var(--ink-muted);
-    font: 600 11px/1.2 var(--font-ui);
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
+    font: 500 12px/1.4 var(--font-ui);
   }
   .lang__props strong {
     color: var(--ink);
@@ -401,7 +399,7 @@ const languages = [
     min-height: 0;
     margin: 0;
     padding: 0 0 var(--space-4);
-    overflow: hidden;
+    overflow: auto;
     list-style: none;
   }
   .lang__list li {
@@ -410,13 +408,8 @@ const languages = [
     align-items: center;
     gap: var(--space-4);
     min-height: 46px;
-    padding: 0 var(--space-4);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    background: var(--surface);
-  }
-  .lang__list li + li {
-    margin-top: var(--space-2);
+    padding: 0;
+    border-bottom: 1px solid var(--line);
   }
   .lang__list strong {
     color: var(--ink);
@@ -427,11 +420,10 @@ const languages = [
     font: 500 12px/1.2 var(--font-ui);
   }
   .lang__list span {
-    overflow: hidden;
+    padding-block: var(--space-2);
     color: var(--ink-muted);
-    font: 400 14px/1.2 var(--font-ui);
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font: 400 14px/1.4 var(--font-ui);
+    overflow-wrap: anywhere;
   }
   .lang__inventory {
     display: grid;
@@ -454,9 +446,8 @@ const languages = [
     padding: 6px 8px;
     border-bottom: 1px solid var(--line);
     color: var(--ink-muted);
-    font: 600 11px/1.2 var(--font-ui);
+    font: 500 12px/1.4 var(--font-ui);
     text-align: left;
-    text-transform: uppercase;
   }
   .lang__table td {
     padding: 7px 8px;

@@ -9,7 +9,7 @@ This document records the implementation decisions made for the first complete D
 The implementation used this order of authority:
 
 1. the website reference specification for routes, copy, behavior, and acceptance criteria;
-2. the supplied `hero.png` as the canonical hero artwork;
+2. Daena’s `docs/ui/DESIGN_LANGUAGE.md` and `docs/ui/UI_UX.md` for the visual system, workspace names and actions, plus `static/hero.png` and `static/hero-dark.png` for the map pair.
 3. the supplied light and dark mockup boards for visual ambition and composition;
 4. the current Daena repository README, architecture, storage, module manifests, and release metadata for public product claims.
 
@@ -46,31 +46,23 @@ The repository's Pages source must be **GitHub Actions**, because publishing the
 
 ## Visual system
 
-The implementation extends Daena's application palette rather than copying the desktop layout:
+The site shares Daena’s warm paper, forest night and navigation colors. The generated palette stays in `tokens.css`. Shared roles for links, actions, selection and control boundaries live in `foundation.css`. Primary buttons use forest with light text on paper and pale green with dark text at night. Brass marks the header download and selected navigation. Status messages keep their semantic colors.
 
-- warm paper surfaces anchor the light theme;
-- deep green-black surfaces create a separate “nighttime archive” dark theme;
-- forest controls establish hierarchy;
-- brass is reserved for primary actions and structural emphasis;
-- accessible copper variants carry editorial labels and italic display text;
-- semantic entity colors appear only in graph nodes and small metadata;
-- borders and tonal elevation are used more often than shadows.
-
-The mockup boards use a display serif similar to Playfair. The specification recommends Newsreader, but no third-party font request is made at runtime. The CSS uses a Newsreader-first family with robust Georgia/Times fallbacks, and a system-first sans family. This avoids render blocking and preserves the editorial/utility contrast even when no custom font is installed.
-
-The site avoids repeated equal-sized feature-card sections. Each major home-page layer has a different composition: connected graph, horizontal/vertical timeline, full-width cartographic stage, oversized language specimen, quiet manuscript surface, dark ownership statement, stacked snapshots, catalogue modules, proposal review, and editorial showcase.
+Newsreader is served locally for page headings. The workspace preview uses Georgia for entry titles and article text. Its prose starts at 19 px with a 1.64 line height and a 63ch measure. System sans carries labels and controls. Use the four-pixel spacing scale, compact corners and separators for related rows. Reserve panels for distinct content surfaces such as the document and Details.
 
 ## Hero artwork
 
-The supplied map remains the canonical source. The website renders it as an image, not as recreated CSS, SVG, canvas, or generated art. The Eldermere quote is an independent semantic `ArchiveCard` HTML component.
+Copy Daena’s `static/hero.png` to `public/images/hero-map.png` and `static/hero-dark.png` to `public/images/hero-dark.png`. Keep the original 1536 × 1024 files as PNG fallbacks and as example coastlines for the Maps guide. For each theme export a full-width WebP and a 960 px wide WebP with the `-960` suffix. Use Sharp with quality 85 and effort 5 for new exports. The social preview stays a separate 1200 × 630 JPEG.
 
-The original PNG remains the fallback. Link previews use a 1200 × 630 JPEG with the same coastline, Daena’s mark and Newsreader typography. Lossy WebP delivery derivatives are generated for performance, including a 960-pixel mobile variant. Cropping changes at the mobile breakpoint so the right-hand map detail remains legible while copy stays first. Dark mode uses reduced opacity and surrounding tonal overlays; it never inverts the artwork.
+`MapArtwork.astro` follows the resolved site theme for the homepage and Maps preview. It uses base-aware URLs and CSS image selection. Check the first request, a live theme change, a saved override opposite the OS setting and the phone crop. Keep the map clear of floating controls and quotes.
 
 ## Product visuals
 
-No current full-window application screenshots were supplied in the website directory or present in the Daena documentation assets. Instead of fabricating screenshot imagery, the implementation uses clearly stylized, semantic product diagrams and fragments based on verified product concepts: relationship graph nodes, timeline entries, a manuscript surface, map maturity layers, snapshot records, module metadata, and an AI proposal card. These are explanatory compositions, not claims that a pixel-identical screen exists in the desktop application.
+The homepage preview is a read-only illustration of a customized Home and six workspaces. Mira’s scene, _The Sounding Bell_, belongs to the website tutorial. The desktop launcher’s **Explore Eldermere** action creates an independent project with its own entries, including **Opening of the Sunken Archive**. Send readers to that action for an editable example and to the tutorial to write the scene.
 
-Real screenshots can later replace these stages through assets/content without changing the surrounding page structure.
+The demo, graph guide and showcase use the same relationship diagram. Keep the subject and direction of each verb consistent with the sentence below it. The guide initially hides the Parent link for its exercise. Toggling it must leave Rowan’s position unchanged. Timeline uses one year scale for ticks, event positions and lifelines. Use points for individual events and bars for spans. Keep the years from the sample when placing the marks. The family tree distinguishes its fixed root from the selected person.
+
+The project creation guide shows the app’s welcome screen in each theme. Refresh both captures from the same build at the same window size. Other guides can link to the preview for interactive examples. Retire screenshots that teach obsolete controls when the product changes.
 
 ## Themes
 
@@ -80,31 +72,23 @@ Starlight retains its accessible Light/Dark/Auto control and is themed with the 
 
 ## Responsive behavior
 
-Desktop layouts use asymmetric grids and controlled overlap. Tablet layouts reduce overlap before collapsing. Mobile layouts select one dominant visual rather than shrinking every desktop element:
-
-- hero copy remains first and the map becomes a focused lower crop;
-- the archive card overlaps the map on wide screens and returns to document flow below the hero actions on mobile;
-- the relationship graph drops nonessential outer nodes;
-- the timeline becomes vertical;
-- map maturity stages stack;
-- catalogue and showcase compositions become single-column;
-- the conventional mobile menu replaces desktop navigation.
+The map sits beside the introduction on desktop and below the actions on phones. The workspace rail becomes a horizontally scrollable row on narrow screens. The preview keeps entry titles and mode controls in view. Details replaces the list on tablets and the article on phones. At phone widths the graph keeps four labelled connections around Mira with full sentences below. The timeline stacks captions in date order. **Show outline** and **Show chart** keep the same selection. Registry and community rows stack their text and actions.
 
 ## Accessibility
 
 The implementation provides semantic landmarks, one page-level heading, a skip link, visible focus treatment, keyboard-operable native menus/details controls, accessible theme labels, live filter result counts, text labels alongside status colors, and reduced-motion behavior.
 
-Illustrative UI fragments are not exposed as fake controls. For example, the AI proposal study presents its two possible actions as a labeled visual group rather than focusable buttons that do nothing. The home-page app window is an illustration with one real control surface: the rail's radio group switches workspaces and supports arrow keys. The tab strip points at those same native radios, so it works without JavaScript. The in-window view switchers, entity preview links, and map layer eyes are pointer-only enhancements inside that `aria-hidden` illustration, so they add no focus stops and keyboard users never reach a dead control. Dark editorial panels also use explicit warm-muted text colors in both themes; they do not inherit light-canvas muted tokens that lose contrast against forest surfaces.
+The preview rail uses native radios and arrow keys. The tab strip labels the same radios so section navigation works without JavaScript. With JavaScript, the story tour, workspace views, Home shortcuts, mode and Details switches, linked names, graph filters and map visibility controls support keyboard operation. Editing and creation are illustrative. The preview does not write project data.
 
 FAQ accordions use native `details`/`summary`, so their content remains in generated HTML and usable without JavaScript. Plugin and roadmap filtering is progressive enhancement: every item is visible and indexable before the small filter script runs. Filtered roadmap lanes use the native `hidden` attribute with a scoped CSS rule that cannot be overridden by the lane grid layout.
 
-The hero map has descriptive alternative text. Repeated decorative map treatments, orbits, nodes, and illustrative catalogue art are hidden from assistive technology.
+The hero map has descriptive alternative text. Repeated decorative map treatments and illustrative catalogue art are hidden from assistive technology.
 
 ## Performance
 
 The public site ships static HTML and shared CSS. JavaScript is limited to theme persistence, the mobile/native disclosure controls, plugin filtering, roadmap filtering, the home-page app-window demo interactions, and Starlight's documentation search/navigation behavior.
 
-The hero has explicit dimensions and high fetch priority. Below-fold artwork is lazy loaded. WebP delivery reduces the 2.6 MB canonical hero PNG to a much smaller production transfer while retaining the original fallback. No animation library, WebGL, video, hosted font, analytics, or client-rendered page framework is included.
+The hero reserves its space in CSS. Browsers supporting typed image sets request a single WebP for the active theme and viewport. The preview reuses the same map URLs. No external image service, animation library, WebGL or hosted font is required.
 
 ## Search and metadata
 
@@ -135,7 +119,7 @@ Presentation components read these collections at build time. Status values are 
 - The plugin registry is static and begins with bundled official modules.
 - Download artifacts and OS support remain delegated to GitHub Releases.
 - Global site search is not included; documentation search is included.
-- Product diagrams are illustrative until current screenshot assets are supplied.
+- The preview shows selected actions and sample data. The desktop app is required to create and edit a project.
 - No Discord URL is exposed because none was verified in current project metadata.
 
 These boundaries preserve the requested first complete website without inventing external services, release facts, or community activity.

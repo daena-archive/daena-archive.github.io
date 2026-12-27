@@ -9,11 +9,15 @@ sidebar:
 
 ## Open Eldermere
 
-[Download the Eldermere sample project (ZIP)](../../examples/Eldermere.zip) and extract it. In Daena, choose **Open folder** and select the folder containing `project.json`.
+1. Choose **Explore Eldermere** on Daena’s welcome screen.
+2. Select a parent folder outside any existing project. Daena creates an **Eldermere** folder there and opens your copy. If that name is already taken, choose another location.
+3. Open **Lore library → Mira Vale** to meet the mapmaker. In **Timeline**, find **Opening of the Sunken Archive** to see what she discovered.
 
-Open **Writing Studio → The Sounding Bell**. Follow Mira’s name to her Lore entry, or write the next paragraph. The sample is yours to edit. Extract the ZIP into a fresh folder to start over.
+You can edit this copy freely. To start over, choose **Explore Eldermere** again and pick a different parent folder.
 
 ## Start from scratch
+
+To write the scene from the [website preview](../../#workspace), start with a blank project.
 
 1. [Create a project](./creating-a-project/) in an empty folder.
 2. Build [your first world](./your-first-world/) with a person, a place, an encounter and a scene.

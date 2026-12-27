@@ -1,4 +1,5 @@
 ---
+import EntryView from './EntryView.astro';
 import { Castle } from 'lucide-static';
 import CollectionPane from './CollectionPane.astro';
 import EntityGlyph from './EntityGlyph.astro';
@@ -14,13 +15,12 @@ const houses = [
     name: 'House Vale',
     paragraphs: [
       'An old harbour house seated at Vale Keep. House Vale keeps the western soundings and the <span class="ref">Tidewatch</span> tables that go with them.',
-      'Its members are recorded as <span class="ref">Person</span> entries in Lore. Parentage, partnership, and membership are ordinary relationships.',
+      'Its head, <span class="ref">Mira Vale</span>, reads the morning tide tables. Her daughter <span class="ref">Neris Vale</span> is next in line.',
     ],
     props: [
       ['Summary', 'Old harbour house'],
       ['Founded', 'Before 812'],
       ['Allies', 'House Rook'],
-      ['Rivals', 'Search and select entities…', true],
     ],
   },
   {
@@ -34,7 +34,6 @@ const houses = [
       ['Summary', 'Captain’s house on Gull Rock'],
       ['Founded', '825'],
       ['Allies', 'House Vale'],
-      ['Rivals', 'Search and select entities…', true],
     ],
   },
 ];
@@ -63,19 +62,17 @@ const people = [
 
 <section class="app-screen">
   <WorkspaceHeading
-    kicker="Kinship"
     title="Houses"
     nav={['Houses', 'Tree']}
     active={1}
     group="houses-view"
-    create="New"
+    create="New house"
   />
 
   <div class="app-stage">
     <div class="app-page" data-panel="houses-view:houses">
       <div class="app-grid app-grid--entry">
         <CollectionPane
-          kicker="Houses"
           count={2}
           label="houses"
           search="Search houses"
@@ -83,7 +80,7 @@ const people = [
           rows={houses.map((house) => ({
             type: 'house',
             name: house.name,
-            subtitle: 'House',
+            subtitle: house.id === 'vale' ? 'Mira and Neris Vale' : 'Elian Rook',
             value: house.id,
           }))}
         />
@@ -94,38 +91,12 @@ const people = [
                 class:list={['app-entry', { 'is-open': index === 0 }]}
                 data-panel={`houses-entry:${house.id}`}
               >
-                <article class="app-pane app-content">
-                  <div class="app-entry-head">
-                    <div>
-                      <span class="overline">House</span>
-                      <h2>{house.name}</h2>
-                    </div>
-                    <div class="app-nav">
-                      <span class="is-active">Article</span>
-                      <span>Edit</span>
-                    </div>
-                  </div>
-                  <div class="app-article">
-                    {house.paragraphs.map((paragraph) => (
-                      <p set:html={paragraph} />
-                    ))}
-                  </div>
-                </article>
-                <aside class="app-pane app-inspector">
-                  <div class="app-inspector__head">
-                    <span class="overline">Inspector</span>
-                    <strong>House</strong>
-                    <p>{house.name}</p>
-                  </div>
-                  <div class="app-props">
-                    {house.props.map(([label, value, empty]) => (
-                      <div class="app-prop">
-                        <span>{label}</span>
-                        <div class:list={['app-input', { 'is-empty': empty }]}>{value}</div>
-                      </div>
-                    ))}
-                  </div>
-                </aside>
+                <EntryView
+                  name={house.name}
+                  type="House"
+                  paragraphs={house.paragraphs}
+                  fields={house.props}
+                />
               </div>
             ))
           }
@@ -139,7 +110,7 @@ const people = [
           <span class="app-topbar__mark" set:html={Castle} />
           <div class="app-topbar__copy">
             <strong>House Vale</strong>
-            <small>House Vale · immediate family</small>
+            <small>Immediate family</small>
           </div>
         </div>
         <div class="app-chips">
@@ -165,7 +136,16 @@ const people = [
                   {person.tags.map((tag) => (
                     <span class="app-chip">{tag}</span>
                   ))}
-                  <span class="app-chip">Open in Lore</span>
+                  {person.id === 'mira' && (
+                    <button
+                      type="button"
+                      class="app-chip"
+                      data-destination="lore"
+                      data-panels="lore-view:library lore-entry:mira"
+                    >
+                      Open in Lore
+                    </button>
+                  )}
                 </div>
               </div>
             ))
@@ -187,13 +167,26 @@ const people = [
   .tree-head .app-chips {
     margin-left: auto;
   }
+  button.app-chip {
+    cursor: pointer;
+    color: var(--link-ink);
+    border-color: var(--control-line);
+  }
+  button.app-chip:hover {
+    background: var(--selection);
+  }
+  @media (max-width: 36rem) {
+    .app-dock .app-dock__meta {
+      display: none;
+    }
+  }
   .card--tree {
     display: flex;
     flex-direction: column;
     align-items: stretch;
   }
   .card--tree :global(.tree) {
-    min-height: 18rem;
+    min-height: 338px;
   }
   @media (max-width: 52rem) {
     .tree-head {

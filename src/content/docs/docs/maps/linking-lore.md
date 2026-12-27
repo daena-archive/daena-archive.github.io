@@ -11,24 +11,20 @@ Give a place in Lore a location on a map. You can use **Eldermere** from [your f
 
 If you already have a vector map, skip to [Link a place](#link-a-place).
 
-1. Save the [example coastline image](../../../images/hero-map.png) to your computer as `The Western Coast.png`, or use your own map image.
-2. Open **Maps → Create map → New canvas**. Choose **Import file** and select the image.
+1. Save the [example coastline image](../../../images/hero-map.png) or its [night version](../../../images/hero-dark.png) as `The Western Coast.png`, or use your own map image.
+2. Open **Maps** and choose **New canvas**. If you already have a map, look under **Create map**. Choose **Import file** and select the image.
 3. Choose **Create frame**, then **Save canvas and new maps**. Review the map name and confirm with **Save**.
 
 ## Link a place
 
 1. Open the map in **Maps** and choose **Open map editor** if you’re looking at its article.
-2. Select **Link location** (the chain icon in the top toolbar). When prompted, click the spot on the coast where the town belongs.
-
-<a class="guide-shot" href="../../../images/onboarding/link-location.webp" aria-label="Enlarge screenshot. The chain icon is active and the map asks you to click a location on the coast.">
-  <img src="../../../images/onboarding/link-location.webp" alt="The chain icon is active and the map asks you to click a location on the coast." width="1400" height="955" loading="lazy" />
-</a>
+2. Select **Link location** in the toolbar. The strip above the canvas asks for a point or feature. Select the spot on the coast where the town belongs, or choose **Cancel** to leave the tool.
 
 3. Choose **Existing**, search for **Eldermere** and select the place. Choose **Link entity** and save the map.
 
 ## Return from Lore
 
-Open **Lore library → Eldermere** and select **Maps** in the inspector. Look for **The Western Coast** and choose **Show on map** to return to the map.
+Open **Lore library → Eldermere** and select **Details → Maps**. Look for **The Western Coast** and choose **Show on map** to return to the map.
 
 <a class="guide-shot" href="../../../images/onboarding/show-on-map.webp" aria-label="Enlarge screenshot. Eldermere’s Maps tab lists The Western Coast with a Show on map button.">
   <img src="../../../images/onboarding/show-on-map.webp" alt="Eldermere’s Maps tab lists The Western Coast with a Show on map button." width="1170" height="617" loading="lazy" />

@@ -49,7 +49,7 @@ const { Content } = await render(entry);
     <section aria-labelledby="connections-heading">
       <h2 id="connections-heading" class="overline">Selected connections</h2>
       <p class="section-note">
-        A small archive study showing how stable records gather context across modules.
+        Select Mira or one of her neighbours to read how they are connected.
       </p>
       <div class="panel graph-frame"><RelationshipGraph /></div>
     </section>
@@ -157,11 +157,11 @@ const { Content } = await render(entry);
     font: 400 14px/1.5 var(--font-ui);
   }
   .graph-frame {
-    padding: clamp(1rem, 3vw, 1.5rem);
+    padding: 0;
   }
   .timeline-frame {
     margin-top: var(--space-4);
-    padding: var(--space-5);
+    padding: 0;
   }
   .detail-cta {
     display: flex;

@@ -1,193 +1,279 @@
 ---
-// The vis-timeline canvas of the Timeline projection: axis on top, group labels
-// on the left, boxes for events, pills for lifelines.
-//   ../daena/packages/modules/timeline/src/index.ts  (options: orientation top, groups "Events (N)" etc.;
-//                                                      item classes timeline-lifeline / timeline-imprecise)
-//   ../daena/packages/modules/timeline/src/event-utils.ts (colours per layer)
-// Positions are percentages of a 790 to 880 year window; example dates only.
-const from = 790;
-const span = 90;
-const at = (year: number) => ((year - from) / span) * 100;
+import { chronology, dateLabel } from './chronology';
+
+interface Props {
+  interactive?: boolean;
+}
+const { interactive = true } = Astro.props;
+// A static projection of the same six example dates. The group headings sit
+// outside the plot so ticks, point anchors and interval ends share one scale.
+const origin = 800;
+const interval = 100;
+const at = (year: number) => ((year - origin) / interval) * 100 + '%';
 const ticks = [800, 820, 840, 860, 880];
-const events = [
-  { key: 'founding', name: 'Founding of Eldermere', year: 812, row: 0, type: 'amber' },
-  { key: 'crown', name: 'The Crown of Salt changes hands', year: 834, row: 1, type: 'amber' },
-  { key: 'accord', name: 'The Lantern Marsh Accord', year: 861, row: 2, type: 'amber' },
-] as const;
+const groups = [
+  { name: 'Events', items: chronology.filter((item) => item.kind === 'Event') },
+  { name: 'Lifelines', items: chronology.filter((item) => item.kind === 'Lifeline') },
+];
+const Mark = interactive ? 'button' : 'span';
 ---
 
-<div class="vis">
-  <div class="vis__axis">
-    <span class="vis__corner"></span>
-    <span class="vis__plot">
-      {
-        ticks.map((year) => (
-          <span class="tick" style={`left: ${at(year)}%`}>
-            {year}
-          </span>
-        ))
-      }
-    </span>
-  </div>
-  <div class="vis__group vis__group--events">
-    <span class="vis__label">Events (4)</span>
-    <span class="vis__plot">
-      {ticks.map((year) => <i class="grid" style={`left: ${at(year)}%`} />)}
-      {
-        events.map((event) => (
-          <span
-            class="box"
-            data-set={`tl-item:${event.key}`}
-            data-tab-title={event.name}
-            style={`left: ${at(event.year)}%; top: ${8 + event.row * 38}px; --item-fg: var(--type-${event.type}); --item-bg: var(--type-${event.type}-bg);`}
-          >
-            {event.name}
-          </span>
-        ))
-      }
-      <span
-        class="range is-active"
-        data-set="tl-item:war"
-        data-tab-title="War of Tides"
-        style={`left: ${at(843)}%; width: ${at(861) - at(843)}%; top: 8px; --item-fg: var(--type-amber); --item-bg: var(--type-amber-bg);`}
-        >War of Tides</span
-      >
-    </span>
-  </div>
-  <div class="vis__group vis__group--lifelines">
-    <span class="vis__label">Lifelines (2)</span>
-    <span class="vis__plot">
-      {ticks.map((year) => <i class="grid" style={`left: ${at(year)}%`} />)}
-      <span
-        class="life"
-        data-set="tl-item:mira"
-        data-tab-title="Mira Vale"
-        style={`left: ${at(819)}%; width: ${at(880) - at(819)}%; top: 8px;`}>Mira Vale</span
-      >
-      <span
-        class="life"
-        data-set="tl-item:elian"
-        data-tab-title="Elian Rook"
-        style={`left: ${at(823)}%; width: ${at(878) - at(823)}%; top: 46px;`}>Elian Rook</span
-      >
-    </span>
+<div class="chart-scroll" role="region" aria-label="Common Reckoning timeline" tabindex="0">
+  <div class="vis">
+    <div class="vis__axis">
+      <strong>Year</strong>
+      <div class="plot">
+        {
+          ticks.map((year) => (
+            <span class="tick" style={{ left: at(year) }}>
+              {year}
+            </span>
+          ))
+        }
+      </div>
+    </div>
+    {
+      groups.slice(0, interactive ? 2 : 1).map((group) => (
+        <div
+          class="vis__group"
+          style={{
+            '--count': group.items.length,
+            '--lanes': Math.max(...group.items.map((item) => item.row)) + 1,
+          }}
+        >
+          <strong>
+            {group.name} ({group.items.length})
+          </strong>
+          <div class="plot">
+            {group.items.map((item, index) => (
+              <Mark
+                class:list={[
+                  'mark',
+                  item.end ? 'span' : 'point',
+                  {
+                    lifeline: item.kind === 'Lifeline',
+                    'is-active': interactive && item.id === 'war',
+                  },
+                ]}
+                type={interactive ? 'button' : undefined}
+                data-set={interactive ? 'tl-item:' + item.id : undefined}
+                data-tab-title={interactive ? item.name : undefined}
+                aria-label={item.name + ', ' + dateLabel(item)}
+                title={item.name + ' · ' + dateLabel(item)}
+                style={{
+                  left: at(item.start),
+                  width: item.end ? ((item.end - item.start) / interval) * 100 + '%' : undefined,
+                  '--row': item.row + 0.5,
+                  '--stack': index + 0.5,
+                }}
+              >
+                <span>{item.name}</span>
+              </Mark>
+            ))}
+          </div>
+        </div>
+      ))
+    }
   </div>
 </div>
 
 <style>
-  .vis {
-    position: relative;
-    display: flex;
+  .chart-scroll {
+    container-type: inline-size;
     min-width: 0;
-    min-height: 0;
-    flex: 1;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--surface);
+  }
+  .vis {
+    min-width: 730px;
+    height: 100%;
+    display: flex;
     flex-direction: column;
-    overflow: hidden;
-    background: var(--surface-warm);
+    color: var(--ink);
+    background: var(--surface);
   }
   .vis__axis,
   .vis__group {
     display: grid;
     grid-template-columns: 112px minmax(0, 1fr);
-    border-bottom: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line);
   }
   .vis__axis {
+    height: 40px;
     flex: none;
-    height: 32px;
-    color: var(--ink-soft);
-    font: 500 12px/1 var(--font-ui);
   }
-  .vis__plot {
+  .vis__group {
+    flex: var(--lanes);
+    min-height: calc(var(--lanes) * 50px + 12px);
+  }
+  .vis__group:last-child {
+    border-bottom: 0;
+  }
+  strong {
+    background: var(--canvas);
+    color: var(--ink-muted);
+    font: 600 13px/1.4 var(--font-ui);
+    padding: 12px 10px;
+  }
+  .vis__axis strong {
+    color: var(--link-ink);
+  }
+  .plot {
     position: relative;
-    display: block;
-    overflow: hidden;
+    background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 20%);
   }
   .tick {
     position: absolute;
-    top: 11px;
-    padding-left: 4px;
-    white-space: nowrap;
+    top: 50%;
+    transform: translateY(-50%);
+    padding-inline: 9px;
+    font: 500 16px/1.2 var(--font-prose);
+    color: var(--link-ink);
+    font-variant-numeric: tabular-nums;
   }
-  .vis__label {
-    padding: 8px 10px;
-    border-right: 1px solid var(--line-soft);
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-    color: var(--ink-soft);
-    font: 600 12px/1.3 var(--font-ui);
-  }
-  .vis__group--events {
-    min-height: 128px;
-    flex: 1.4;
-  }
-  .vis__group--lifelines {
-    min-height: 90px;
-    flex: 1;
-  }
-  .grid {
+  .mark {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: var(--line-soft);
+    top: calc(100% / var(--lanes) * var(--row));
+    transform: translateY(-50%);
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    text-align: left;
+    color: var(--link-ink);
+    font: 600 13px/1.3 var(--font-ui);
+    display: flex;
+    align-items: center;
+    min-height: 36px;
   }
-  .box,
-  .range,
-  .life {
-    position: absolute;
-    box-sizing: border-box;
-    height: 28px;
-    padding: 0 8px;
-    overflow: hidden;
-    border: 1px solid var(--item-fg, var(--line-strong));
-    border-radius: 7px;
-    background: var(--item-bg, var(--surface));
-    color: var(--item-fg, var(--ink));
-    font: 600 12px/26px var(--font-ui);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .box[data-set],
-  .range[data-set],
-  .life[data-set] {
-    cursor: pointer;
-  }
-  .box[data-set]:hover,
-  .range[data-set]:hover,
-  .life[data-set]:hover {
-    filter: brightness(0.97);
-  }
-  .range {
-    padding: 0 6px;
-  }
-  .box {
-    transform: translateX(-50%);
-  }
-  .box.is-active,
-  .range.is-active,
-  .life.is-active {
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent);
-  }
-  /* Lifelines: pill shape with a circle at each end (.timeline-lifeline). */
-  .life {
+  .mark span {
     display: flex;
     align-items: center;
     gap: 6px;
-    border-color: var(--success);
-    border-radius: var(--radius-pill);
-    background: var(--success-bg);
-    color: var(--success);
+    padding: 6px 9px;
+    width: max-content;
+    max-width: 178px;
+    flex: none;
+    white-space: normal;
+    overflow-wrap: break-word;
   }
-  .life::before,
-  .life::after {
+  /* Anchor a point to the tick itself. A short span keeps its real width,
+     even when its caption extends past the end. */
+  .point {
+    margin-left: -4px;
+    background: var(--surface);
+  }
+  .point::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    box-sizing: border-box;
+    flex: none;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .span {
+    color: var(--ink);
+    background: var(--selection);
+    border-left: 2px solid var(--link-ink);
+  }
+  .lifeline {
+    background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+    border-left-color: var(--accent);
+  }
+  .lifeline span::before,
+  .lifeline span::after {
+    content: '';
     width: 6px;
     height: 6px;
-    flex: none;
-    border: 1px solid currentColor;
     border-radius: 50%;
     background: var(--surface);
-    content: '';
+    border: 1px solid currentColor;
   }
-  .life::after {
-    margin-left: auto;
+  /* The story specifies years, not days. The dashed boundary remains
+     independent of the solid focus and selection outlines. */
+  .mark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px dashed color-mix(in srgb, var(--ink-soft) 62%, transparent);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+  .point::after {
+    left: 4px;
+    border-left: none;
+    border-top: none;
+    border-right: none;
+    bottom: 2px;
+  }
+  button:hover span,
+  button.is-active span {
+    color: var(--link-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  button.is-active {
+    outline: 2px solid var(--link-ink);
+    outline-offset: 1px;
+  }
+  .chart-scroll button:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+  }
+  /* Stack captions in date order when the label column would crowd the
+     chart. The last point labels to its left, keeping the dot at 861. */
+  @container (max-width:729px) {
+    .vis {
+      min-width: 0;
+    }
+    .vis__axis,
+    .vis__group {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .vis__axis {
+      height: 34px;
+    }
+    .vis__axis strong {
+      display: none;
+    }
+    .vis__group {
+      grid-template-rows: 26px minmax(0, 1fr);
+      min-height: calc(26px + var(--count) * 44px);
+      flex: var(--count);
+    }
+    .vis__group strong {
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+    .tick {
+      font-size: 14px;
+    }
+    .mark {
+      top: calc(100% / var(--count) * var(--stack));
+      min-height: 32px;
+    }
+    .mark span {
+      padding: 4px 7px;
+      max-width: min(62cqi, 250px);
+    }
+    .point:last-child {
+      transform: translate(calc(-100% + 8px), -50%);
+      flex-direction: row-reverse;
+    }
+    .point:last-child::after {
+      left: 0;
+      right: 4px;
+    }
+    .point:last-child span {
+      max-width: min(58cqi, 240px);
+      text-align: right;
+    }
+  }
+  @media (pointer: coarse) {
+    .mark {
+      min-height: 44px;
+    }
   }
 </style>

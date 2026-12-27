@@ -1,118 +1,577 @@
-<figure class="relationship-graph" aria-labelledby="graph-caption">
-  <svg
-    viewBox="0 0 760 440"
-    role="img"
-    aria-label="Example relationships between six Eldermere archive entries"
-  >
-    <g class="edges">
-      <path
-        d="M375 220 195 110M375 220 585 105M375 220 625 268M375 220 530 360M375 220 190 345M195 110 585 105M190 345 530 360M585 105 625 268"
-      ></path>
-    </g>
-    <g class="node node-person" transform="translate(315 186)"
-      ><rect width="120" height="68" rx="10"></rect><text x="60" y="29">Mira Vale</text><text
-        class="node-type"
-        x="60"
-        y="46">PERSON</text
-      ></g
-    >
-    <g class="node node-artifact" transform="translate(120 74)"
-      ><rect width="150" height="68" rx="10"></rect><text x="75" y="29">Amulet of Tides</text><text
-        class="node-type"
-        x="75"
-        y="46">ARTIFACT</text
-      ></g
-    >
-    <g class="node node-place" transform="translate(510 69)"
-      ><rect width="150" height="68" rx="10"></rect><text x="75" y="29">Eldermere</text><text
-        class="node-type"
-        x="75"
-        y="46">PLACE</text
-      ></g
-    >
-    <g class="node node-culture" transform="translate(550 234)"
-      ><rect width="150" height="68" rx="10"></rect><text x="75" y="29">Coastfolk Culture</text
-      ><text class="node-type" x="75" y="46">CULTURE</text></g
-    >
-    <g class="node node-person" transform="translate(455 326)"
-      ><rect width="150" height="68" rx="10"></rect><text x="75" y="29">Lord Ashford</text><text
-        class="node-type"
-        x="75"
-        y="46">PERSON</text
-      ></g
-    >
-    <g class="node node-person" transform="translate(105 311)"
-      ><rect width="170" height="68" rx="10"></rect><text x="85" y="29">Captain Elian Rook</text
-      ><text class="node-type" x="85" y="46">PERSON</text></g
-    >
-  </svg>
-  <figcaption id="graph-caption">
-    <span>WORLD GRAPH</span> One archive, navigated through its connections.
-  </figcaption>
-</figure>
+---
+import { entityTypes } from './home/entityTypes';
+
+// A fixed neighbourhood, as in the graph guide. Filtering changes visibility,
+// never the layout. The arrow runs from the subject to the object of each verb.
+interface Props {
+  showParent?: boolean;
+}
+const { showParent = true } = Astro.props;
+const types = { artifact: 'Artifact', faction: 'Faction', person: 'Person', place: 'Place' };
+const entries = [
+  { id: 'mira', name: 'Mira Vale', type: 'person', x: 50, y: 50 },
+  { id: 'rowan', name: 'Rowan Vale', type: 'person', x: 15, y: 13 },
+  { id: 'eldermere', name: 'Eldermere', type: 'place', x: 85, y: 13 },
+  { id: 'charts', name: 'Tide Charts', type: 'artifact', x: 15, y: 87 },
+  { id: 'watch', name: 'Harbour Watch', type: 'faction', x: 85, y: 87 },
+] as const;
+const links = [
+  {
+    id: 'rowan',
+    label: 'Parent',
+    verb: 'parent of',
+    sentence: 'Rowan Vale is Mira Vale’s father.',
+    path: 'M120 82 C120 133 285 88 334 132',
+    x: 27,
+    y: 31,
+  },
+  {
+    id: 'eldermere',
+    label: 'Born in',
+    verb: 'born in',
+    sentence: 'Mira Vale was born in Eldermere.',
+    path: 'M466 132 C515 88 680 133 680 82',
+    x: 73,
+    y: 31,
+  },
+  {
+    id: 'charts',
+    label: 'Creator',
+    verb: 'created by',
+    sentence: 'Mira Vale created the Tide Charts.',
+    path: 'M120 258 C120 207 285 252 334 208',
+    x: 27,
+    y: 69,
+  },
+  {
+    id: 'watch',
+    label: 'Affiliation',
+    verb: 'affiliated with',
+    sentence: 'Mira Vale is affiliated with Harbour Watch.',
+    path: 'M466 208 C515 252 680 207 680 258',
+    x: 73,
+    y: 69,
+  },
+];
+const typeKeys = Object.keys(types) as (keyof typeof types)[];
+const visible = (id: string) => showParent || id !== 'rowan';
+---
+
+<section class="world-graph not-content" data-world-graph aria-label="World graph">
+  <div class="graph-bar">
+    <div>
+      <strong>World graph</strong>
+      <small role="status" data-graph-count>5 of 5 entries · {showParent ? 4 : 3} of 4 links</small>
+    </div>
+    <div class="graph-filters" hidden>
+      {
+        typeKeys.map((key) => (
+          <button type="button" data-toggle-type={key} aria-pressed="true">
+            <span
+              aria-hidden="true"
+              style={{ color: 'var(--type-' + entityTypes[key].preset + ')' }}
+              set:html={entityTypes[key].icon}
+            />
+            {types[key]}
+          </button>
+        ))
+      }
+      <details>
+        <summary>Relations</summary>
+        <div class="relation-menu">
+          {
+            links.map((link) => (
+              <label>
+                <input type="checkbox" checked={visible(link.id)} value={link.id} />
+                {link.label}
+              </label>
+            ))
+          }
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="neighbourhood">
+    <svg class="paths" viewBox="0 0 800 340" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <marker
+          id="relationship-end"
+          markerUnits="userSpaceOnUse"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerWidth="10"
+          markerHeight="10"
+          orient="auto"
+        >
+          <path d="M0 0 10 5 0 10 2.5 5Z" fill="currentColor"></path>
+        </marker>
+        <marker
+          id="relationship-start"
+          markerUnits="userSpaceOnUse"
+          viewBox="0 0 8 8"
+          refX="4"
+          refY="4"
+          markerWidth="8"
+          markerHeight="8"
+        >
+          <circle cx="4" cy="4" r="2.7" fill="currentColor"></circle>
+        </marker>
+      </defs>
+      {
+        links.map((link) => (
+          <path
+            class="connection"
+            data-edge={link.id}
+            data-filtered={visible(link.id) ? undefined : ''}
+            d={link.path}
+            marker-start="url(#relationship-start)"
+            marker-end="url(#relationship-end)"
+          />
+        ))
+      }
+    </svg>
+    {
+      links.map((link) => (
+        <em
+          aria-hidden="true"
+          data-edge={link.id}
+          data-filtered={visible(link.id) ? undefined : ''}
+          style={{ left: link.x + '%', top: link.y + '%' }}
+        >
+          {link.verb}
+        </em>
+      ))
+    }
+    {
+      entries.map((entry) => (
+        <button
+          type="button"
+          data-node={entry.id}
+          data-type={entry.type}
+          aria-pressed={entry.id === 'mira'}
+          disabled
+          style={{ left: entry.x + '%', top: entry.y + '%' }}
+        >
+          <small>
+            <span
+              aria-hidden="true"
+              style={{ color: 'var(--type-' + entityTypes[entry.type].preset + ')' }}
+              set:html={entityTypes[entry.type].icon}
+            />
+            {types[entry.type]}
+          </small>
+          <span>{entry.name}</span>
+        </button>
+      ))
+    }
+    <button type="button" data-show-all hidden>Show all</button>
+  </div>
+  <div class="graph-details" aria-live="polite">
+    <strong data-subject>Mira Vale</strong>
+    <ul>
+      {
+        links.map((link) => (
+          <li data-sentence={link.id} hidden={!visible(link.id)}>
+            {link.sentence}
+          </li>
+        ))
+      }
+    </ul>
+    <span data-empty hidden>No visible connections.</span>
+  </div>
+</section>
+
+<script>
+  for (const graph of document.querySelectorAll<HTMLElement>('[data-world-graph]')) {
+    const nodes = [...graph.querySelectorAll<HTMLButtonElement>('[data-node]')];
+    const types = [...graph.querySelectorAll<HTMLButtonElement>('[data-toggle-type]')];
+    const menu = graph.querySelector('details')!;
+    const filters = [...menu.querySelectorAll('input')];
+    const summary = menu.querySelector('summary')!;
+    graph.addEventListener('click', (event) => {
+      if (!menu.contains(event.target as Node)) menu.open = false;
+    });
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        menu.open = false;
+        summary.focus();
+      }
+    });
+    menu.addEventListener('focusout', (event) => {
+      if (!menu.contains(event.relatedTarget as Node)) menu.open = false;
+    });
+    const reset = graph.querySelector<HTMLButtonElement>('[data-show-all]')!;
+    const sentences = [...graph.querySelectorAll<HTMLElement>('[data-sentence]')];
+    let current = nodes[0];
+
+    function render() {
+      const enabled = new Set(
+        types
+          .filter((t) => t.getAttribute('aria-pressed') === 'true')
+          .map((t) => t.dataset.toggleType),
+      );
+      const visible = nodes.filter((node) => {
+        node.hidden = !enabled.has(node.dataset.type);
+        return !node.hidden;
+      });
+      const ids = new Set(visible.map((n) => n.dataset.node));
+      if (current.hidden && visible.length) current = visible[0];
+      const selected = current.dataset.node;
+      const hidden = new Set(filters.filter((input) => !input.checked).map((input) => input.value));
+      summary.textContent = hidden.size ? 'Relations · ' + hidden.size + ' hidden' : 'Relations';
+      const linked = (id = '') => ids.has('mira') && ids.has(id) && !hidden.has(id);
+      const relevant = (id?: string) => selected === 'mira' || selected === id;
+      for (const node of nodes) {
+        node.setAttribute('aria-pressed', String(node === current));
+        const id = node.dataset.node;
+        const neighbour = id === 'mira' ? linked(selected) : selected === 'mira' && linked(id);
+        node.classList.toggle('muted', node !== current && !neighbour);
+      }
+      for (const edge of graph.querySelectorAll('[data-edge]')) {
+        const id = edge.getAttribute('data-edge')!;
+        edge.toggleAttribute('data-filtered', !linked(id));
+        edge.classList.toggle('muted', !relevant(id));
+      }
+      for (const sentence of sentences) {
+        sentence.hidden =
+          !linked(sentence.dataset.sentence) || !relevant(sentence.dataset.sentence);
+      }
+      const count = sentences.filter((s) => linked(s.dataset.sentence)).length;
+      graph.querySelector('[data-graph-count]')!.textContent =
+        visible.length +
+        ' of ' +
+        nodes.length +
+        ' entries · ' +
+        count +
+        ' of ' +
+        sentences.length +
+        ' links';
+      graph.querySelector('[data-subject]')!.textContent = visible.length
+        ? current.querySelector(':scope > span')!.textContent
+        : 'All types hidden';
+      graph.querySelector<HTMLElement>('[data-empty]')!.hidden = sentences.some((s) => !s.hidden);
+      reset.hidden = visible.length > 0;
+    }
+    graph.querySelector<HTMLElement>('.graph-filters')!.hidden = false;
+    for (const type of types)
+      type.addEventListener('click', () => {
+        type.setAttribute('aria-pressed', String(type.getAttribute('aria-pressed') !== 'true'));
+        render();
+      });
+    menu.addEventListener('change', render);
+    reset.addEventListener('click', () => {
+      for (const type of types) type.setAttribute('aria-pressed', 'true');
+      current = nodes[0];
+      render();
+      current.focus();
+    });
+    for (const node of nodes) {
+      node.disabled = false;
+      const select = () => {
+        current = node;
+        render();
+      };
+      node.addEventListener('focus', select);
+      node.addEventListener('click', select);
+      node.addEventListener('keydown', (event) => {
+        const delta = (
+          { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 } as Record<string, number>
+        )[event.key];
+        if (!delta) return;
+        event.preventDefault();
+        const list = nodes.filter((n) => !n.hidden);
+        list[(list.indexOf(node) + list.length + delta) % list.length].focus();
+      });
+    }
+    render();
+  }
+</script>
 
 <style>
-  figure {
+  .world-graph {
+    container-type: inline-size;
+    background: var(--surface);
+    color: var(--ink);
+    font: 400 13px/1.4 var(--font-ui);
+    --graph-ink: var(--accent-text);
+  }
+  .world-graph :is([hidden], [data-filtered]) {
+    display: none;
+  }
+  .graph-bar,
+  .graph-filters,
+  .graph-filters label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .graph-bar {
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .graph-bar strong,
+  .graph-details strong {
+    display: block;
+    font: 500 18px/1.3 var(--font-prose);
+  }
+  .graph-bar small {
+    color: var(--ink-soft);
+    font-size: 12px;
+  }
+  button,
+  .graph-filters label {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--control-line);
+    color: var(--ink);
+    background: var(--surface);
+    font: 500 13px/1.3 var(--font-ui);
+    min-height: 36px;
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+    opacity: 1;
+  }
+  .graph-filters button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 999px;
+  }
+  .graph-filters :global(svg) {
+    display: block;
+    width: 15px;
+    height: 15px;
+  }
+  .graph-filters details {
+    position: relative;
     margin: 0;
   }
-  svg {
-    width: 100%;
-    height: auto;
-    overflow: visible;
+  .graph-filters summary {
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius-sm);
+    padding: 8px;
+    min-height: 36px;
+    cursor: pointer;
+    font: 500 13px/1.3 var(--font-ui);
   }
-  .edges path {
-    fill: none;
-    stroke: var(--line-strong);
-    stroke-width: 1.3;
-    stroke-dasharray: 5 5;
+  .relation-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 2;
+    min-width: 165px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--control-line);
+    padding: 6px;
+    box-shadow: var(--shadow-md);
   }
-  .node rect {
-    fill: var(--surface);
-    stroke: var(--line);
-    stroke-width: 1.4;
+  .graph-filters label {
+    border: 0;
+    padding-inline: 6px;
   }
-  .node text {
-    fill: var(--ink);
-    text-anchor: middle;
-    font-family: var(--font-ui);
-    font-size: 13px;
-    font-weight: 680;
+  .graph-filters label:hover {
+    background: var(--selection);
   }
-  .node .node-type {
-    fill: var(--ink-soft);
-    font-size: 7px;
-    letter-spacing: 1.4px;
+  .graph-filters label:focus-within {
+    outline: 2px solid var(--link-ink);
   }
-  .node-person rect {
-    stroke: var(--type-sky);
+  .graph-filters input {
+    margin: 0;
+    accent-color: var(--link-ink);
   }
-  .node-place rect {
-    stroke: var(--type-rose);
-  }
-  .node-artifact rect {
-    stroke: var(--type-copper);
-  }
-  .node-culture rect {
-    stroke: var(--type-moss);
-  }
-  figcaption {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-top: 0.9rem;
-    border-top: 1px solid var(--line);
+  .graph-filters button[aria-pressed='false'] {
+    border-style: dashed;
+    text-decoration: line-through;
     color: var(--ink-soft);
-    font-size: 0.72rem;
   }
-  figcaption span {
-    color: var(--accent-text);
-    font-weight: 800;
-    letter-spacing: 0.14em;
+  button:enabled:hover {
+    border-color: var(--link-ink);
+    color: var(--link-ink);
   }
-  @media (max-width: 35rem) {
-    .node:nth-of-type(6),
-    .node:nth-of-type(7) {
-      display: none;
+  button:focus-visible {
+    outline: 2px solid var(--link-ink);
+    outline-offset: 2px;
+  }
+  .neighbourhood {
+    margin: 0 auto;
+    position: relative;
+    width: min(100%, 850px);
+    height: clamp(285px, 35cqi, 336px);
+  }
+  .paths {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--graph-ink);
+    pointer-events: none;
+  }
+  .connection {
+    stroke: currentColor;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+    fill: none;
+  }
+  .neighbourhood button,
+  em {
+    position: absolute;
+    transform: translate(-50%, -50%);
+  }
+  [data-show-all] {
+    left: 50%;
+    top: 50%;
+  }
+  [data-node] {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 4px;
+    width: 29%;
+    border-color: transparent;
+    background: transparent;
+    font: 500 clamp(16px, 2.6cqi, 21px)/1.15 var(--font-prose);
+    padding: 2px;
+  }
+  [data-node='mira'] {
+    width: 20%;
+    height: 22%;
+  }
+  [data-node] small {
+    color: var(--ink-muted);
+    font: 400 13px/1.25 var(--font-ui);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  [data-node] small :global(svg) {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+  [data-node][aria-pressed='true'] {
+    color: var(--link-ink);
+    border-color: var(--link-ink);
+    background: var(--selection);
+    font-size: clamp(17px, 2.8cqi, 23px);
+  }
+  em {
+    color: var(--graph-ink);
+    font: italic clamp(14px, 2.2cqi, 17px)/1.3 var(--font-prose);
+    background: var(--surface);
+    padding: 2px 6px;
+    white-space: nowrap;
+  }
+  .connection.muted {
+    opacity: 0.35;
+  }
+  button.muted,
+  button.muted small {
+    color: var(--ink-soft);
+  }
+  em.muted {
+    visibility: hidden;
+  }
+  .graph-details {
+    padding: 10px 16px;
+    border-top: 1px solid var(--line);
+    min-height: 88px;
+  }
+  .graph-details ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 16px;
+    list-style: none;
+    margin: 5px 0 0;
+    padding: 0;
+    color: var(--ink-muted);
+  }
+  @container (max-width: 38rem) {
+    .graph-bar {
+      padding: 8px 10px;
+    }
+    .graph-bar > div:first-child {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .graph-details ul {
+      grid-template-columns: 1fr;
+    }
+    .graph-filters details {
+      margin-left: auto;
+    }
+    [data-node] {
+      width: 30%;
+      font-size: 15px;
+    }
+    [data-node][aria-pressed='true'] {
+      font-size: 16px;
+    }
+    [data-node='mira'] {
+      width: 32%;
+      height: 21%;
+    }
+    [data-node] small {
+      font-size: 12px;
+      gap: 2px;
+    }
+    [data-node] small :global(svg) {
+      width: 13px;
+      height: 13px;
+    }
+    .neighbourhood {
+      height: 330px;
+    }
+    .graph-filters {
+      gap: 4px;
+    }
+    .graph-filters button {
+      padding-inline: 6px;
+      font-size: 12px;
+    }
+    em {
+      font-size: 14px;
+      padding: 1px 3px;
+    }
+  }
+  @container (max-width:25rem) {
+    .graph-filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+    }
+    .graph-filters details {
+      grid-column: 1/-1;
+      margin: 0;
+    }
+    .graph-filters summary {
+      text-align: center;
+    }
+    .relation-menu {
+      left: 0;
+    }
+    .graph-filters button {
+      justify-content: center;
+    }
+    .neighbourhood {
+      height: 298px;
+    }
+  }
+  @media (pointer: coarse) {
+    button,
+    .graph-filters label,
+    .graph-filters summary {
+      min-height: 44px;
     }
   }
 </style>

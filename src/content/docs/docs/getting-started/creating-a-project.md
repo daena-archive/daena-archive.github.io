@@ -11,9 +11,14 @@ sidebar:
 2. In the folder picker, create an empty folder called **Eldermere** in Documents. Select that folder and confirm.
 3. Look for **Eldermere** above **Home** in the sidebar. You’re ready to [build your first world](../your-first-world/).
 
-<a class="guide-shot" href="../../../images/onboarding/new-project.webp" aria-label="Enlarge screenshot. Daena welcome screen with New project and Open folder in the upper left.">
-  <img src="../../../images/onboarding/new-project.webp" alt="Daena welcome screen with New project and Open folder in the upper left." width="1800" height="1086" loading="lazy" />
+<a class="guide-shot launcher-light" href="../../../images/onboarding/new-project.webp" aria-label="Enlarge screenshot. Daena welcome screen with New project and Open folder in the sidebar and Explore Eldermere beside the map.">
+  <img src="../../../images/onboarding/new-project.webp" alt="Daena welcome screen with New project and Open folder in the sidebar and Explore Eldermere beside the map." width="1920" height="1158" loading="lazy" />
 </a>
+<a class="guide-shot launcher-dark" href="../../../images/onboarding/new-project-dark.webp" aria-label="Enlarge screenshot. Daena welcome screen with New project and Open folder in the sidebar and Explore Eldermere beside the map.">
+  <img src="../../../images/onboarding/new-project-dark.webp" alt="Daena welcome screen with New project and Open folder in the sidebar and Explore Eldermere beside the map." width="1920" height="1158" loading="lazy" />
+</a>
+
+For a ready-made project, choose [**Explore Eldermere**](../#open-eldermere) on the welcome screen. If you already have a folder named Eldermere, give your new project a different folder.
 
 ## Reopen a project
 

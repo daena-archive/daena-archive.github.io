@@ -3,9 +3,9 @@
 // with a working section switcher that needs no JavaScript.
 //
 // Chrome is modelled on the real app shell (../daena/src/lib/shell), reduced to
-// what says where you are: the rail's project line and the six workspace
+// what says where you are: the rail's project line and Home and six workspace
 // entries (AppSidebar.svelte) and a strip of open tabs with New tab (TabStrip.svelte).
-// History arrows, quick open, status, Home/New/Project/Settings are left out. The six
+// History arrows, quick open, status, New/Project/Settings are left out. The
 // workspace entries are <label>s wrapping visually hidden radios; the checked
 // radio is found with :has() on the figure, which shows the matching view,
 // caption, window title and tab. Arrow keys move between radios natively. The
@@ -59,7 +59,7 @@ const { name, groupLabel, projectName, items } = Astro.props;
         </div>
         <div class="rail__group" role="radiogroup" aria-label={groupLabel}>
           {
-            items.map((item, index) => (
+            items.map((item) => (
               <label class="rail__item" for={`${name}-${item.id}`}>
                 <input
                   class="rail-radio"
@@ -67,7 +67,7 @@ const { name, groupLabel, projectName, items } = Astro.props;
                   type="radio"
                   name={name}
                   value={item.id}
-                  checked={index === 0}
+                  checked={item.id === 'lore'}
                 />
                 <span aria-hidden="true" set:html={item.icon} />
                 <span class="rail__text">
@@ -79,8 +79,8 @@ const { name, groupLabel, projectName, items } = Astro.props;
           }
         </div>
       </div>
-      <div class="app" aria-hidden="true">
-        <div class="app-toolbar">
+      <div class="app">
+        <div class="app-toolbar" aria-hidden="true">
           <div class="app-toolbar__lead">
             {
               items.map((item) => (
@@ -142,7 +142,6 @@ const { name, groupLabel, projectName, items } = Astro.props;
     padding: 0;
     grid-template-rows: minmax(0, 1fr);
   }
-  .view,
   .caption {
     visibility: hidden;
   }
@@ -152,7 +151,7 @@ const { name, groupLabel, projectName, items } = Astro.props;
     min-width: 0;
   }
   .view {
-    display: flex;
+    display: none;
     min-height: 0;
     flex-direction: column;
     overflow: hidden;
@@ -221,7 +220,6 @@ const { name, groupLabel, projectName, items } = Astro.props;
     color: var(--rail-accent);
     font: 800 11px/1 var(--font-ui);
     letter-spacing: 0.04em;
-    text-transform: uppercase;
   }
 
   .rail-radio {
@@ -257,6 +255,7 @@ const { name, groupLabel, projectName, items } = Astro.props;
   }
 
   /* View switching */
+  .archive-figure:has(.rail-radio[value='home']:checked) :is(.view, .caption)[data-view='home'],
   .archive-figure:has(.rail-radio[value='lore']:checked) :is(.view, .caption)[data-view='lore'],
   .archive-figure:has(.rail-radio[value='houses']:checked) :is(.view, .caption)[data-view='houses'],
   .archive-figure:has(.rail-radio[value='timeline']:checked)
@@ -266,8 +265,10 @@ const { name, groupLabel, projectName, items } = Astro.props;
   .archive-figure:has(.rail-radio[value='language']:checked)
     :is(.view, .caption)[data-view='language'],
   .archive-figure:has(.rail-radio[value='maps']:checked) :is(.view, .caption)[data-view='maps'] {
+    display: flex;
     visibility: visible;
   }
+  .archive-figure:has(.rail-radio[value='home']:checked) :is(.frame-title)[data-view='home'],
   .archive-figure:has(.rail-radio[value='lore']:checked) :is(.frame-title)[data-view='lore'],
   .archive-figure:has(.rail-radio[value='houses']:checked) :is(.frame-title)[data-view='houses'],
   .archive-figure:has(.rail-radio[value='timeline']:checked)
@@ -278,17 +279,22 @@ const { name, groupLabel, projectName, items } = Astro.props;
   .archive-figure:has(.rail-radio[value='maps']:checked) :is(.frame-title)[data-view='maps'] {
     display: inline;
   }
+  .archive-figure:has(.rail-radio[value='home']:checked) .tab-item[data-view='home'],
   .archive-figure:has(.rail-radio[value='lore']:checked) .tab-item[data-view='lore'],
   .archive-figure:has(.rail-radio[value='houses']:checked) .tab-item[data-view='houses'],
   .archive-figure:has(.rail-radio[value='timeline']:checked) .tab-item[data-view='timeline'],
   .archive-figure:has(.rail-radio[value='writing']:checked) .tab-item[data-view='writing'],
   .archive-figure:has(.rail-radio[value='language']:checked) .tab-item[data-view='language'],
   .archive-figure:has(.rail-radio[value='maps']:checked) .tab-item[data-view='maps'] {
+    display: inline-flex;
     border-color: var(--line);
     background: var(--surface);
     color: var(--ink);
   }
 
+  .archive-figure:has(.rail-radio[value='home']:checked)
+    .tab-item[data-view='home']
+    .app-tab__close,
   .archive-figure:has(.rail-radio[value='lore']:checked)
     .tab-item[data-view='lore']
     .app-tab__close,
@@ -307,14 +313,15 @@ const { name, groupLabel, projectName, items } = Astro.props;
   .archive-figure:has(.rail-radio[value='maps']:checked)
     .tab-item[data-view='maps']
     .app-tab__close {
-    opacity: 1;
+    display: grid;
   }
 
   /* Without :has() support there is no way to read the radios, so fall back
-     to the first view and its caption rather than a broken switcher. */
+     to Lore and its caption rather than a broken switcher. */
   @supports not selector(:has(*)) {
     .view[data-view='lore'],
     .caption[data-view='lore'] {
+      display: flex;
       visibility: visible;
     }
     .frame-title[data-view='lore'] {
@@ -326,7 +333,7 @@ const { name, groupLabel, projectName, items } = Astro.props;
       color: var(--ink);
     }
     .tab-item[data-view='lore'] .app-tab__close {
-      opacity: 1;
+      display: grid;
     }
   }
 
@@ -379,21 +386,7 @@ const { name, groupLabel, projectName, items } = Astro.props;
       overflow: visible;
     }
     .view {
-      display: none;
       overflow: visible;
-    }
-    .archive-figure:has(.rail-radio[value='lore']:checked) .view[data-view='lore'],
-    .archive-figure:has(.rail-radio[value='houses']:checked) .view[data-view='houses'],
-    .archive-figure:has(.rail-radio[value='timeline']:checked) .view[data-view='timeline'],
-    .archive-figure:has(.rail-radio[value='writing']:checked) .view[data-view='writing'],
-    .archive-figure:has(.rail-radio[value='language']:checked) .view[data-view='language'],
-    .archive-figure:has(.rail-radio[value='maps']:checked) .view[data-view='maps'] {
-      display: flex;
-    }
-    @supports not selector(:has(*)) {
-      .view[data-view='lore'] {
-        display: flex;
-      }
     }
   }
 </style>

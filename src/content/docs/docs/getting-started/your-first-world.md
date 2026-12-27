@@ -7,45 +7,33 @@ sidebar:
 
 The tide is coming in early. Mira Vale has a few minutes to warn the people of Eldermere before the sea covers the road. In about ten minutes, you’ll turn that idea into two Lore entries, an encounter and a scene.
 
-Start in a [new project](../creating-a-project/). The screenshots show the desktop app with the example filled in. Select any screenshot to enlarge it.
+Start in a [new project](../creating-a-project/). Use **New** in the sidebar to find any template by name if your Home shortcuts are different.
 
 ## Create Eldermere
 
-1. Open **Lore library → All templates**. Under **Lore**, choose **Place**.
+1. Choose **Place** on Home or search for it in **New entry**.
 2. Enter **Eldermere** in **Name** and select **Create Place**. You can leave **More details** closed.
 3. Open **Edit** and write a short description. Switch to **Article** to read it back.
 
 > At low tide, a road of black stones leads out of Eldermere. It disappears beneath the water before noon.
 
-<a class="guide-shot" href="../../../images/onboarding/lore-templates.webp" aria-label="Enlarge screenshot. The Lore template gallery has Place between Person and Artifact.">
-  <img src="../../../images/onboarding/lore-templates.webp" alt="The Lore template gallery has Place between Person and Artifact." width="1450" height="282" loading="lazy" />
-</a>
-
 ## Connect Mira to Eldermere
 
-1. Choose **All templates → Person**. Name her **Mira Vale** and select **Create Person**.
+1. Choose **New person** in Lore library. Name her **Mira Vale** and select **Create Person**.
 2. In **Edit**, give her a reason to notice the rising water.
 
    > Mira charts the western shoals of Eldermere. She knows the tide tables by heart and keeps a spare pencil in her boot.
 
-3. In Mira’s inspector, open **Relationships**. Expand **Lore**, find **Born in**, search for **Eldermere** and select the place you created.
-4. Check that Eldermere appears under **Born in** and choose **Done**. Open Eldermere’s **Backlinks** to find Mira from the other direction.
-
-<a class="guide-shot" href="../../../images/onboarding/born-in.webp" aria-label="Enlarge screenshot. Mira Vale’s Relationships tab with Eldermere selected under Born in.">
-  <img src="../../../images/onboarding/born-in.webp" alt="Mira Vale’s Relationships tab with Eldermere selected under Born in." width="1170" height="1220" loading="lazy" />
-</a>
+3. Open **Details → Relationships** beside Mira’s article. Expand **Lore** and use the add action under **Born in** to find and select **Eldermere**.
+4. Check that Eldermere appears under **Born in** and choose **Done**. Open Eldermere and choose **Details → Backlinks** to find Mira from the other direction.
 
 ## Add an encounter
 
-1. Open **Timeline → All templates → Encounter**. Name it **The Early Tide** and create it.
-2. In the inspector, open **Relationships → Timeline**. Select **Eldermere** under **Location** and **Mira Vale** under **Participants**.
+1. Choose **New** and search for **Encounter**. Name it **The Early Tide** and create it.
+2. Open **Details → Relationships → Timeline**. Use **Add location** to select **Eldermere**, then **Add participant** to select **Mira Vale**.
 3. Choose **Done**. Under **Starts**, select **Add a date** and pick the day the tide came in early. You can leave the end date empty.
 
-<a class="guide-shot" href="../../../images/onboarding/encounter.webp" aria-label="Enlarge screenshot. The Early Tide has two Timeline links, Eldermere as the location and Mira Vale as a participant.">
-  <img src="../../../images/onboarding/encounter.webp" alt="The Early Tide has two Timeline links, Eldermere as the location and Mira Vale as a participant." width="1170" height="925" loading="lazy" />
-</a>
-
-**Missing Participants?** Check the type at the top of the inspector. A **Timeline event** supports dates and eras. Choose **Encounter** for the location and participant fields.
+**Missing Participants?** Check the type under the title in **Details**. A **Timeline event** supports dates and eras. Choose **Encounter** for the location and participant fields.
 
 ## Write the scene
 
@@ -56,9 +44,7 @@ Start in a [new project](../creating-a-project/). The screenshots show the deskt
 
 3. Switch to **Article**. Both names should be underlined. Follow **Mira Vale** back to her Lore entry. If a name is plain text, return to **Edit** and select the record from the `@` suggestions.
 
-<a class="guide-shot" href="../../../images/onboarding/manuscript.webp" aria-label="Enlarge screenshot. The Sounding Bell in Writing Studio with Mira Vale and Eldermere underlined in the opening paragraph.">
-  <img src="../../../images/onboarding/manuscript.webp" alt="The Sounding Bell in Writing Studio with Mira Vale and Eldermere underlined in the opening paragraph." width="1800" height="509" loading="lazy" />
-</a>
+Try the same links in the [Eldermere preview](../../../?demo=writing#workspace). Select Mira’s name in the scene to read about her.
 
 ## Where to go next
 

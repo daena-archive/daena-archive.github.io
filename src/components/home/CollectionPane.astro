@@ -4,7 +4,7 @@ import EntityGlyph from './EntityGlyph.astro';
 import type { EntityType } from './entityTypes';
 
 // The collection list pane (../daena/src/lib/shell/CollectionPane.svelte and the
-// row markup in src/routes/+page.svelte): kicker, count, search field, rows of
+// row markup in src/routes/+page.svelte): count, search field, rows of
 // type glyph + name + subtitle. The flat/grouped toggle, filter button and
 // pager are left out.
 interface Row {
@@ -14,7 +14,6 @@ interface Row {
   value?: string;
 }
 interface Props {
-  kicker: string;
   count: number;
   label: string;
   search: string;
@@ -24,12 +23,11 @@ interface Props {
   group?: string;
 }
 
-const { kicker, count, label, search, rows, selected = 0, group } = Astro.props;
+const { count, label, search, rows, selected = 0, group } = Astro.props;
 ---
 
 <aside class="app-pane app-collection">
   <div class="app-pane__head">
-    <span class="overline">{kicker}</span>
     <strong>{count} {label}</strong>
   </div>
   <div class="app-field">
@@ -43,7 +41,7 @@ const { kicker, count, label, search, rows, selected = 0, group } = Astro.props;
           data-set={group ? `${group}:${row.value ?? index}` : undefined}
           data-tab-title={group ? row.name : undefined}
         >
-          <EntityGlyph type={row.type} size={36} />
+          <EntityGlyph type={row.type} size={24} />
           <span class="app-row__copy">
             <strong>{row.name}</strong>
             <small>{row.subtitle}</small>

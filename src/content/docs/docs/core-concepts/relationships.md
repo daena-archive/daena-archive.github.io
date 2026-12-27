@@ -16,16 +16,12 @@ This exercise continues [Your first world](../../getting-started/your-first-worl
 
    > Rowan is halfway across the causeway when he hears the bell. He knows his daughter would never ring it early without a reason.
 
-3. Open **Mira Vale**. In her inspector, choose **Relationships** and expand **Houses**.
-4. Under **Parents**, search for `Rowan` and select **Rowan Vale**. Daena saves the link automatically.
-
-<a class="guide-shot" href="../../../images/onboarding/find-parent.webp" aria-label="Enlarge screenshot. Mira Vale’s Parents field shows Rowan Vale as a search result under Houses.">
-  <img src="../../../images/onboarding/find-parent.webp" alt="Mira Vale’s Parents field shows Rowan Vale as a search result under Houses." width="1280" height="561" loading="lazy" />
-</a>
+3. Open **Mira Vale**. Choose **Details → Relationships** and expand **Houses**.
+4. Under **Parents**, open the search to add a parent. Search for `Rowan` and select **Rowan Vale**. Daena saves the link automatically.
 
 ## Add a note to the relationship
 
-Choose the pencil beside Rowan’s name. Check the direction at the top of the dialog. **Rowan Vale → Mira Vale** means Rowan is the parent.
+Choose **Edit details** beside Rowan’s name. Check the direction at the top of the dialog. **Rowan Vale → Mira Vale** means Rowan is the parent.
 
 Review **Parent type**, which starts as **biological**. Under **Notes**, enter “Rowan taught Mira to read the tides.” Select **Save details**, then **Done**.
 
@@ -35,17 +31,13 @@ Review **Parent type**, which starts as **biological**. Under **Notes**, enter �
 
 ## Check the other side
 
-Open **Rowan Vale → Relationships → Houses**. Look under **Children** for Mira and the note you just added. You can edit that note from either person. Rowan’s occupation stays on his own record.
-
-<a class="guide-shot" href="../../../images/onboarding/child-link.webp" aria-label="Enlarge screenshot. Rowan Vale’s Children field lists Mira Vale with the same note about reading the tides.">
-  <img src="../../../images/onboarding/child-link.webp" alt="Rowan Vale’s Children field lists Mira Vale with the same note about reading the tides." width="1280" height="734" loading="lazy" />
-</a>
+Open **Rowan Vale → Details → Relationships → Houses**. Look under **Children** for Mira and the note you just added. You can edit that note from either person. Rowan’s occupation stays on his own record.
 
 To see the connection in **Lore library → Graph**, [turn on the Parent filter](../../lore/world-graph/#show-family-links). Family links start hidden there.
 
 ## Modeling guidance
 
-Relationship fields are grouped by the module that defines them. Groups with no links start collapsed. For example, **Born in** belongs to Lore and **Parents** belongs to Houses. Both are available from the same person’s inspector.
+Relationship fields are grouped by the module that defines them. Groups with no links start collapsed. For example, **Born in** belongs to Lore and **Parents** belongs to Houses. Both are available in **Details → Relationships** for the same person.
 
 Start from the record that owns the field. To list the languages Mira speaks, select each one under **Languages** on her record.
 

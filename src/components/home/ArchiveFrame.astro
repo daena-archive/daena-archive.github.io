@@ -7,9 +7,12 @@ import {
   Eye,
   EyeOff,
   Hand,
+  House,
   Hexagon,
   Image as ImageIcon,
   Languages,
+  Layers,
+  Link,
   Library,
   Map as MapIcon,
   MousePointer2,
@@ -19,6 +22,7 @@ import {
 } from 'lucide-static';
 import { withBase } from '../../config/site';
 import ProductFrame from './ProductFrame.astro';
+import HomeView from './HomeView.astro';
 import HousesView from './HousesView.astro';
 import LanguageView from './LanguageView.astro';
 import LoreView from './LoreView.astro';
@@ -28,9 +32,14 @@ import WritingView from './WritingView.astro';
 
 const tour = [
   { view: 'lore', label: 'Meet Mira', panels: 'lore-view:library lore-entry:mira' },
+  { view: 'lore', demo: 'graph', label: 'See her links', panels: 'lore-view:graph' },
   { view: 'houses', label: 'Trace her family', panels: 'houses-view:tree house-person:mira' },
   { view: 'timeline', label: 'View her timeline', panels: 'timeline-view:timeline tl-item:mira' },
-  { view: 'writing', label: 'Read the scene', panels: 'writing-entry:bell' },
+  {
+    view: 'writing',
+    label: 'Read the scene',
+    panels: 'writing-view:manuscripts writing-entry:bell',
+  },
 ];
 
 // The window is a reduced rendition of the real workspace: each view keeps the
@@ -41,6 +50,14 @@ const tour = [
 // opens on (the tree's Mira Vale card, the timeline's War of Tides); the script
 // below renames it when another card or bar is picked.
 const items = [
+  {
+    id: 'home',
+    label: 'Home',
+    title: 'Eldermere · Home',
+    icon: House,
+    tab: 'Home',
+    tabIcon: House,
+  },
   {
     id: 'lore',
     label: 'Lore library',
@@ -102,17 +119,28 @@ const items = [
   <div slot="tour" class="tour" role="group" aria-label="Follow Mira’s story" hidden>
     {
       tour.map((step, index) => (
-        <button type="button" data-tour={step.view} data-panels={step.panels}>
+        <button
+          type="button"
+          data-tour={step.view}
+          data-demo={step.demo ?? step.view}
+          data-panels={step.panels}
+        >
           <span aria-hidden="true">{index + 1}</span> {step.label}
         </button>
       ))
     }
   </div>
+  <HomeView slot="view-home" />
+  <p slot="caption-home">
+    This Home keeps two scene references beside the latest draft. In Daena, choose which templates,
+    notes and buttons appear here.{' '}
+    <a class="link" href={withBase('/docs/getting-started/workspace/#customize-home')}
+      >Customize Home</a
+    >
+  </p>
   <LoreView slot="view-lore" />
   <p slot="caption-lore">
-    Mira charts the tides for House Vale. Select Tidewatch in her biography to see where she works.{
-      ' '
-    }
+    Select a linked name in Mira’s article or choose Graph to follow her connections.{' '}
     <a class="link" href={withBase('/docs/lore/creating-entries/')}>Explore Lore</a>
   </p>
 
@@ -147,11 +175,23 @@ const items = [
       <div class="app-topbar__brand">
         <span class="app-topbar__mark" set:html={MapIcon} />
         <div class="app-topbar__copy">
-          <strong>Vector map</strong>
+          <strong>Eldermere</strong>
           <small>Units: pixels</small>
         </div>
       </div>
+      <div class="map-actions" hidden>
+        <button type="button" data-layers aria-expanded="true"
+          ><span set:html={Layers} aria-hidden="true" />Layers</button
+        >
+        <button type="button" data-link-location aria-pressed="false"
+          ><span set:html={Link} aria-hidden="true" />Link location</button
+        >
+      </div>
     </header>
+    <div class="map-hint" hidden>
+      <span role="status">Choose a place on the map to link to Mira Vale.</span>
+      <button type="button" data-cancel-map>Cancel</button>
+    </div>
     <div class="app-card maped">
       <nav class="maped__tools">
         <span class="maped__tool" set:html={Hand} />
@@ -164,15 +204,13 @@ const items = [
         <div class="mapl-head">
           <span class="overline">Map layers</span>
           <strong>2 layers · 5 features</strong>
-          <small>Units: pixels</small>
         </div>
         <div class="mapl-body">
           <div class="mapl-group">
             <div class="mapl-group__head">Overlays</div>
             <div class="mapl-card is-active" data-layer="political">
               <span class="mapl-card__kind" set:html={Hexagon} />
-              <span class="mapl-card__copy"
-                ><strong>Political</strong><small>Political · 1 feats</small></span
+              <span class="mapl-card__copy"><strong>Political</strong><small>1 feature</small></span
               >
               <span class="mapl-card__eye" data-toggle-layer="political"
                 ><span class="eye-on" set:html={Eye} /><span
@@ -183,9 +221,7 @@ const items = [
             </div>
             <div class="mapl-card" data-layer="places">
               <span class="mapl-card__kind" set:html={Hexagon} />
-              <span class="mapl-card__copy"
-                ><strong>Places</strong><small>Custom · 4 feats</small></span
-              >
+              <span class="mapl-card__copy"><strong>Places</strong><small>4 features</small></span>
               <span class="mapl-card__eye" data-toggle-layer="places"
                 ><span class="eye-on" set:html={Eye} /><span
                   class="eye-off"
@@ -213,7 +249,7 @@ const items = [
     </div>
   </div>
   <p slot="caption-maps">
-    Find the Tidewatch on the coast. Toggle the eye beside Political to hide the border.{' '}
+    Try Link location and select a place for Mira. The link stays in this preview.{' '}
     <a class="link" href={withBase('/docs/maps/overview/')}>Explore Maps</a>
   </p>
 
@@ -221,7 +257,7 @@ const items = [
     <span data-preview-type></span>
     <strong data-preview-name></strong>
     <p data-preview-summary></p>
-    <span class="entity-hover-card__open" data-preview-open>Open fully</span>
+    <button type="button" class="entity-hover-card__open" data-preview-open>Open fully</button>
   </section>
 </ProductFrame>
 
@@ -234,6 +270,57 @@ const items = [
     const figure = document.querySelector('.archive-figure');
     if (!figure) return;
     figure.dataset.enhanced = 'true';
+
+    const map = figure.querySelector('.maped');
+    const layerToggle = figure.querySelector('[data-layers]');
+    const linkTool = figure.querySelector('[data-link-location]');
+    const instruction = figure.querySelector('.map-hint');
+    const cancel = instruction.querySelector('button');
+    const markers = map.querySelectorAll('[data-marker]');
+    const smallMap = matchMedia('(max-width: 52rem)');
+    const layers = (open) => {
+      layerToggle.setAttribute('aria-expanded', String(open));
+      map.classList.toggle('layers-hidden', !open);
+    };
+    layers(!smallMap.matches);
+    smallMap.addEventListener('change', () => layers(!smallMap.matches));
+    figure.querySelector('.map-actions').hidden = false;
+    layerToggle.addEventListener('click', () =>
+      layers(layerToggle.getAttribute('aria-expanded') !== 'true'),
+    );
+    const pickPlace = (picking, place) => {
+      linkTool.setAttribute('aria-pressed', String(picking));
+      instruction.hidden = !picking && !place;
+      instruction.querySelector('span').textContent = place
+        ? 'Mira Vale · ' + place
+        : 'Choose a place on the map to link to Mira Vale.';
+      cancel.textContent = place ? 'Clear link' : 'Cancel';
+      for (const marker of markers) {
+        marker.disabled = !picking;
+        marker.classList.toggle('linked', marker.dataset.marker === place);
+      }
+      if (picking) {
+        if (smallMap.matches) layers(false);
+        const places = map.querySelector('[data-layer="places"].is-off [data-toggle-layer]');
+        places?.click();
+      }
+    };
+    linkTool.addEventListener('click', () => {
+      pickPlace(linkTool.getAttribute('aria-pressed') !== 'true');
+    });
+    cancel.addEventListener('click', () => {
+      pickPlace(false);
+      linkTool.focus({ preventScroll: true });
+    });
+    for (const marker of markers)
+      marker.addEventListener('click', () => {
+        pickPlace(false, marker.dataset.marker);
+        cancel.focus({ preventScroll: true });
+      });
+    map.closest('.app-screen').addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && linkTool.getAttribute('aria-pressed') === 'true')
+        cancel.click();
+    });
 
     const pane = figure.querySelector('[data-preview-pane]');
     const previews = {
@@ -306,7 +393,39 @@ const items = [
       'House Rook': { view: 'houses', group: 'houses-entry', value: 'rook' },
       Tidewatch: { view: 'lore', group: 'lore-entry', value: 'tidewatch' },
       'Lantern Marsh': { view: 'lore', group: 'lore-entry', value: 'lantern' },
+      'The Sounding Bell': { view: 'writing', group: 'writing-entry', value: 'bell' },
     };
+
+    const phone = matchMedia('(max-width: 52rem)');
+    const wide = matchMedia('(min-width: 70.01rem)');
+    const setDetails = (toggle, expanded) => {
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.closest('.app-entry').classList.toggle('with-details', expanded);
+    };
+    const resetDetails = () => {
+      for (const toggle of figure.querySelectorAll('[data-details]')) {
+        setDetails(toggle, wide.matches && !toggle.closest('[data-view="writing"]'));
+      }
+    };
+    resetDetails();
+    wide.addEventListener('change', resetDetails);
+    for (const controls of figure.querySelectorAll('.entry-controls')) {
+      controls.hidden = false;
+      const toggle = controls.querySelector('[data-details]');
+      toggle.addEventListener('click', () => {
+        setDetails(toggle, toggle.getAttribute('aria-expanded') !== 'true');
+      });
+      for (const button of controls.querySelectorAll('[data-mode]')) {
+        button.addEventListener('click', () => {
+          for (const option of controls.querySelectorAll('[data-mode]')) {
+            option.setAttribute('aria-pressed', String(option === button));
+          }
+          controls.closest('article').querySelector('.formatting').hidden =
+            button.dataset.mode !== 'edit';
+          if (phone.matches) setDetails(toggle, false);
+        });
+      }
+    }
 
     const tour = figure.querySelector('.tour');
     const stops = tour.querySelectorAll('[data-tour]');
@@ -314,6 +433,7 @@ const items = [
     const radios = [...rail.querySelectorAll('.rail-radio')];
     const openLink = pane?.querySelector('[data-preview-open]');
     let currentPreview = '';
+    let previewAnchor;
     let hideTimer = 0;
 
     const cancelHide = () => {
@@ -354,6 +474,7 @@ const items = [
       pane.querySelector('[data-preview-summary]').textContent = preview.summary;
       if (openLink) openLink.hidden = !openTargets[name];
       currentPreview = name;
+      previewAnchor = anchor;
       pane.hidden = false;
       positionPreview(anchor);
     };
@@ -377,6 +498,12 @@ const items = [
       for (const panel of panels) {
         figure.querySelector('[data-set="' + panel + '"]')?.click();
       }
+      if (phone.matches) {
+        const details = figure.querySelector(
+          '.view[data-view="' + view + '"] .app-entry.is-open [data-details]',
+        );
+        if (details) setDetails(details, false);
+      }
       // Keep the active workspace visible in the horizontal rail on phones.
       const item = radio.closest('label');
       if (rail.scrollWidth > rail.clientWidth) {
@@ -388,6 +515,13 @@ const items = [
       hidePreview();
     };
 
+    for (const button of figure.querySelectorAll('[data-destination]')) {
+      button.disabled = false;
+      button.addEventListener('click', () => {
+        showEntry(button.dataset.destination, button.dataset.panels.split(' '));
+        radios.find((item) => item.checked).focus({ preventScroll: true });
+      });
+    }
     for (const stop of stops) {
       stop.addEventListener('click', () => {
         showEntry(stop.dataset.tour, stop.dataset.panels.split(' '));
@@ -404,15 +538,47 @@ const items = [
     const openCurrent = () => {
       const target = openTargets[currentPreview];
       if (!target) return;
-      const panel = target.view === 'lore' ? 'lore-view:library' : 'houses-view:houses';
-      showEntry(target.view, [panel, target.group + ':' + target.value]);
+      const panel = {
+        lore: 'lore-view:library',
+        houses: 'houses-view:houses',
+        writing: 'writing-view:manuscripts',
+      }[target.view];
+      showEntry(target.view, [panel, target.group + ':' + target.value].filter(Boolean));
+      radios.find((item) => item.checked).focus({ preventScroll: true });
     };
 
     figure.querySelectorAll('.ref').forEach((ref) => {
       if (previews[ref.textContent.trim()]) ref.classList.add('is-linked');
     });
 
+    // Add button semantics only when the enhanced interactions are available.
+    for (const control of figure.querySelectorAll(
+      '[data-set], [data-toggle-layer], .ref.is-linked',
+    )) {
+      if (!(control instanceof HTMLButtonElement)) {
+        control.setAttribute('role', 'button');
+        control.tabIndex = 0;
+      }
+      if (control.hasAttribute('data-set')) {
+        control.setAttribute('aria-pressed', String(control.classList.contains('is-active')));
+      } else if (control.hasAttribute('data-toggle-layer')) {
+        control.setAttribute('aria-pressed', 'true');
+        if (control.dataset.toggleLayer)
+          control.setAttribute('aria-label', 'Show ' + control.dataset.toggleLayer + ' layer');
+      }
+      if (control instanceof HTMLButtonElement) continue;
+      control.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        control.click();
+      });
+    }
     pane?.addEventListener('mouseenter', cancelHide);
+    pane?.addEventListener('focusin', cancelHide);
+    pane?.addEventListener('focusout', scheduleHide);
+    figure.addEventListener('focusin', (event) => {
+      if (!pane.contains(event.target) && !event.target.matches('.ref.is-linked')) hidePreview();
+    });
     pane?.addEventListener('mouseleave', scheduleHide);
 
     figure.addEventListener('mouseover', (event) => {
@@ -437,29 +603,14 @@ const items = [
       const ref = event.target.closest('.ref.is-linked');
       if (ref) {
         showPreview(ref.textContent.trim(), ref);
+        if (event.detail === 0 && !openLink.hidden) openLink.focus({ preventScroll: true });
         return;
       }
 
       const eye = event.target.closest('[data-toggle-layer]');
       if (eye) {
-        eye.closest('.mapl-card')?.classList.toggle('is-off');
-        return;
-      }
-
-      const legend = event.target.closest('[data-toggle-type]');
-      if (legend) {
-        legend.classList.toggle('is-hidden');
-        const hidden = new Set(
-          [...figure.querySelectorAll('[data-toggle-type].is-hidden')].map(
-            (item) => item.dataset.toggleType,
-          ),
-        );
-        figure.querySelectorAll('[data-types]').forEach((el) => {
-          el.classList.toggle(
-            'is-cut',
-            el.dataset.types.split(' ').some((type) => hidden.has(type)),
-          );
-        });
+        const off = eye.closest('.mapl-card').classList.toggle('is-off');
+        eye.setAttribute('aria-pressed', String(!off));
         return;
       }
 
@@ -474,15 +625,25 @@ const items = [
       hidePreview();
 
       figure.querySelectorAll('[data-set^="' + group + ':"]').forEach((control) => {
-        control.classList.toggle('is-active', control.dataset.set === group + ':' + value);
+        const active = control.dataset.set === target.dataset.set;
+        control.classList.toggle('is-active', active);
+        control.setAttribute('aria-pressed', String(active));
       });
       figure.querySelectorAll('[data-panel^="' + group + ':"]').forEach((panel) => {
         panel.classList.toggle('is-open', panel.dataset.panel === group + ':' + value);
       });
 
       syncTour();
-      const title = target.dataset.tabTitle;
       const view = target.closest('.view[data-view]');
+      const page = view?.querySelector('.app-page.is-open, .app-page:not([data-panel])');
+      if (target.dataset.create) {
+        view.querySelector('[data-current-create]').textContent = target.dataset.create;
+      }
+      const title =
+        target.dataset.tabTitle ||
+        page?.dataset.tabTitle ||
+        page?.querySelector('[data-tab-title].is-active')?.dataset.tabTitle ||
+        target.textContent.trim();
       if (title && view) {
         const tabTitle = figure.querySelector(
           '.app-tab[data-view="' + view.dataset.view + '"] .app-tab__title',
@@ -491,12 +652,20 @@ const items = [
       }
     });
 
+    // Guide links may open a particular stop in the tour.
+    const demo = new URLSearchParams(location.search).get('demo');
+    const initial = [...stops].find((stop) => stop.dataset.demo === demo);
+    if (initial) showEntry(initial.dataset.tour, initial.dataset.panels.split(' '));
+
     // The card is fixed to the viewport, so it would drift from its anchor.
     window.addEventListener('scroll', hidePreview, { capture: true, passive: true });
     window.addEventListener('resize', hidePreview);
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') hidePreview();
+      if (event.key === 'Escape' && !pane.hidden) {
+        if (pane.contains(document.activeElement)) previewAnchor?.focus({ preventScroll: true });
+        hidePreview();
+      }
     });
   })();
 </script>
@@ -515,31 +684,35 @@ const items = [
     gap: var(--space-2);
     padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-md);
-    border: 1px solid var(--line-strong);
+    border: 1px solid var(--control-line);
     background: var(--surface);
     color: var(--ink-muted);
     font: 600 0.875rem/1.35 var(--font-ui);
     cursor: pointer;
   }
   .tour button span {
-    color: var(--accent-text);
+    color: var(--link-ink);
     font-variant-numeric: tabular-nums;
   }
   .tour button:hover {
-    border-color: var(--accent);
+    border-color: var(--link-ink);
   }
   .tour button[aria-pressed='true'] {
-    background: var(--rail-bg);
-    color: var(--rail-text);
-    border-color: var(--rail-border);
+    background: var(--action-fill);
+    color: var(--action-text);
+    border-color: var(--action-fill);
   }
   .tour button[aria-pressed='true'] span {
-    color: var(--rail-accent);
+    color: inherit;
   }
   @media (max-width: 42rem) {
     .tour:not([hidden]) {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
+    }
+    .tour button:last-child {
+      grid-column: 1 / -1;
+      justify-content: center;
     }
     .tour button {
       min-height: 44px;
@@ -548,6 +721,76 @@ const items = [
     }
   }
 
+  .map-actions:not([hidden]),
+  .map-hint:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .map-actions {
+    margin-left: auto;
+  }
+  .map-actions button,
+  .map-hint button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 9px;
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius-sm);
+    font: 500 13px/1.35 var(--font-ui);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .map-actions button:hover,
+  .map-hint button:hover {
+    background: var(--selection);
+  }
+  .map-actions button[aria-pressed='true'] {
+    background: var(--action-fill);
+    color: var(--action-text);
+  }
+  .map-actions :global(svg) {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+  .map-hint {
+    justify-content: space-between;
+    padding: 6px var(--space-3);
+    margin: 0 var(--app-pad) var(--space-2);
+    color: var(--ink);
+    background: var(--selection);
+    border-block: 1px solid var(--line);
+  }
+  .maped.layers-hidden {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+  .maped.layers-hidden .maped__layers {
+    display: none;
+  }
+  .maped .maped__layers {
+    overflow: auto;
+  }
+  @media (max-width: 52rem) {
+    .app-topbar {
+      flex-wrap: wrap;
+    }
+    .map-actions {
+      margin-left: 0;
+    }
+    .maped:not(.layers-hidden) :global(.mapx) {
+      display: none;
+    }
+  }
+  @media (pointer: coarse) {
+    .map-actions button,
+    .map-hint button {
+      min-height: 44px;
+    }
+  }
   /* A framed canvas under a top bar: the map editor. */
   .maped {
     display: grid;
@@ -609,9 +852,7 @@ const items = [
   .mapl-group__head {
     margin: 0 4px var(--space-2);
     color: var(--ink-soft);
-    font: 700 11px/1 var(--font-ui);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font: 600 12px/1.4 var(--font-ui);
   }
   .mapl-card {
     display: flex;
@@ -627,7 +868,8 @@ const items = [
     margin-top: var(--space-2);
   }
   .mapl-card.is-active {
-    border-color: var(--accent-soft);
+    background: var(--selection);
+    box-shadow: inset 3px 0 var(--link-ink);
   }
   .mapl-card__kind,
   .mapl-card__eye {
@@ -678,8 +920,8 @@ const items = [
     .maped {
       grid-template-columns: 52px minmax(0, 1fr);
     }
-    .maped__layers {
-      display: none;
+    .maped:not(.layers-hidden) .maped__layers {
+      min-height: 22rem;
     }
   }
 </style>

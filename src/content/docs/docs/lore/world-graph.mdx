@@ -1,0 +1,46 @@
+---
+title: World graph
+description: Explore Mira Vale’s Lore connections and try the Parent filter to reveal a hidden family link.
+sidebar:
+  order: 3
+---
+
+import RelationshipGraph from '../../../../components/RelationshipGraph.astro';
+
+Open **Lore library → Graph** to explore the connections between your Lore entries. Each node represents an existing record. **Library**, **Wiki** and **Graph** share those records.
+
+## Follow Mira’s connections
+
+After [Your first world](../../getting-started/your-first-world/), find **Mira Vale** and **Eldermere**. Select Mira to keep her links labelled and read the connections below the graph. Use the arrow keys to move between visible entries.
+
+In this example, Mira was born in Eldermere, drew the Tide Charts and works with the Harbour Watch. Open **Relations** and check **Parent** to see Rowan’s connection to Mira. Select an entry to focus on its links.
+
+<RelationshipGraph showParent={false} />
+
+In Daena, hold `⌘` on macOS or `Ctrl` on Windows and Linux while clicking a node to open its record in a new tab. You can also middle-click. Use **Details** for fields and **Edit** for the document.
+
+## Show family links
+
+If you [added Rowan as Mira’s parent](../../core-concepts/relationships/#connect-two-characters), you may see both names without a line between them. The graph hides family links by default.
+
+1. Open **Relations** above the graph. The number beside it counts hidden relationship types.
+2. Check **Parent** to show the link between Rowan and Mira.
+3. Select **Mira Vale** and look for Rowan in the details below the graph.
+
+Changing filters leaves the saved relationships intact. For a family tree centred on a person or house, see [Houses and Tree](../../houses/houses-and-tree/).
+
+## Recreate the example
+
+Start with [Mira and Eldermere](../../getting-started/your-first-world/#connect-mira-to-eldermere) and [link Rowan as her parent](../../core-concepts/relationships/#connect-two-characters). Then add two entries from **Lore library → All templates**.
+
+1. Create an **Artifact** named **Tide Charts**. On the artifact, open **Details → Relationships → Lore → Creator** and select **Mira Vale**.
+2. Create a **Faction** named **Harbour Watch**. Return to **Mira Vale**, open **Details → Relationships → Lore → Affiliation** and select **Harbour Watch**.
+3. Open **Graph**, enable **Relations → Parent** and select Mira. Look for all four connections in her details.
+
+The arrows follow the wording of each link. **Tide Charts → Mira Vale** reads “created by”, while **Mira Vale → Eldermere** reads “born in”.
+
+## Find a missing record
+
+- **An entry is missing.** Check the type buttons above the graph. For example, **Artifact** toggles the Tide Charts. If you hid every type, choose **Show all**. Use the labels to identify types if the colours are hard to distinguish.
+- **The graph is crowded.** Hide unrelated types or relationships. Use **Fit graph** to bring visible entries into view and **Rearrange** to change their positions.
+- **The encounter or manuscript is missing.** The graph only includes Lore entries. Open Mira’s **Backlinks** to find **The Early Tide** and **The Sounding Bell**, or search for either title with Quick Open (`⌘K` or `Ctrl+K`).

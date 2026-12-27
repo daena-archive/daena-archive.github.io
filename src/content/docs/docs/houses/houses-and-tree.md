@@ -5,11 +5,13 @@ sidebar:
   order: 1
 ---
 
-Houses and Tree are two views of the same records, not two products. **Houses** is the master-detail workspace: searchable houses with member counts and head/heir summaries, house documents and fields, and an inspector with members, leadership, relationships, assets, and backlinks. **Tree** is exploration and relationship editing around one house or person.
+Use **Houses** to search by name, see member counts and check who leads each house. Open a house to read its article or choose **Details** for fields, memberships and links. Use **Tree** to explore relatives and edit connections around one house or person.
 
 A person is always a `Person` from Lore. Parentage, partnership, and house membership are normal Daena relationships — Houses stores no person copies, graph caches, or layout coordinates. Disabling the module hides Houses and Tree while shared entities and relationships stay in the project.
 
-Try [linking two characters](../../core-concepts/relationships/#connect-two-characters) in the Lore inspector. You can record a parent and child before you create their house.
+In the [Eldermere tree](../../../?demo=houses#workspace), select Elian or Neris. The selection moves while Mira remains the root.
+
+Try [linking two characters](../../core-concepts/relationships/#connect-two-characters) in **Lore library → Details → Relationships**. You can record a parent and child before you create their house.
 
 ## Moving between the views
 

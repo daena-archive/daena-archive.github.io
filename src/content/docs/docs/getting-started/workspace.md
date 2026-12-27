@@ -1,48 +1,56 @@
 ---
 title: Understanding the workspace
-description: Navigate modules, entities, search, and project-level settings.
+description: Customize Home, open entries side by side and switch between writing, reading and editing fields.
 sidebar:
   order: 4
 ---
 
-Select **Lore library** in the left sidebar and open **Mira Vale** from [your first world](../your-first-world/). The collection lists your people and places. The middle pane shows Mira’s article. The inspector on the right holds her properties, relationships and backlinks.
+Open **Lore library** and select **Mira Vale** from [your first world](../your-first-world/). **Article** shows her biography. **Edit** lets you write. Choose **Details** beside them to change her occupation without leaving the article.
 
-<a class="guide-shot" href="../../../images/onboarding/lore-library.webp" aria-label="Enlarge screenshot. Lore library with Mira Vale selected, her article in the centre and Relationships and Backlinks in the inspector.">
-  <img src="../../../images/onboarding/lore-library.webp" alt="Lore library with Mira Vale selected, her article in the centre and Relationships and Backlinks in the inspector." width="2000" height="1207" loading="lazy" />
-</a>
+Open **Relationships** in Details to see where Mira was born. **More details** brings related sections together, including **Assets**, **Maps** and **Backlinks** when available. In a narrow window, Details can take the place of the collection or the article. Close it to return.
 
-Enabled modules supply the workspaces, templates and actions you see. Disabling a module removes its navigation and commands while keeping its portable data in your project.
+## Customize Home
+
+A new project starts with shortcuts for **Manuscript**, **Person** and **Place** when those templates are enabled. **All templates** includes your custom templates. After your first save, **Continue working** opens your latest entry. **Recent edits** lists up to five others.
+
+Choose **Customize Home** to make a layout for this project. For example, you can keep a manuscript at the top even after editing a dozen characters.
+
+1. Add a group of buttons. Point one at your manuscript and another at the Timeline.
+2. Change their labels and icons. Use the arrows or drag to put the group first.
+3. Add or remove template shortcuts, hide recent activity or add a plain-text note. Removing a shortcut leaves its destination intact.
+4. Check the preview and choose **Save layout**. **Cancel** discards the draft.
+
+Layouts and notes stay on this device and belong to this project folder. They are outside project files, snapshots and backups. Keep story material you want to share or back up in a project entry.
 
 ## The main areas
 
-- **Lore library** for connected reference: people, places, factions, cultures, artifacts, and concepts.
-- **Timeline** for history: events, eras, dates, and calendars.
-- **Maps** for place: physical worlds and linked locations. Maps is currently beta.
-- **Languages** for conlang structure: overview, vocabulary, sounds, and grammar.
-- **Writing Studio** for documents: manuscripts for long-form work and reference pages for notes.
-- **Houses** for families and membership, where enabled.
-- **Project Center** for project-level concerns: Data & recovery, Snapshots (Git history and remotes), Extensions, Fields & Types, and Archive.
+- **Lore library** holds people, places, factions, cultures, artifacts and concepts.
+- **Houses** shows families and memberships.
+- **Timeline** connects events, eras, dates and calendars.
+- **Writing Studio** holds manuscripts and reference pages.
+- **Languages** brings together vocabulary, sounds, grammar and writing systems.
+- **Maps** (beta) connects maps and physical worlds to places in Lore.
 
-Names and availability follow the active modules. If an area is missing, check which modules are enabled before assuming the feature is gone.
+An empty collection offers its first action in the workspace. After you create an entry, look for that action in the header. This works independently for each collection, so you can start your first calendar even if you already have events.
+
+If a workspace or template is missing, check **Project → Extensions**. Disabling a module hides its navigation and commands while keeping its portable data in the project.
 
 ## Tabs
 
-The top bar holds Back, Forward, a tab strip, and Quick Open (`⌘K` / `Ctrl+K`). Each tab is one place — a workspace, an entity, a module view, or a setting — and keeps its own Back and Forward history. Ordinary clicks stay in the current tab.
+Each tab keeps its own Back and Forward history. Select **+** or press `⌘T` / `Ctrl+T` for a new tab on Home. Open a collection row’s menu and choose **Open in new tab**, or use ⌘-click, Ctrl-click or middle-click on the row. Use the tab menu to pin, duplicate or close a tab. **Close all tabs** keeps pinned tabs.
 
-Open a new tab with `+` or `⌘T` / `Ctrl+T` (that tab starts on Home), with **Open in new tab**, or with ⌘-click, Ctrl-click, or middle-click on a rail item, collection row, Quick Open result, wiki link, graph node, or hover card. The tab menu can close, pin, close others, or close all. Close all keeps pinned tabs. Side-by-side tabs are not available. On a narrow window the strip becomes one button that opens the tab list.
+To check Mira’s biography while you write, open the manuscript and find Mira in Quick Open. Choose **Open to the side**. Drag the divider to resize the two groups or double-click it for equal widths. **Move to other side** moves an existing tab with its history.
 
-Switching tabs flushes pending edits or asks first. Closing the window saves.
+In a narrow window, select the active title to see the tab list. If only one group fits, choose **Switch to other side**. Widening the window restores both groups.
 
 ## Finding things
 
-Use Quick Open (`⌘K` / `Ctrl+K`) to find shared records across the whole project. A person shown in Lore, pinned on a map, referenced by an event, and linked from a manuscript is still one entity, so search for the record rather than the view that showed it.
+Press `⌘K` / `Ctrl+K` for **Quick Open**. A person shown in Lore, pinned on a map and linked from a manuscript is still one entry. Search for the person’s name from any workspace.
 
-Use module views to focus on a particular layer. Open any record to edit its document in the editor pane and see its Details, relationships grouped by defining module, assets, and backlinks in the inspector beside it.
-
-The global New action opens the full template gallery. Each workspace header also offers a contextual New that defaults to that workspace — for example, the current Timeline tab or the current Writing Studio tab.
+Choose **New** in the sidebar or press `⌘N` / `Ctrl+N` to open **New entry**. Search by template or workspace, choose a result and enter a name. Expand **More details** for optional fields and an opening note where available.
 
 ## Project-level concerns
 
-Project Center holds Data & recovery (storage and backups), Snapshots (Git history, remotes, restore), Extensions (plugins), Fields & Types (schema), and Archive. Archiving is reversible and keeps the record in the project; permanent deletion lives in Project Center → Archive only.
+**Project → Overview** shows whether your portable files are current. **Snapshots** holds Git history, remotes and restore options. **Project → AI** shows whether AI is enabled for this project. **Archive** is where you can restore an archived entry or permanently delete it.
 
-When you are comfortable moving around, continue with [Entities and concepts](../../core-concepts/entities-and-concepts/).
+Continue with [Entities and concepts](../../core-concepts/entities-and-concepts/).

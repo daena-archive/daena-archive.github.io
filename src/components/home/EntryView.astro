@@ -1,0 +1,115 @@
+---
+import { Bold, Italic, Link, List, PanelRight, Underline } from 'lucide-static';
+
+// The preview is read-only. The mode switch illustrates the desktop toolbar.
+interface Props {
+  name: string;
+  type: string;
+  paragraphs: string[];
+  fields: (string | boolean)[][];
+  editing?: boolean;
+}
+
+const { name, type, paragraphs, fields, editing = false } = Astro.props;
+---
+
+<article class="app-pane app-content">
+  <div class="app-entry-head">
+    <div>
+      <span class="overline">{type}</span>
+      <h2>{name}</h2>
+    </div>
+    <div class="entry-controls" hidden>
+      <div class="mode" role="group" aria-label="Preview document mode">
+        <button type="button" data-mode="article" aria-pressed={!editing}>Article</button>
+        <button type="button" data-mode="edit" aria-pressed={editing}>Edit</button>
+      </div>
+      <button type="button" data-details aria-expanded="false">
+        <span aria-hidden="true" set:html={PanelRight} />Details
+      </button>
+    </div>
+  </div>
+  <div class="formatting" hidden={!editing} aria-hidden="true">
+    {[Bold, Italic, Underline, Link, List].map((icon) => <span set:html={icon} />)}
+    <span>Editor preview</span>
+  </div>
+  <div class="app-article">
+    {paragraphs.map((paragraph) => <p set:html={paragraph} />)}
+  </div>
+</article>
+<aside class="app-pane app-inspector" aria-label={`Details for ${name}`}>
+  <div class="app-inspector__head">
+    <strong>Details</strong>
+    <p>{name} · {type}</p>
+  </div>
+  <dl class="app-props">
+    {
+      fields.map(([label, value, empty]) => (
+        <div class="app-prop">
+          <dt>{label}</dt>
+          <dd class:list={['app-input', { 'is-empty': empty }]}>{value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</aside>
+
+<style>
+  .entry-controls:not([hidden]),
+  .mode,
+  button,
+  .formatting:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .mode {
+    gap: 0;
+    border: 1px solid var(--line);
+    background: var(--canvas);
+    border-radius: var(--radius-sm);
+  }
+  button {
+    min-height: 32px;
+    padding-inline: var(--space-2);
+    border: 1px solid transparent;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    font: 500 13px/1.2 var(--font-ui);
+  }
+  button:hover {
+    color: var(--ink);
+    background: var(--selection);
+  }
+  [aria-pressed='true'],
+  [data-details] {
+    background: var(--surface);
+    border-color: var(--control-line);
+    color: var(--ink);
+  }
+  [aria-expanded='true'] {
+    background: var(--action-fill);
+    color: var(--action-text);
+    border-color: var(--action-fill);
+  }
+  span :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+  .formatting {
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 12px;
+  }
+  .formatting span:last-child {
+    margin-left: auto;
+  }
+  @media (pointer: coarse) {
+    button {
+      min-height: var(--control-height-lg);
+    }
+  }
+</style>

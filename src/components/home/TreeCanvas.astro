@@ -1,6 +1,4 @@
 ---
-import EntityGlyph from './EntityGlyph.astro';
-
 // The family-tree canvas of the Houses tree surface:
 //   ../daena/src/lib/houses/TreeCanvas.svelte          (dot background; zoom controls left out)
 //   ../daena/src/lib/houses/FamilyPersonNode.svelte    (person card: avatar, name, house, role badge)
@@ -8,9 +6,36 @@ import EntityGlyph from './EntityGlyph.astro';
 //   ../daena/src/lib/houses/FamilyRelationshipEdge.svelte (halo-ed edges)
 // Example people only; coordinates are in a fixed 710 x 330 stage centred in the canvas.
 const people = [
-  { key: 'mira', name: 'Mira Vale', house: 'House Vale', role: 'Head', x: 110, y: 30 },
-  { key: 'elian', name: 'Elian Rook', house: 'House Rook', role: '', x: 400, y: 30 },
-  { key: 'neris', name: 'Neris Vale', house: 'House Vale', role: 'Heir', x: 255, y: 220 },
+  {
+    key: 'mira',
+    name: 'Mira Vale',
+    house: 'House Vale',
+    role: 'Head',
+    years: '819 – 880',
+    initials: 'MV',
+    x: 90,
+    y: 22,
+  },
+  {
+    key: 'elian',
+    name: 'Elian Rook',
+    house: 'House Rook',
+    role: '',
+    years: '823 – 878',
+    initials: 'ER',
+    x: 400,
+    y: 22,
+  },
+  {
+    key: 'neris',
+    name: 'Neris Vale',
+    house: 'House Vale',
+    role: 'Heir',
+    years: '',
+    initials: 'NV',
+    x: 245,
+    y: 220,
+  },
 ] as const;
 ---
 
@@ -42,18 +67,23 @@ const people = [
     {
       people.map((person) => (
         <div
-          class:list={['card', { 'is-active': person.key === 'mira' }]}
+          class:list={[
+            'card',
+            { 'is-active': person.key === 'mira', 'is-root': person.key === 'mira' },
+          ]}
           data-set={`house-person:${person.key}`}
           data-tab-title={person.name}
-          style={`--x: ${person.x}px; top: ${person.y}px;`}
+          style={`--x: ${person.x}px; --y: ${person.y}px;`}
         >
-          <span class="card__avatar">
-            <EntityGlyph type="person" size={34} />
+          <span class="card__avatar" aria-hidden="true">
+            {person.initials}
           </span>
+          {person.key === 'mira' && <span class="root">Root</span>}
           <span class="card__copy">
             <strong>{person.name}</strong>
             <span class="card__house">{person.house}</span>
-            {person.role && <em class="card__role">{person.role}</em>}
+            {person.role && <span class="card__role">{person.role}</span>}
+            {person.years && <span class="years">{person.years}</span>}
           </span>
         </div>
       ))
@@ -122,15 +152,16 @@ const people = [
   .card {
     position: absolute;
     left: var(--x);
+    top: var(--y);
     display: flex;
-    width: 200px;
+    width: 220px;
     box-sizing: border-box;
     align-items: center;
     gap: 10px;
-    height: 76px;
+    height: 92px;
     padding: 0 12px;
     border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
+    border-radius: 5px;
     background: var(--surface);
   }
   .card[data-set] {
@@ -139,11 +170,28 @@ const people = [
   .card[data-set]:not(.is-active):hover {
     border-color: var(--line-strong);
   }
+  .card.is-root {
+    border-color: var(--link-ink);
+  }
   .card.is-active {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 24%, transparent);
+    box-shadow: inset 4px 0 var(--link-ink);
+    background: var(--selection);
+  }
+  .root {
+    position: absolute;
+    left: 18px;
+    bottom: 5px;
+    font: 600 12px/1.2 var(--font-ui);
+    color: var(--link-ink);
+  }
+  .years {
+    color: var(--ink-muted);
+    font: 400 12px/1.3 var(--font-ui);
+    font-variant-numeric: tabular-nums;
   }
   .card__avatar {
+    font: 500 15px/1 var(--font-prose);
+    color: var(--link-ink);
     display: grid;
     width: 38px;
     height: 38px;
@@ -161,27 +209,33 @@ const people = [
   .card__copy strong {
     overflow: hidden;
     color: var(--ink);
-    font: 600 13px/1.2 var(--font-ui);
+    font: 600 16px/1.2 var(--font-prose);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
   .card__house {
-    color: var(--accent-dark);
-    font: 700 12px/1.25 var(--font-ui);
+    color: var(--link-ink);
+    font: 500 12px/1.25 var(--font-ui);
   }
   .card__role {
-    justify-self: start;
-    margin-top: 2px;
-    padding: 1px 7px;
-    border-radius: var(--radius-pill);
-    background: var(--accent-dark);
-    color: var(--on-accent);
-    font: 800 12px/1.3 var(--font-ui);
-    font-style: normal;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    color: var(--ink);
+    font: 600 13px/1.25 var(--font-ui);
   }
-  @container (max-width: 520px) {
+  @container (max-width: 560px) {
+    .card__copy strong {
+      font-size: 15px;
+      white-space: normal;
+      overflow: visible;
+    }
+    .card.is-root {
+      height: 108px;
+      padding-bottom: 16px;
+      top: 14px;
+    }
+    .root {
+      left: 50%;
+      transform: translateX(-50%);
+    }
     .tree__stage {
       width: 100%;
     }

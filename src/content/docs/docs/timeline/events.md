@@ -16,6 +16,12 @@ Use Eras for named periods and Events for moments, turning points, or spans. Enc
 3. **Attach context.** Link participants, places, and related records. Date, era, and participant relationships survive renames and type changes on either side.
 4. **Check the chronology.** The chronology view refreshes after create, archive, restore, or type change — if your event is missing, check filters and type chips (which show schema names, not raw IDs) before assuming it failed to save.
 
-Archiving is available from both the collection and the detail view, and is reversible from Project Center → Archive.
+## Read the chart
+
+Choose **Timeline** to see dates on the current calendar. A dot marks one date, a bar shows a span and a dashed mark means the date is precise only to a year or month. Short spans keep their length even when the name needs more space.
+
+Try the [Eldermere timeline](../../../?demo=timeline#workspace). Choose a name on the chart or in the chronological outline to see its dates below. In a narrow window, **Show outline** and **Show chart** switch views while keeping the same selection.
+
+Archiving is available from both the collection and the detail view, and is reversible from **Project → Archive**.
 
 <!-- TODO(screenshot): Timeline events tab — one event with date, participants, and locations linked. Show the chronology alongside. -->

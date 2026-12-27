@@ -287,7 +287,10 @@ const channels = [
     <section class="next">
       <div>
         <h2>After installation</h2>
-        <p>Open the Eldermere sample or create a project of your own.</p>
+        <p>
+          On the welcome screen, choose <strong>Explore Eldermere</strong> to try the built-in project
+          or <strong>New project</strong> to start your own.
+        </p>
       </div>
       <a class="btn btn--primary" href={withBase('/docs/getting-started/')}
         >Get started <span aria-hidden="true" set:html={ArrowRight} /></a
@@ -429,8 +432,8 @@ const channels = [
     border-top: 1px solid var(--line);
   }
   .build.recommended {
-    border-left-color: var(--accent-text);
-    background: color-mix(in srgb, var(--accent-text) 5%, var(--surface));
+    border-left-color: var(--link-ink);
+    background: color-mix(in srgb, var(--link-ink) 5%, var(--surface));
   }
   .os-icon {
     display: grid;
@@ -455,7 +458,7 @@ const channels = [
   }
   .match {
     font: 600 0.75rem/1.5 var(--font-ui);
-    color: var(--accent-text);
+    color: var(--link-ink);
     margin-left: var(--space-2);
   }
   .label p,
@@ -476,14 +479,14 @@ const channels = [
     gap: var(--space-2);
   }
   .caution span {
-    color: var(--accent-text);
+    color: var(--link-ink);
     align-self: center;
   }
   summary {
     width: fit-content;
     margin: var(--space-2) 0 0 calc(40px + var(--space-3));
     cursor: pointer;
-    color: var(--accent-text);
+    color: var(--link-ink);
     font: 550 0.8125rem/1.5 var(--font-ui);
   }
   summary:hover {

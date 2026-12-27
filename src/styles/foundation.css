@@ -13,8 +13,8 @@
     --space-9: 96px;
     --radius-xs: 4px;
     --radius-sm: 6px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
     --radius-pill: 999px;
     --shadow-sm: 0 2px 8px rgba(38, 42, 33, 0.05);
     --shadow-md: 0 8px 24px rgba(38, 42, 33, 0.12);
@@ -24,7 +24,14 @@
     --topbar-height: 44px;
     --rail-width: 220px;
     --rail-collapsed-width: 56px;
-    --measure: 68ch;
+    --measure: 63ch;
+    --font-prose: Georgia, 'Times New Roman', serif;
+    --link-ink: var(--accent-dark);
+    --action-fill: var(--accent-dark);
+    --action-text: var(--surface);
+    --action-hover: var(--rail-bg);
+    --selection: color-mix(in srgb, var(--link-ink) 10%, var(--surface));
+    --control-line: color-mix(in srgb, var(--ink) 52%, var(--canvas));
     --content-width: 1200px;
     --font-display: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
     --font-ui: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -32,6 +39,10 @@
   }
 
   :root[data-theme='dark'] {
+    --link-ink: #abd4ae;
+    --action-fill: #abd4ae;
+    --action-text: var(--canvas);
+    --action-hover: #c1e2c2;
     --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.22);
     --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.28);
     --shadow-lg: 0 22px 70px rgba(0, 0, 0, 0.34);

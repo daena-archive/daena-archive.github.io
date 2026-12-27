@@ -6,10 +6,11 @@
 :root {
   --sl-font: var(--font-ui);
   --sl-font-system-mono: var(--font-mono);
-  --sl-color-accent-low: var(--accent-bg);
-  --sl-color-accent: var(--accent-text);
+  --sl-color-accent-low: var(--selection);
+  --sl-color-text-invert: var(--action-text);
+  --sl-color-accent: var(--link-ink);
   --sl-color-accent-high: var(--ink);
-  --sl-color-text-accent: var(--accent-text);
+  --sl-color-text-accent: var(--link-ink);
   --sl-color-white: var(--ink);
   --sl-color-gray-1: var(--ink-muted);
   --sl-color-gray-2: var(--ink-muted);
@@ -24,7 +25,7 @@
   --sl-color-hairline-light: var(--line);
   --sl-color-hairline: var(--line);
   --sl-color-hairline-shade: var(--line);
-  --sl-content-width: 52rem;
+  --sl-content-width: 46rem;
   /* Same 56px bar as the website's Topbar, at every width. */
   --sl-nav-height: 3.5rem;
   --sl-nav-pad-x: 1.5rem;
@@ -56,12 +57,12 @@ h4,
   line-height: 1.7;
 }
 .sl-markdown-content a:not(.not-content *) {
-  color: var(--accent-text);
+  color: var(--link-ink);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 .sl-markdown-content a:not(.not-content *):hover {
-  color: var(--accent-text);
+  color: var(--link-ink);
   text-decoration-thickness: 2px;
 }
 .sl-markdown-content :not(pre) > code:not(.not-content *) {
@@ -92,7 +93,7 @@ h4,
   color: var(--ink-soft);
 }
 .starlight-aside__content a {
-  color: var(--accent-text);
+  color: var(--link-ink);
 }
 .sl-markdown-content .starlight-aside :is(th, td, hr, blockquote):not(.not-content *) {
   border-color: var(--line);
@@ -102,7 +103,7 @@ h4,
 }
 .sl-markdown-content .starlight-aside details:not(.not-content *) {
   --sl-details-border-color: var(--line-strong);
-  --sl-details-border-color--hover: var(--accent-text);
+  --sl-details-border-color--hover: var(--link-ink);
 }
 
 /* Hero actions (docs index). Starlight renders LinkButton as
@@ -131,12 +132,12 @@ h4,
 }
 .sl-link-button.primary {
   border-color: transparent;
-  background: var(--accent-dark);
-  color: var(--on-accent);
+  background: var(--action-fill);
+  color: var(--action-text);
 }
 .sl-link-button.primary:hover {
-  background: color-mix(in srgb, var(--accent-dark) 86%, var(--ink));
-  color: var(--on-accent);
+  background: var(--action-hover);
+  color: var(--action-text);
 }
 /* Quiet look. Also applied to every primary after the first inside the hero,
    because the docs index marks all its actions primary by default. */
@@ -166,15 +167,16 @@ h4,
   color: var(--ink-muted);
 }
 
-/* Card grid (docs index): .panel look, accent icons, no coloured tiles. ---- */
+/* Documentation index */
 .card-grid {
   gap: var(--space-3);
 }
 .card {
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  padding: var(--space-4) 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
   gap: var(--space-2);
 }
 .card .title {
@@ -188,7 +190,7 @@ h4,
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: var(--accent);
+  color: var(--link-ink);
 }
 .card .body {
   color: var(--ink-soft);
@@ -303,14 +305,14 @@ header.header dialog {
   --sl-color-gray-4: var(--ink-faint);
   --sl-color-gray-5: var(--line-strong);
   --sl-color-gray-6: var(--line);
-  --sl-color-accent: var(--accent-text);
-  --sl-color-text-accent: var(--accent-text);
+  --sl-color-accent: var(--link-ink);
+  --sl-color-text-accent: var(--link-ink);
   border-color: var(--line-strong);
   background: var(--surface);
   color: var(--ink);
 }
 header.header dialog :focus-visible {
-  outline-color: var(--accent-text);
+  outline-color: var(--link-ink);
 }
 
 /* Mobile sidebar toggle sits over the header: make it a rail ghost button. */
@@ -339,6 +341,7 @@ starlight-menu-button button:focus-visible {
 
 .sl-markdown-content .guide-shot {
   display: block;
+  margin-block: var(--space-5);
   cursor: zoom-in;
   border-radius: var(--radius-md);
   outline-offset: 4px;
@@ -354,55 +357,33 @@ starlight-menu-button button:focus-visible {
   outline: 2px solid var(--sl-color-text-accent);
 }
 
-.graph-example {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  column-gap: var(--space-2);
-  margin: var(--space-5) 0;
-  padding-inline: var(--space-3);
-  border: 1px solid var(--line-strong);
+.sl-markdown-content [data-world-graph] {
+  margin-block: var(--space-5);
+  border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: var(--surface);
-  color: var(--ink);
-  font: 600 0.875rem/1.5 var(--font-ui);
 }
 
-.graph-example input {
-  margin: 0;
-  width: 1.125rem;
-  height: 1.125rem;
-  accent-color: var(--accent-text);
+.sl-link-card {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding-inline: var(--space-2);
+}
+.sl-link-card:hover {
+  background: var(--selection);
+}
+.sl-link-card .title {
+  font: 500 22px/1.3 var(--font-display);
+  color: var(--link-ink);
+}
+@media (pointer: coarse) {
+  .sl-link-button {
+    min-height: var(--control-height-lg);
+  }
 }
 
-.graph-example label {
-  padding-block: var(--space-3);
-  cursor: pointer;
-}
-
-.graph-example .guide-shot,
-.graph-example figcaption {
-  grid-column: 1 / -1;
-}
-
-.graph-example .guide-shot {
-  background: var(--surface-muted);
-}
-
-.graph-example [role='status'],
-.graph-example figcaption {
-  color: var(--ink-muted);
-  font-size: 0.8125rem;
-  font-weight: 400;
-}
-
-.graph-example figcaption {
-  padding-block: var(--space-3);
-}
-
-.graph-example input:checked ~ .without-parent,
-.graph-example input:checked ~ * .without-parent,
-.graph-example input:not(:checked) ~ .with-parent,
-.graph-example input:not(:checked) ~ * .with-parent {
+[data-theme='dark'] .sl-markdown-content .launcher-light,
+[data-theme='light'] .sl-markdown-content .launcher-dark {
   display: none;
 }

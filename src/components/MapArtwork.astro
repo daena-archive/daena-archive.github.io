@@ -1,0 +1,56 @@
+---
+import { withBase } from '../config/site';
+
+interface Props {
+  description?: string;
+}
+const { description } = Astro.props;
+
+// CSS follows the resolved site theme, including a saved override of the OS.
+// Only the selected image is requested, even when the preference changes live.
+const asset = (file: string) => `url("${withBase('/images/' + file)}")`;
+const artwork = (name: string, size = '') =>
+  `image-set(${asset(name + size + '.webp')} type("image/webp"), ${asset(name + '.png')} type("image/png"))`;
+---
+
+<div
+  class="map-artwork"
+  role={description ? 'img' : undefined}
+  aria-label={description}
+  aria-hidden={description ? undefined : 'true'}
+  style={{
+    '--day': artwork('hero-map'),
+    '--night': artwork('hero-dark'),
+    '--day-small': artwork('hero-map', '-960'),
+    '--night-small': artwork('hero-dark', '-960'),
+    '--day-png': asset('hero-map.png'),
+    '--night-png': asset('hero-dark.png'),
+  }}
+>
+</div>
+
+<style>
+  .map-artwork {
+    position: absolute;
+    inset: 0;
+    --map: var(--day);
+    --fallback: var(--day-png);
+    --small: var(--day-small);
+    background: var(--fallback) var(--map-position, center) / cover no-repeat;
+  }
+  :global([data-theme='dark']) .map-artwork {
+    --map: var(--night);
+    --small: var(--night-small);
+    --fallback: var(--night-png);
+  }
+  @supports (background-image: image-set(url('') type('image/webp'))) {
+    .map-artwork {
+      background-image: var(--map);
+    }
+    @media (max-width: 46rem) {
+      .map-artwork {
+        background-image: var(--small);
+      }
+    }
+  }
+</style>

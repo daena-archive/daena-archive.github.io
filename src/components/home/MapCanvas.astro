@@ -1,6 +1,6 @@
 ---
 import { Minus, Plus } from 'lucide-static';
-import { withBase } from '../../config/site';
+import MapArtwork from '../MapArtwork.astro';
 
 // An image map as the app's map editor shows it: a picture used as the raster
 // background, with vector features drawn on top in the editor's own styles.
@@ -24,15 +24,7 @@ const places = [
 ---
 
 <div class="mapx">
-  <img
-    class="mapx__img"
-    src={withBase('/images/hero-map-960.webp')}
-    alt=""
-    width="960"
-    height="640"
-    loading="lazy"
-    decoding="async"
-  />
+  <div class="mapx__img"><MapArtwork /></div>
   <svg
     class="mapx__region"
     viewBox="0 0 100 100"
@@ -44,10 +36,16 @@ const places = [
   </svg>
   {
     places.map((place) => (
-      <span class="mapx__place" style={`left: ${place.x}%; top: ${place.y}%;`}>
+      <button
+        type="button"
+        disabled
+        class="mapx__place"
+        data-marker={place.name}
+        style={`left: ${place.x}%; top: ${place.y}%;`}
+      >
         <i />
         <b>{place.name}</b>
-      </span>
+      </button>
     ))
   }
   <span class="mapx__label" style="left: 68%; top: 28%;">Eldermere Reach</span>
@@ -78,24 +76,12 @@ const places = [
     overflow: hidden;
     background: var(--surface-warm);
   }
-  :global(:root[data-theme='dark']) .mapx {
-    --map-label: #f7f0e5;
-    --map-halo: #0d1b2a;
-    --map-political-fill: rgba(176, 48, 48, 0.38);
-    --map-political-stroke: #5c1818;
-    --map-point-fill: rgba(143, 111, 209, 0.35);
-    --map-point-stroke: #5e4893;
-    --map-control-bg: rgb(27 40 34 / 92%);
-    --map-control-border: #405047;
-    --map-control-text: #d8e3d9;
-  }
   .mapx__img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: 100% 50%;
+    --map-position: 100% 50%;
     transform: scale(1.35);
     transform-origin: 100% 55%;
   }
@@ -113,9 +99,37 @@ const places = [
     vector-effect: non-scaling-stroke;
   }
   .mapx__place {
+    border: none;
+    background: none;
+    padding: 0;
+    opacity: 1;
+    cursor: default;
     position: absolute;
     width: 0;
     height: 0;
+  }
+  .mapx__place:enabled {
+    cursor: pointer;
+  }
+  .mapx__place:enabled::after {
+    content: '';
+    position: absolute;
+    left: -22px;
+    top: -22px;
+    width: 44px;
+    height: 44px;
+  }
+  .mapx__place:enabled i,
+  .mapx__place.linked i {
+    box-shadow:
+      0 0 0 2px var(--surface),
+      0 0 0 5px var(--link-ink);
+  }
+  .mapx__place:enabled:hover i,
+  .mapx__place:focus-visible i,
+  .mapx__place.linked i {
+    background: var(--rail-accent);
+    transform: scale(1.3);
   }
   .mapx__place i {
     position: absolute;

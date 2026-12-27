@@ -2,22 +2,10 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StatusBadge from '../components/StatusBadge.astro';
-import ArchiveCard from '../components/ArchiveCard.astro';
+import MapArtwork from '../components/MapArtwork.astro';
 import ArchiveFrame from '../components/home/ArchiveFrame.astro';
 import { entrySlug, siteConfig, withBase } from '../config/site';
-import {
-  Download,
-  Folder,
-  History,
-  WifiOff,
-  Info,
-  Crown,
-  Users,
-  PenTool,
-  Sword,
-  TreePine,
-  ArrowRight,
-} from 'lucide-static';
+import { Download, Folder, History, WifiOff, ArrowRight } from 'lucide-static';
 
 const plugins = (await getCollection('plugins')).sort((a, b) =>
   a.data.name.localeCompare(b.data.name),
@@ -50,130 +38,71 @@ const keeps = [
 
 <BaseLayout pageClass="home">
   <section class="hero" aria-labelledby="hero-title">
-    <picture class="hero-art">
-      <source
-        media="(max-width: 700px)"
-        srcset={withBase('/images/hero-map-960.webp')}
-        type="image/webp"
-      />
-      <source srcset={withBase('/images/hero-map.webp')} type="image/webp" />
-      <img
-        src={withBase('/images/hero-map.png')}
-        alt="Hand-drawn map of Eldermere, with teal seas, forest terrain, mountains, and navigation lines"
-        width="1536"
-        height="1024"
-        fetchpriority="high"
-      />
-    </picture>
-    <div class="hero-shade" aria-hidden="true"></div>
+    <MapArtwork
+      description="Hand-drawn map of the Eldermere coast, with sheltered bays, wooded ridges and mountain passes."
+    />
     <div class="shell hero-inner">
       <div class="hero-copy">
-        <span class="eyebrow">For writers and worldbuilders</span>
         <h1 id="hero-title" class="display-heading">
-          Build the world <em class="accent-italic">behind the story.</em>
+          Build the world <em>behind your story.</em>
         </h1>
         <p class="lede">
-          Daena Archive is a free desktop app for writing fiction. Link a name in your draft to a
-          character, then follow their family tree or find their hometown on a map.
+          Daena Archive is a desktop app for writing fiction and building worlds. Link a name in
+          your draft to a character, follow their family tree or find their hometown on a map.
         </p>
         <div class="button-row">
-          <a class="btn btn--primary btn--lg" href={withBase('/download/')}
-            >Download Daena <span aria-hidden="true" set:html={ArrowRight} /></a
-          >
-          <a class="btn btn--quiet btn--lg" href="#workspace"
-            >Try the preview <span aria-hidden="true" set:html={ArrowRight} /></a
-          >
+          <a class="btn btn--primary btn--lg" href={withBase('/download/')}>
+            <span aria-hidden="true" set:html={Download} />Download Daena
+          </a>
+          <a class="hero-preview" href="#workspace">
+            Preview Daena <span aria-hidden="true" set:html={ArrowRight} />
+          </a>
         </div>
+        <p class="hero-facts">
+          Free and open source <span aria-hidden="true">·</span> Works offline <span
+            aria-hidden="true">·</span
+          > No account required
+        </p>
       </div>
-      <div class="hero-map-pins" aria-hidden="true">
-        <div class="hero-orbit">
-          <i class="orbit-ring"></i>
-          <i class="orbit-ring orbit-ring-2"></i>
-        </div>
-        <div class="map-marker marker-crown">
-          <span set:html={Crown} />
-          <i></i>
-        </div>
-        <div class="map-marker marker-people">
-          <span set:html={Users} />
-          <i></i>
-        </div>
-        <div class="map-marker marker-quill">
-          <span set:html={PenTool} />
-          <i></i>
-        </div>
-        <div class="map-marker marker-sword">
-          <span set:html={Sword} />
-        </div>
-        <div class="map-marker marker-tree">
-          <span set:html={TreePine} />
-          <i></i>
-        </div>
-      </div>
-      <ArchiveCard class="hero-archive-card" />
-    </div>
-    <div class="shell hero-facts" aria-label="Daena principles">
-      <div><strong>Works offline</strong><span>No account required</span></div>
-      <div><strong>Open source</strong><span>Apache 2.0</span></div>
-      <div><strong>No subscription</strong><span>All features included</span></div>
-      <div><strong>Your files</strong><span>On your computer</span></div>
     </div>
   </section>
 
   <section id="workspace" class="section archive" aria-labelledby="archive-title" tabindex="-1">
     <div class="content-shell">
-      <span class="overline">Interactive preview</span>
-      <h2 id="archive-title" class="section-heading">
-        Explore <em class="accent-italic">Eldermere.</em>
-      </h2>
+      <h2 id="archive-title" class="section-heading">A scene in Eldermere</h2>
       <p class="section-copy">
-        The tide is rising too soon. Follow Mira Vale from her charts to the opening scene of <em
-          >The Sounding Bell</em
-        >.
+        The tide is rising too soon. In this interactive preview, follow Mira Vale from her charts
+        to the opening scene of <em>The Sounding Bell</em>.
       </p>
       <p class="workspace-hint">Swipe the workspace tabs to reach Languages and Maps →</p>
       <div class="archive__frame">
         <ArchiveFrame />
       </div>
-      <div class="sample">
-        <div>
-          <h3>Continue the story in Daena</h3>
-          <p>
-            The sample includes ten entries, from Mira’s family to the opening scene. Unzip it,
-            choose <strong>Open folder</strong> in Daena and select the folder containing
-            <code>project.json</code>. Find <em>The Sounding Bell</em> in Writing Studio.
-          </p>
-        </div>
-        <div class="sample__actions">
-          <a class="btn btn--primary" href={withBase('/examples/Eldermere.zip')} download>
-            <span aria-hidden="true" set:html={Download} /> Download Eldermere (ZIP)
-          </a>
-          <a class="link" href={withBase('/docs/getting-started/your-first-world/')}
-            >Start from scratch</a
-          >
-        </div>
-      </div>
+      <p class="example">
+        To try a project in Daena, choose <strong>Explore Eldermere</strong> on the welcome screen. To
+        write <em>The Sounding Bell</em> yourself, <a
+          class="link"
+          href={withBase('/docs/getting-started/your-first-world/')}>follow the tutorial</a
+        >.
+      </p>
     </div>
   </section>
 
   <section class="section keep" aria-labelledby="keep-title">
     <div class="content-shell">
-      <span class="overline">Project storage</span>
       <h2 id="keep-title" class="section-heading">Where your work lives</h2>
       <div class="keep__grid">
         {
           keeps.map((item) => (
-            <article class="panel keep__card">
-              <div class="panel__header">
-                <span class="keep__icon" aria-hidden="true" set:html={item.icon} />
-              </div>
-              <div class="panel__body">
-                <h3 class="keep__title">{item.title}</h3>
-                <p>{item.text}</p>
-                <a class="link" href={withBase(item.href)}>
-                  {item.link}
-                </a>
-              </div>
+            <article class="keep__card">
+              <h3 class="keep__title">
+                <span aria-hidden="true" set:html={item.icon} />
+                {item.title}
+              </h3>
+              <p>{item.text}</p>
+              <a class="link" href={withBase(item.href)}>
+                {item.link}
+              </a>
             </article>
           ))
         }
@@ -191,20 +120,19 @@ const keeps = [
         {
           plugins.map((plugin) => (
             <li>
-              <a
-                class="panel panel--interactive plugin"
-                href={withBase(`/plugins/${entrySlug(plugin.id)}/`)}
-              >
-                <span class="plugin__name">{plugin.data.name}</span>
+              <a class="plugin" href={withBase(`/plugins/${entrySlug(plugin.id)}/`)}>
+                <span class="plugin__name">
+                  {plugin.data.name}
+                  {plugin.data.status && <StatusBadge status={plugin.data.status} />}
+                </span>
                 <span class="plugin__summary">{plugin.data.summary}</span>
-                {plugin.data.status && <StatusBadge status={plugin.data.status} />}
+                <span class="plugin__arrow" aria-hidden="true" set:html={ArrowRight} />
               </a>
             </li>
           ))
         }
       </ul>
-      <div class="notice plugins__notice" role="status">
-        <Fragment set:html={Info} />
+      <div class="plugins__notice">
         <strong>AI is off by default.</strong>
         <span>
           If you enable it for a project, you choose the model and review each suggestion before it
@@ -218,9 +146,7 @@ const keeps = [
   <section class="get" aria-labelledby="get-title">
     <div class="content-shell get__row">
       <div>
-        <h2 id="get-title" class="section-heading">
-          Write your first <em class="accent-italic">scene.</em>
-        </h2>
+        <h2 id="get-title" class="section-heading">Write your first scene</h2>
         <p class="section-copy">
           Daena is in beta. Keep a backup of your project before upgrading.
         </p>
@@ -236,215 +162,92 @@ const keeps = [
 <style>
   .hero {
     position: relative;
-    min-height: min(57rem, calc(100vh - var(--header-height)));
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: clamp(34rem, 48vw, 48rem);
     background: var(--canvas);
-    color: var(--ink);
+    border-bottom: 1px solid var(--line);
   }
-  .hero-art {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .hero-art img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-  }
-  .hero-shade {
+  .hero::after {
+    content: '';
     position: absolute;
     inset: 0;
     background: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--canvas) 98%, transparent) 0%,
-      color-mix(in srgb, var(--canvas) 91%, transparent) 31%,
-      color-mix(in srgb, var(--canvas) 15%, transparent) 61%,
-      color-mix(in srgb, var(--canvas) 2%, transparent) 100%
+      var(--canvas) 0%,
+      color-mix(in srgb, var(--canvas) 97%, transparent) 29%,
+      color-mix(in srgb, var(--canvas) 82%, transparent) 42%,
+      transparent 62%
     );
   }
   .hero-inner {
     position: relative;
-    flex: 1;
-    display: flex;
-    align-items: center;
+    z-index: 1;
+    padding-block: var(--space-8);
   }
   .hero-copy {
-    position: relative;
-    z-index: 4;
-    width: min(43rem, 52%);
-    padding: 5rem 0 3rem 3rem;
+    width: min(36rem, 49%);
   }
-  .hero-copy .display-heading {
-    max-width: none;
+  .display-heading {
+    margin: 0;
+    font-size: clamp(3rem, 5.3vw, 5rem);
+    font-weight: 450;
+    line-height: 1.03;
+    letter-spacing: -0.04em;
+  }
+  .display-heading em {
+    display: block;
     font-weight: 400;
-    font-size: clamp(2.8rem, 6vw, 6.4rem);
-    line-height: 0.92;
-    letter-spacing: -0.055em;
-  }
-  .hero-copy .accent-italic {
-    font-weight: 300;
+    color: var(--link-ink);
   }
   .hero-copy .lede {
-    max-width: 34rem;
-  }
-  .hero-map-pins {
-    position: absolute;
-    z-index: 4;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: min(58%, 54rem);
-    pointer-events: none;
-  }
-  .hero-orbit {
-    position: absolute;
-    top: 28%;
-    left: 18%;
-    width: clamp(16rem, 28vw, 28rem);
-    height: clamp(16rem, 28vw, 28rem);
-  }
-  .orbit-ring {
-    position: absolute;
-    inset: 0;
-    border: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent);
-    border-radius: 50%;
-  }
-  .orbit-ring-2 {
-    inset: clamp(1.6rem, 3vw, 3rem);
-    border-color: color-mix(in srgb, var(--accent) 30%, transparent);
-  }
-  :global(.hero-archive-card) {
-    position: absolute;
-    z-index: 5;
-    top: 42%;
-    right: 6%;
-  }
-  .map-marker {
-    position: absolute;
-    z-index: 4;
-    display: grid;
-    place-items: center;
-  }
-  .map-marker span {
-    position: relative;
-    z-index: 1;
-    width: clamp(2.45rem, 3.4vw, 3.2rem);
-    height: clamp(2.45rem, 3.4vw, 3.2rem);
-    display: grid;
-    place-items: center;
-    border: 0;
-    border-radius: 50%;
-    background: var(--accent-dark);
-    color: var(--on-accent);
-    box-shadow: 0 8px 20px color-mix(in srgb, var(--brass-ink) 22%, transparent);
-  }
-  .map-marker span :global(svg) {
-    width: clamp(0.9rem, 1.2vw, 1.15rem);
-    height: clamp(0.9rem, 1.2vw, 1.15rem);
-  }
-  .map-marker i {
-    position: absolute;
-    width: clamp(5.4rem, 8vw, 7.5rem);
-    height: clamp(5.4rem, 8vw, 7.5rem);
-    border: 1px dashed color-mix(in srgb, var(--accent) 50%, transparent);
-    border-radius: 50%;
-  }
-  .marker-crown {
-    top: 86%;
-    left: 42%;
-  }
-  .marker-crown span {
-    background: var(--accent-dark);
-  }
-  .marker-people {
-    top: 12%;
-    left: 42%;
-  }
-  .marker-people span {
-    background: var(--accent);
-  }
-  .marker-people i {
-    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
-  }
-  .marker-quill {
-    top: 40%;
-    left: 12%;
-  }
-  .marker-quill span {
-    background: var(--surface-warm);
+    max-width: 28em;
+    margin-top: var(--space-5);
     color: var(--ink);
   }
-  .marker-sword {
-    top: 58%;
-    left: 30%;
+  .button-row {
+    margin-top: var(--space-6);
+    gap: var(--space-2) var(--space-5);
   }
-  .marker-sword span {
-    background: var(--surface);
-    color: var(--ink);
+  .hero-preview {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    min-height: var(--control-height-lg);
+    color: var(--link-ink);
+    font: 600 14px/1.4 var(--font-ui);
+    text-decoration: none;
   }
-  .marker-tree {
-    top: 16%;
-    left: 68%;
+  .hero-preview:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
-  .marker-tree span {
-    background: var(--accent-dark);
+  .hero-preview :global(svg) {
+    width: 17px;
+    height: 17px;
   }
   .hero-facts {
-    position: relative;
-    z-index: 4;
-    min-height: 6.5rem;
-    width: max(42rem, 52%);
-    margin-inline: 0;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    align-items: center;
-    border-top: 1px solid var(--line);
-  }
-  .hero-facts div {
-    padding-inline: 1.2rem;
-    display: grid;
-    justify-items: center;
-    border-right: 1px solid var(--line);
-    color: var(--ink);
-  }
-  .hero-facts div:last-child {
-    border-right: 0;
-  }
-  .hero-facts strong {
-    font: 520 1rem/1.15 var(--font-display);
+    text-wrap: pretty;
+    margin-top: var(--space-4);
+    color: var(--ink-muted);
+    font-size: 13px;
+    text-wrap: pretty;
   }
   .hero-facts span {
-    margin-top: 0.15rem;
-    color: var(--ink-soft);
-    font-size: 0.65rem;
-    letter-spacing: 0.02em;
-  }
-  :global([data-theme='dark']) .hero-art {
-    opacity: 0.62;
-  }
-  :global([data-theme='dark']) .hero-shade {
-    background: linear-gradient(
-      90deg,
-      var(--canvas) 0%,
-      color-mix(in srgb, var(--canvas) 94%, transparent) 33%,
-      color-mix(in srgb, var(--canvas) 38%, transparent) 66%,
-      color-mix(in srgb, var(--canvas) 16%, transparent)
-    );
+    margin-inline: 4px;
+    color: var(--accent-text);
   }
 
   .archive {
     scroll-margin-top: var(--header-height);
-    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+    padding-top: clamp(2rem, 4vw, 4rem);
   }
   .archive__frame {
     margin-top: var(--space-4);
   }
-  .archive .accent-italic {
-    display: inline;
+  .section-heading {
+    margin-top: 0;
   }
   .workspace-hint {
     display: none;
@@ -452,94 +255,95 @@ const keeps = [
     color: var(--ink-soft);
     font-size: 0.875rem;
   }
-  .sample {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-    padding-top: var(--space-5);
-    margin-top: var(--space-5);
-    border-top: 1px solid var(--line);
-  }
-  .sample > div:first-child {
-    flex: 1 1 28rem;
+  .example {
     max-width: var(--measure);
-  }
-  .sample h3 {
-    font: 500 1.5rem/1.2 var(--font-display);
-  }
-  .sample p {
-    margin-top: var(--space-2);
+    margin-top: var(--space-4);
     color: var(--ink-muted);
-    line-height: 1.6;
-  }
-  .sample__actions {
-    display: grid;
-    justify-items: center;
-    gap: var(--space-2);
+    font: 400 1rem/1.6 var(--font-ui);
   }
   .archive .section-copy {
     margin-top: var(--space-3);
   }
 
+  .keep {
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+    padding-block: var(--space-7);
+  }
   .keep__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
+    gap: var(--space-7);
     margin-top: var(--space-6);
   }
-  .keep__icon {
-    display: inline-flex;
-    color: var(--accent);
+  .keep__card {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-3);
+    font-size: 15px;
   }
-  .keep__icon :global(svg) {
-    width: 24px;
-    height: 24px;
+  .keep__card a {
+    margin-top: auto;
+    font-size: 14px;
   }
   .keep__title {
-    margin-bottom: var(--space-2);
-    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: 22px;
     line-height: 1.3;
   }
-  .keep__card .panel__body p {
-    margin-bottom: var(--space-3);
-  }
-
-  .plugins {
-    padding-block: 0 clamp(3rem, 5vw, 4rem);
+  .keep__title :global(svg) {
+    width: 20px;
+    height: 20px;
+    color: var(--link-ink);
   }
   .plugins__head {
     display: flex;
     align-items: baseline;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
   .plugins__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
     margin: var(--space-5) 0 0;
     padding: 0;
     list-style: none;
+    border-top: 1px solid var(--line);
   }
   .plugin {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-2);
-    height: 100%;
-    padding: var(--space-4) var(--space-5);
-    color: var(--ink-soft);
-    font: 400 14px/1.6 var(--font-ui);
+    display: grid;
+    grid-template-columns: minmax(12rem, 22%) 1fr auto;
+    align-items: center;
+    column-gap: var(--space-5);
+    row-gap: var(--space-1);
+    padding-block: var(--space-4);
+    color: var(--ink-muted);
+    font-size: 15px;
+    border-bottom: 1px solid var(--line);
     text-decoration: none;
   }
   .plugin__name {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
     color: var(--ink);
-    font: 500 20px/1.2 var(--font-display);
+    font: 500 21px/1.3 var(--font-display);
+  }
+  .plugin__arrow {
+    color: var(--link-ink);
+  }
+  .plugin:hover .plugin__name {
+    color: var(--link-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .plugins__notice {
+    max-width: var(--measure);
     margin-top: var(--space-5);
+    font-size: 14px;
   }
 
   .get {
@@ -563,111 +367,71 @@ const keeps = [
     gap: var(--space-4);
   }
 
-  @media (max-width: 62rem) {
-    .hero {
-      min-height: 48rem;
-    }
-    .hero-copy {
-      width: 56%;
-    }
-    .hero-facts {
-      width: 100%;
-      background: color-mix(in srgb, var(--canvas) 90%, transparent);
-    }
-    :global(.hero-archive-card) {
-      right: 4%;
-    }
-    .hero-orbit {
-      opacity: 0.4;
-    }
-    .plugins__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
   @media (max-width: 52rem) {
     .workspace-hint {
       display: block;
     }
     .keep__grid {
       grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+    .plugin {
+      grid-template-columns: 1fr auto;
+    }
+    .plugin__summary {
+      grid-column: 1;
+    }
+    .plugin__arrow {
+      grid-column: 2;
+      grid-row: 1 / 3;
     }
   }
+
   @media (max-width: 46rem) {
     .hero {
-      min-height: auto;
-      padding-bottom: var(--space-8);
+      --map-position: 78% 48%;
+      --art-height: clamp(16rem, 76vw, 24rem);
+      min-height: 0;
+      padding-bottom: var(--art-height);
     }
-    .hero-art {
-      height: 26rem;
+    .hero :global(.map-artwork) {
       top: auto;
-      /* Fade both edges so the art never ends in a hard line, whatever the copy height. */
-      -webkit-mask-image: linear-gradient(180deg, transparent, black 24%, black 70%, transparent);
-      mask-image: linear-gradient(180deg, transparent, black 24%, black 70%, transparent);
+      height: calc(var(--art-height) + 3rem);
     }
-    .hero-art img {
-      object-position: 68% center;
-    }
-    .hero-shade {
-      background: linear-gradient(
-        180deg,
-        var(--canvas) 0%,
-        var(--canvas) 59%,
-        color-mix(in srgb, var(--canvas) 20%, transparent) 82%,
-        color-mix(in srgb, var(--canvas) 3%, transparent)
-      );
-    }
-    :global([data-theme='dark']) .hero-shade {
-      background: linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--canvas) 0%, transparent) 0%,
-        color-mix(in srgb, var(--canvas) 8%, transparent) 18%,
-        color-mix(in srgb, var(--canvas) 32%, transparent) 42%,
-        color-mix(in srgb, var(--canvas) 62%, transparent) 62%,
-        color-mix(in srgb, var(--canvas) 84%, transparent) 82%,
-        color-mix(in srgb, var(--canvas) 92%, transparent) 100%
-      );
+    .hero::after {
+      top: auto;
+      height: calc(var(--art-height) + 3rem);
+      background: linear-gradient(var(--canvas) 11%, transparent 40%);
     }
     .hero-inner {
-      min-height: auto;
-      display: block;
-      align-items: flex-start;
+      padding-block: var(--space-7) 0;
     }
     .hero-copy {
       width: 100%;
-      padding: var(--space-6) 0 0;
     }
-    .hero-copy .display-heading {
-      font-size: clamp(3.5rem, 16vw, 5.6rem);
+    .display-heading {
+      font-size: clamp(2.4rem, 11.6vw, 4rem);
     }
-    /* The quote card is decoration; on phones it only pushes the content down. */
-    :global(.hero-archive-card) {
-      display: none;
+    .hero-copy .lede {
+      margin-top: var(--space-4);
     }
-    .hero-map-pins {
-      display: none;
+    .button-row {
+      margin-top: var(--space-5);
+      gap: 4px 16px;
     }
     .hero-facts {
-      width: var(--shell);
-      margin: var(--space-7) auto 0;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      grid-template-columns: 1fr 1fr;
-      padding-block: 0.8rem;
+      font-size: 12px;
+      margin-top: var(--space-3);
     }
-    .hero-facts div {
-      padding: 0.8rem;
-    }
-    .hero-facts div:nth-child(2) {
-      border-right: 0;
+    .hero-facts span {
+      margin-inline: 1px;
     }
   }
-  @media (max-width: 40rem) {
-    .plugins__grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .plugins__head {
-      flex-wrap: wrap;
+  @media (max-width: 23.5rem), (min-width: 46.01rem) and (max-width: 56rem) {
+    .hero-facts span:last-child {
+      display: block;
+      height: 0;
+      overflow: hidden;
     }
   }
 </style>
