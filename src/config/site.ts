@@ -1,3 +1,4 @@
+import { desktopFiles } from './platform.mjs';
 import release from './release.json';
 
 const repository = 'https://github.com/daena-archive/daena';
@@ -7,16 +8,12 @@ export interface DesktopBuild {
   assets: { name: string; size: number; sha256: string | null }[];
 }
 
-export const desktopFiles = {
-  Windows: 'windows-x86_64.zip',
-  macOS: 'macos-aarch64.zip',
-  Linux: 'linux-x86_64.tar.gz',
-} as const;
-
 export function operatingSystems(build: DesktopBuild) {
   return Object.entries(desktopFiles)
-    .filter(([, suffix]) =>
-      build.assets.some(({ name }) => name === `daena-${build.tag}-${suffix}`),
+    .filter(([, files]) =>
+      Object.values(files).some((suffix) =>
+        build.assets.some(({ name }) => name === `daena-${build.tag}-${suffix}`),
+      ),
     )
     .map(([system]) => system);
 }

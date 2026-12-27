@@ -15,7 +15,7 @@ The Windows and macOS downloads are unsigned. Download only from the [official D
 
 ## Windows
 
-Choose the ZIP for Windows 10 or 11 on a 64-bit Intel or AMD computer. Check **Settings → System → About → System type** if you’re unsure.
+On Windows 10 or 11, check **Settings → System → About → System type**. Choose `windows-aarch64.zip` for an ARM64-based processor or `windows-x86_64.zip` for an x64-based Intel or AMD processor.
 
 1. Right-click the ZIP, choose **Extract All**, and open the extracted folder.
 2. Run the `.exe` installer and follow its prompts.
@@ -37,7 +37,7 @@ If Gatekeeper cannot verify the developer, check that your download came from th
 
 ## Linux
 
-Run `uname -m` in a terminal. The AppImage is for `x86_64` computers. Older releases may include a Debian package inside a similarly named archive. Check the release notes for those versions.
+Run `uname -m` in a terminal. Choose the AppImage archive ending in `linux-aarch64.tar.gz` for ARM64 (`aarch64`) or `linux-x86_64.tar.gz` for Intel or AMD (`x86_64`). Older releases may include a Debian package inside a similarly named archive. Check the release notes for those versions.
 
 1. Extract the `.tar.gz` archive into a folder you want to keep.
 2. Open a terminal there and run `./Daena.AppImage`.

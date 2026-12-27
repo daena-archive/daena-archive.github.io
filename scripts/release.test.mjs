@@ -19,12 +19,13 @@ test('only recommends desktop builds for matching processors', async () => {
       userAgentData: { platform, getHighEntropyValues: async () => ({ architecture, bitness }) },
     });
   for (const os of ['Windows', 'Linux']) {
-    assert.deepEqual(await detect(os, 'x86'), { os, compatible: true });
-    assert.equal((await detect(os, 'arm')).compatible, false);
-    assert.equal((await detect(os, 'x86', '32')).compatible, false);
+    assert.deepEqual(await detect(os, 'x86'), { os, processor: 'x86_64' });
+    assert.equal((await detect(os, 'arm')).processor, 'aarch64');
+    assert.equal((await detect(os, 'arm', '32')).processor, 'unsupported');
+    assert.equal((await detect(os, 'x86', '32')).processor, 'unsupported');
   }
-  assert.equal((await detect('macOS', 'arm')).compatible, true);
-  assert.equal((await detect('macOS', 'x86')).compatible, false);
+  assert.equal((await detect('macOS', 'arm')).processor, 'aarch64');
+  assert.equal((await detect('macOS', 'x86')).processor, 'unsupported');
 });
 
 test('mobile devices, unknown systems and limited browser hints keep manual selection', async () => {
@@ -34,11 +35,11 @@ test('mobile devices, unknown systems and limited browser hints keep manual sele
   assert.equal(await detectDesktop({ userAgent: 'Macintosh', maxTouchPoints: 5 }), null);
   assert.deepEqual(await detectDesktop({ userAgent: 'Macintosh; Intel Mac OS X' }), {
     os: 'macOS',
-    compatible: null,
+    processor: null,
   });
   assert.deepEqual(await detectDesktop({ userAgent: 'X11; Linux x86_64' }), {
     os: 'Linux',
-    compatible: true,
+    processor: 'x86_64',
   });
   assert.deepEqual(
     await detectDesktop({
@@ -50,7 +51,7 @@ test('mobile devices, unknown systems and limited browser hints keep manual sele
         },
       },
     }),
-    { os: 'Windows', compatible: null },
+    { os: 'Windows', processor: null },
   );
 });
 
@@ -117,4 +118,29 @@ test('keeps sizes and only complete GitHub SHA-256 digests', () => {
   });
   build.assets[0].digest = 'sha256:abc';
   assert.equal(selectRelease([build]).assets[0].sha256, null);
+});
+
+test('explicit ARM64 user agents select the ARM archive', async () => {
+  for (const userAgent of ['X11; Linux aarch64', 'Windows NT 10.0; ARM64']) {
+    assert.equal((await detectDesktop({ userAgent })).processor, 'aarch64');
+  }
+});
+
+test('five alpha archives exclude Intel Macs and stay separate from beta', () => {
+  const tag = 'v0.1.0-alpha.9';
+  const targets = [
+    'linux-aarch64.tar.gz',
+    'linux-x86_64.tar.gz',
+    'macos-aarch64.zip',
+    'windows-aarch64.zip',
+    'windows-x86_64.zip',
+  ];
+  const alpha = release(tag, 'macos-x86_64.zip');
+  for (const suffix of targets) alpha.assets.push(...release(tag, suffix).assets);
+  const releases = [alpha, release('v0.1.0-beta.2')];
+  assert.deepEqual(
+    selectRelease(releases, true).assets.map(({ name }) => name),
+    targets.map((suffix) => `daena-${tag}-${suffix}`),
+  );
+  assert.equal(selectRelease(releases).assets.length, 1);
 });

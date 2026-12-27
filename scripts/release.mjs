@@ -1,3 +1,7 @@
+import { desktopFiles } from '../src/config/platform.mjs';
+
+const suffixes = new Set(Object.values(desktopFiles).flatMap((files) => Object.values(files)));
+
 // GitHub's pre-release flag is also used for beta builds. Select by tag instead.
 export function selectRelease(releases, alpha = false) {
   const pattern = alpha ? /^v\d+\.\d+\.\d+-alpha\.\d+$/ : /^v\d+\.\d+\.\d+(-beta\.\d+)?$/;
@@ -23,9 +27,7 @@ export function selectRelease(releases, alpha = false) {
         Number.isSafeInteger(size) &&
         size > 0 &&
         name.startsWith(prefix) &&
-        /^(windows-x86_64\.zip|macos-aarch64\.zip|linux-x86_64\.tar\.gz)$/.test(
-          name.slice(prefix.length),
-        ),
+        suffixes.has(name.slice(prefix.length)),
     )
     .map(({ name, size, digest }) => ({
       name,

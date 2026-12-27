@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { desktopFiles, operatingSystems, siteConfig, withBase } from '../config/site';
+import { desktopFiles } from '../config/platform.mjs';
+import { operatingSystems, siteConfig, withBase } from '../config/site';
 import { ArrowUpRight, ArrowRight, Download, TriangleAlert } from 'lucide-static';
 
 const windowsLogo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 0h7v7h-7v-7z"/></svg>`;
@@ -30,8 +31,8 @@ const platforms = [
   {
     name: 'Windows',
     icon: windowsLogo,
-    description: 'Windows 10 or 11 · 64-bit Intel/AMD',
-    suffix: desktopFiles.Windows,
+    description: 'Windows 10 or 11',
+    files: desktopFiles.Windows,
     format: 'ZIP',
     command: (file: string) => `(Get-FileHash "${file}").Hash`,
     shell: 'PowerShell',
@@ -45,8 +46,8 @@ const platforms = [
   {
     name: 'macOS',
     icon: appleLogo,
-    description: 'macOS 12 or later · Apple Silicon',
-    suffix: desktopFiles.macOS,
+    description: 'macOS 12 or later',
+    files: desktopFiles.macOS,
     format: 'ZIP',
     command: (file: string) => `shasum -a 256 "${file}"`,
     shell: 'Terminal',
@@ -55,13 +56,13 @@ const platforms = [
       'Drag Daena Archive into Applications and eject the disk image.',
       'Open Daena Archive from Applications.',
     ],
-    help: 'Check About This Mac for an Apple chip. Intel Macs need a different build.',
+    help: 'Check About This Mac for an Apple chip. Intel Macs are unsupported.',
   },
   {
     name: 'Linux',
     icon: linuxLogo,
-    description: 'AppImage · 64-bit Intel/AMD (x86_64)',
-    suffix: desktopFiles.Linux,
+    description: 'AppImage',
+    files: desktopFiles.Linux,
     format: 'TAR.GZ',
     command: (file: string) => `sha256sum "${file}"`,
     shell: 'a terminal',
@@ -72,7 +73,19 @@ const platforms = [
     ],
     help: 'The installation guide covers FUSE errors and older Debian packages.',
   },
-];
+].flatMap(({ files, ...platform }) =>
+  Object.entries(files).map(([processor, suffix]) => ({
+    ...platform,
+    processor,
+    suffix,
+    chip:
+      platform.name === 'macOS'
+        ? 'Apple Silicon'
+        : processor === 'aarch64'
+          ? 'ARM64'
+          : 'x86_64 (Intel/AMD)',
+  })),
+);
 const channels = [
   { build: desktop, testing: false },
   ...(alpha ? [{ build: alpha, testing: true }] : []),
@@ -130,16 +143,37 @@ const channels = [
           )}
           <div class="panel builds">
             {platforms.map(
-              ({ name, description, suffix, icon, format, steps, help, command, shell }) => {
+              ({
+                name,
+                description,
+                suffix,
+                processor,
+                chip,
+                icon,
+                format,
+                steps,
+                help,
+                command,
+                shell,
+              }) => {
                 const asset = build.assets.find((a) => a.name === `daena-${build.tag}-${suffix}`);
-                if (testing && !asset) return null;
-                const alphaOnly = alphaOnlySystems.includes(name);
+                const inAlpha = alpha?.assets.some(
+                  (a) => a.name === `daena-${alpha.tag}-${suffix}`,
+                );
+                if (!asset && (testing || !inAlpha)) return null;
                 return (
-                  <article class="build" data-platform={name}>
+                  <article
+                    class="build"
+                    id={testing ? `alpha-${name.toLowerCase()}-${processor}` : undefined}
+                    data-platform={name}
+                    data-processor={processor}
+                  >
                     <div class="build-row">
                       <span class="os-icon" aria-hidden="true" set:html={icon} />
                       <div class="label">
-                        <h3>{name}</h3>
+                        <h3>
+                          {name} · {chip}
+                        </h3>
                         <span class="match" hidden />
                         <p>{description}</p>
                       </div>
@@ -151,24 +185,22 @@ const channels = [
                           <a
                             class:list={['btn', testing ? 'btn--quiet' : 'btn--primary']}
                             href={`${releases}/download/${build.tag}/${asset.name}`}
-                            aria-label={`Download Daena ${build.tag} for ${name}`}
+                            aria-label={`Download Daena ${build.tag} for ${name} ${chip}`}
                           >
                             {testing ? 'Download alpha' : 'Download'}{' '}
                             <span aria-hidden="true" set:html={Download} />
                           </a>
                         </div>
-                      ) : alphaOnly ? (
-                        <a class="link" href="#alpha">
+                      ) : (
+                        <a class="link" href={`#alpha-${name.toLowerCase()}-${processor}`}>
                           Alpha only ↓
                         </a>
-                      ) : (
-                        <span class="unavailable">Unavailable for {build.tag}</span>
                       )}
                     </div>
                     {asset && (
                       <details>
                         <summary>
-                          Install on {name} ·{' '}
+                          Install on {name} {chip} ·{' '}
                           {name === 'macOS'
                             ? 'Gatekeeper'
                             : name === 'Windows'
@@ -286,18 +318,22 @@ const channels = [
   );
   detectDesktop(navigator).then((device) => {
     if (!device || !desktop || interacted || location.hash) return;
-    const row = desktop.querySelector<HTMLElement>(`[data-platform="${device.os}"]`);
+    const selector = `[data-platform="${device.os}"]`;
+    const known = device.processor && device.processor !== 'unsupported';
+    const row = desktop.querySelector<HTMLElement>(
+      known ? `${selector}[data-processor="${device.processor}"]` : selector,
+    );
     const label = row?.querySelector<HTMLElement>('.match');
     if (!row || !label) return;
     const instructions = row.querySelector('details');
-    const recommended = instructions && device.compatible === true;
+    const recommended = instructions && known;
     label.textContent = recommended
       ? 'Recommended for you'
-      : device.compatible === false
+      : device.processor === 'unsupported'
         ? 'Different processor required'
-        : device.compatible === null
+        : device.processor === null
           ? 'Check your processor'
-          : 'Your operating system';
+          : 'Matching alpha build';
     label.hidden = false;
     if (recommended) {
       row.classList.add('recommended');
@@ -424,7 +460,6 @@ const channels = [
   }
   .label p,
   small,
-  .unavailable,
   .instructions,
   .next p,
   .caution {
@@ -516,7 +551,6 @@ const channels = [
       flex-wrap: wrap;
     }
     .action,
-    .unavailable,
     .build-row > .link {
       width: 100%;
     }
